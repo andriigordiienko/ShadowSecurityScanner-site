@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.8.7 (2026-11-28)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.0 (2026-11-29)." />
   <meta name="author" content="AndriiGordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.8.7 (2026-11-28)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.0 (2026-11-29)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.8.7",
-      "datePublished": "2026-11-28",
+      "softwareVersion": "1.9.0",
+      "datePublished": "2026-11-29",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,235 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.8.7 · 2026-11-28 · 25 releases</p>
+      <p class="meta">Latest: v1.9.0 · 2026-11-29 · 8 releases</p>
     </div>
     <p>Every release of the free, open-source vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noreferrer">GitHub</a>.</p>
+    <section id="v1.9.0">
+      <h2>v1.9.0 <span class="meta">· 2026-11-29</span></h2>
+<h4>Breaking changes</h4>
+<ul>
+  <li>The macOS app needs macOS 13.3 (<code>desktop</code>)</li>
+</ul>
+<h4>New</h4>
+<ul>
+  <li>PHP applications by their Packagist advisories (<code>cverules</code>)</li>
+  <li>Report an address that is a Tor exit relay (<code>ip-intel</code>)</li>
+  <li>Debian point-release fixes and packages past security support (<code>ssh-local</code>)</li>
+  <li>Web applications and their releases by Wappalyzer's fingerprints (<code>http</code>)</li>
+  <li>Cisco's CSAF advisories bound the ASA, FTD and IOS lines' releases (<code>cverules</code>)</li>
+  <li>The vendor by sysObjectID's enterprise number, and sysDescr read by its OID (<code>snmp</code>)</li>
+  <li>Open-Xchange's CSAF bounds Dovecot's releases, read from its stats service (<code>cverules</code>)</li>
+  <li>Schneider Electric's CSAF matches the devices an EtherNet/IP identity names (<code>cverules</code>)</li>
+  <li>Moodle's release from the files it serves, Mastodon's from its instance document (<code>http</code>)</li>
+  <li>Bitnami's vulnerability database for the server applications (<code>cverules</code>)</li>
+  <li>The parts of signing in with accounts (<code>frontend</code>)</li>
+  <li>The ports panel reads GET /scans/{id}/ports (<code>frontend</code>)</li>
+  <li>Re-match the inventory, the EPSS day of each pack, and imports that say what happened (<code>frontend</code>)</li>
+  <li>The built page carries a Content-Security-Policy (<code>frontend</code>)</li>
+  <li>A theme that follows the system, the interface language and saved views (<code>prefs</code>)</li>
+  <li>Sign in with an account, and offer each role only what it may do (<code>frontend</code>)</li>
+  <li>Declare the interface language and saved views the server keeps (<code>frontend</code>)</li>
+  <li>A theme that follows the system (<code>frontend</code>)</li>
+  <li>A failed request's toast carries its request id, with Copy (<code>frontend</code>)</li>
+  <li>A system notification when a scan ends behind another window (<code>frontend</code>)</li>
+  <li>Settings offer the system theme, the language and scan notifications (<code>frontend</code>)</li>
+  <li>Saved views, CSV of a whole list, and a change over every match — the parts (<code>frontend</code>)</li>
+  <li>The list screens keep views, export CSV, and change every matching finding (<code>frontend</code>)</li>
+  <li>The groundwork for a Russian interface (<code>frontend</code>)</li>
+  <li>History and the scan page's parts in Russian (<code>frontend</code>)</li>
+  <li>The dashboard in Russian (<code>frontend</code>)</li>
+  <li>The Targets screens in Russian (<code>frontend</code>)</li>
+  <li>The Vulnerabilities screens in Russian (<code>frontend</code>)</li>
+  <li>Shared labels, toasts and messages in Russian (<code>frontend</code>)</li>
+  <li>The shell, sign-in, palette and shared components in Russian (<code>frontend</code>)</li>
+  <li>The Audit Catalog in Russian (<code>frontend</code>)</li>
+  <li>Reports in Russian (<code>frontend</code>)</li>
+  <li>Plugins and Settings in Russian (<code>frontend</code>)</li>
+  <li>The scans list, a scan's page and the scan wizard in Russian (<code>frontend</code>)</li>
+  <li>Schedules and the schedule dialog in Russian (<code>frontend</code>)</li>
+  <li>Discourse's and Odoo's releases before sign-in (<code>http</code>)</li>
+  <li>Recog's sysObjectID fingerprints name the device (<code>snmp</code>)</li>
+  <li>WebLogic's release from its T3 handshake (<code>plugins</code>)</li>
+  <li>CTID's ATT&amp;CK techniques for every KEV CVE (<code>attack</code>)</li>
+  <li>Nuclei's regex, DSL, header and status templates, as native checks (<code>cgi</code>)</li>
+  <li>A change over every match and a CSV export can be cancelled, and a part-way failure says how many changed (<code>frontend</code>)</li>
+  <li>New Template finds and selects plugins and takes the scan settings (<code>frontend</code>)</li>
+  <li>A finished scan can be run again or saved as a template (<code>frontend</code>)</li>
+  <li>PATCH /target-groups/{id} renames a group; a network keeps its name (<code>api</code>)</li>
+  <li>A group is made where it is looked for — from Add Targets, Import and Move to group (<code>frontend</code>)</li>
+  <li>A group can be renamed, and a host's group shows in the list, the CSV and its import (<code>frontend</code>)</li>
+  <li>A post, an upload or a download can be cancelled by the caller (<code>frontend</code>)</li>
+  <li>FormatDay writes a date-only value as the day it names (<code>frontend</code>)</li>
+  <li>Deleting a group says which groups move up and which schedules scan it (<code>frontend</code>)</li>
+  <li>A finished scan's page opens Reports scoped to the scan (<code>frontend</code>)</li>
+  <li>History finds scans by name and by status (<code>frontend</code>)</li>
+  <li>The wizard's Review says about how many tasks the scan runs, and warns of a large one (<code>frontend</code>)</li>
+  <li>A disabled schedule says Paused where its next run was (<code>frontend</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A change too wide to name no longer asks GitHub for a release (<code>frontend</code>)</li>
+  <li>Space on a row's checkbox selects the row (<code>frontend</code>)</li>
+  <li>A browser download of a report saves nothing, and the form asks what it means (<code>frontend</code>)</li>
+  <li>Page shortcuts stay quiet while a dialog, list or menu has the keys (<code>frontend</code>)</li>
+  <li>A page's crash clears when another item on it is opened (<code>frontend</code>)</li>
+  <li>A confirmation reads out its warning; a dialog's close shows focus (<code>frontend</code>)</li>
+  <li>An empty success is no error, a non-JSON reply says so, a stale 401 asks nothing (<code>frontend</code>)</li>
+  <li>No toast beside the token dialog, no retry of a refusal, a valid token kept (<code>frontend</code>)</li>
+  <li>The live link keeps backing off from a server that drops it on open (<code>frontend</code>)</li>
+  <li>The finding panel keeps an Esc that is not its own, and says when a finding is gone (<code>frontend</code>)</li>
+  <li>The findings list starts at the first page when a link changes the filter (<code>frontend</code>)</li>
+  <li>A stalled settings hand-over no longer holds the launch screen (<code>frontend</code>)</li>
+  <li>A backend that never answers /healthz no longer keeps the launch screen up (<code>frontend</code>)</li>
+  <li>The start page adds no step to Back; dates name another year; no "-3s ago" (<code>frontend</code>)</li>
+  <li>Targets move in one request and can leave their group; a group of networks scans (<code>frontend</code>)</li>
+  <li>Live scan data keeps what the events said (<code>frontend</code>)</li>
+  <li>A scan's page keeps to its scan (<code>frontend</code>)</li>
+  <li>The release check holds its 12 hours across reloads (<code>frontend</code>)</li>
+  <li>The scan wizard reviews what will run (<code>frontend</code>)</li>
+  <li>Settings saves go one at a time, so a quick change cannot land first (<code>frontend</code>)</li>
+  <li>Settings show the engine's limits and a retention as stored, and refuse a source name in use (<code>frontend</code>)</li>
+  <li>The dashboard says when its data failed or is loading (<code>frontend</code>)</li>
+  <li>Switching a plugin on or off keeps its config (<code>frontend</code>)</li>
+  <li>An address field turns away a number that is not an address, and a port (<code>frontend</code>)</li>
+  <li>Schedules say when they run, and can be edited (<code>frontend</code>)</li>
+  <li>Text and badges meet WCAG AA contrast in both themes (<code>frontend</code>)</li>
+  <li>History, task errors and a scan's changes (<code>frontend</code>)</li>
+  <li>Checkbox lists in the scan and schedule dialogs are named groups (<code>frontend</code>)</li>
+  <li>A narrow window folds the sidebar to icons and wraps page actions (<code>frontend</code>)</li>
+  <li>A Recog name that is the pack's label keeps its version (<code>recoggen</code>)</li>
+  <li>The live link waits for a sign-in instead of knocking until one (<code>frontend</code>)</li>
+  <li>Targets and Vulnerabilities fit a narrow window (<code>frontend</code>)</li>
+  <li>The targets header no longer shows a code comment as text (<code>frontend</code>)</li>
+  <li>One dictionary entry per message after the translation merges; the Russian messages and the account menu load when needed (<code>frontend</code>)</li>
+  <li>NVD's own CVSS assessment decides a CVE's attack vector (<code>cverules</code>)</li>
+  <li>The Audit Catalog fits a narrow window once its rows are in (<code>frontend</code>)</li>
+  <li>A host's name no longer matches another host's longer name in the logs (<code>frontend</code>)</li>
+  <li>Add Targets refuses an open port outside 1–65535 instead of saving part of it (<code>frontend</code>)</li>
+  <li>The palette shows its Search group for text no command matches (<code>frontend</code>)</li>
+  <li>The audit catalog and every Settings section fit a 480 px window (<code>frontend</code>)</li>
+  <li>The audit-updates dialog scrolls and says what it is for (<code>frontend</code>)</li>
+  <li>An admin cannot demote themselves, and a change to one's own account reaches the session (<code>frontend</code>)</li>
+  <li>A saved-view change starts from the server's list, never from an unread one (<code>frontend</code>)</li>
+  <li>Settings says truly how long a non-admin's change lasts (<code>frontend</code>)</li>
+  <li>A wrong API token in accounts mode says so instead of dropping to the account form (<code>frontend</code>)</li>
+  <li>The findings and targets screens fit a 480 px window with their data in (<code>frontend</code>)</li>
+  <li>The sign-in dialog shows no Close button it cannot honour (<code>frontend</code>)</li>
+  <li>Keyboard shortcuts work under the Russian layout, and say Ctrl+K off a Mac (<code>frontend</code>)</li>
+  <li>A bulk run that ends after a filter change leaves the new view's selection alone (<code>frontend</code>)</li>
+  <li>The live bridge refreshes the dashboard, finds Active-only scans and keeps whole percents (<code>frontend</code>)</li>
+  <li>A double click on Next at Credentials shows Review and starts nothing (<code>frontend</code>)</li>
+  <li>A capped change over every match says "run it again" only when that reaches the rest (<code>frontend</code>)</li>
+  <li>Severity tints and borders are colours the browser takes (<code>frontend</code>)</li>
+  <li>Failures and scan notifications in the data layer speak the interface's language (<code>frontend</code>)</li>
+  <li>Report failures take the shared error path, in the interface language (<code>frontend</code>)</li>
+  <li>"all matching" and the CSV exports keep each record once while the list moves (<code>frontend</code>)</li>
+  <li>Dates, counts and the page language follow the dictionary on screen (<code>frontend</code>)</li>
+  <li>A paused scan offers no Changes, and the scan's card never goes blank (<code>frontend</code>)</li>
+  <li>Deleting hosts and re-matching the inventory refresh an open scan's ports and hosts (<code>frontend</code>)</li>
+  <li>The session read at launch is bounded, and the settings hand-over waits for the role (<code>frontend</code>)</li>
+  <li>A finished scan's log opens at its end (<code>frontend</code>)</li>
+  <li>An exception in a live-event handler is no longer swallowed as a malformed frame (<code>frontend</code>)</li>
+  <li>Toasts and the launch screen speak the interface language (<code>frontend</code>)</li>
+  <li>Check Sources asks before a feed's code may run, and offers no script consent for a folder (<code>frontend</code>)</li>
+  <li>The task status filter lets go when its chip is gone (<code>frontend</code>)</li>
+  <li>The closed About dialog asks the server for nothing (<code>frontend</code>)</li>
+  <li>Downloads and report saves get the upload's 10 minutes, not a request's two (<code>frontend</code>)</li>
+  <li>The page's CSP admits a WebSocket to its own host only (<code>frontend</code>)</li>
+  <li>The report format picker shows focus and its groups have names; source kinds say which is chosen (<code>frontend</code>)</li>
+  <li>A scan's task list read before its tasks exist fills in (<code>frontend</code>)</li>
+  <li>Npm run dev waits for the backend like the built app (<code>frontend</code>)</li>
+  <li>Browser code no longer typechecks Node's process and Buffer (<code>frontend</code>)</li>
+  <li>A schedule's new template runs its own plugins and settings (<code>frontend</code>)</li>
+  <li>A bulk change no longer reaches selected findings that left the filter (<code>frontend</code>)</li>
+  <li>A catch-all page that echoes the path proves nothing about it (<code>cgi</code>)</li>
+  <li>Cancel clears a new schedule's draft; a paused scan's row cannot delete it (<code>frontend</code>)</li>
+  <li>Catalog and plugin counts read right for one, in English and Russian (<code>frontend</code>)</li>
+  <li>Live events refresh the scan they name, a reconnect refreshes everything, and the Active tab keeps up without the socket (<code>frontend</code>)</li>
+  <li>A control the role does not allow says why on hover (<code>frontend</code>)</li>
+  <li>A host's findings link lists that host only, so a bulk change no longer reaches others (<code>frontend</code>)</li>
+  <li>A failed list on the scans page and Fix First says it failed (<code>frontend</code>)</li>
+  <li>The catalog's Updates dialog opens for every role, its controls gated one by one (<code>frontend</code>)</li>
+  <li>Queries wait while a sign-in is wanted instead of polling into 401s (<code>frontend</code>)</li>
+  <li>The audit search lives in the address, like the catalog's other filters (<code>frontend</code>)</li>
+  <li>The password dialogs tell a password manager whose password it is (<code>frontend</code>)</li>
+  <li>Signing out leaves nothing of the last user on screen, and an overlay's crash no longer blanks the app (<code>frontend</code>)</li>
+  <li>The sign-in pause does not read navigator.onLine (<code>frontend</code>)</li>
+  <li>The scan page and the Schedules table fit a 480 px window (<code>frontend</code>)</li>
+  <li>A long list keeps the focused row and lands a row moved to below its sticky head (<code>frontend</code>)</li>
+  <li>Feed forms submit on Enter and say what the server would refuse before sending it (<code>frontend</code>)</li>
+  <li>The findings list scrolls in its own box, and a group's name stays above the column head (<code>frontend</code>)</li>
+  <li>A plugin switch moves at once and back if the server refuses (<code>frontend</code>)</li>
+  <li>Settings → About shows no count before the server gives one (<code>frontend</code>)</li>
+  <li>The wizard's steps, its template cards, the host counts and the scan page speak to a screen reader (<code>frontend</code>)</li>
+  <li>Saved views round-trip: the Targets search is in the address, "Shown now" ignores order, a deleted group says so (<code>frontend</code>)</li>
+  <li>Findings and targets text that skipped t() is translated, and EPSS is written in the locale (<code>frontend</code>)</li>
+  <li>The wizard says when its lists load or fail, leaves disabled plugins out, and flags a half login (<code>frontend</code>)</li>
+  <li>CSV exports carry the columns the tables show and open in a Russian Excel; the import reads ; and tabs (<code>frontend</code>)</li>
+  <li>No checkboxes for a viewer, no redraw of a short table on scroll, a deep group keeps its name (<code>frontend</code>)</li>
+  <li>An address outside the networks is one target, in one group at a time (<code>targets</code>)</li>
+  <li>Add Targets and Import say where a group is made, and count hosts moved into one (<code>frontend</code>)</li>
+  <li>Wait out a server's connect-flood throttle and ask again (<code>irc</code>)</li>
+  <li>Say why a server refused, and ask again past its connection limit (<code>irc</code>)</li>
+  <li>A host that leaves the view leaves the selection, and nothing is selected on the last filter's rows (<code>frontend</code>)</li>
+  <li>A role that may not change a list or a menu cannot open it with the mouse (<code>frontend</code>)</li>
+  <li>A report, import, catalog check or sync that finishes after its view is left still arrives (<code>frontend</code>)</li>
+  <li>Grouped findings list a finding once, and a ninth group leaves the others as they were (<code>frontend</code>)</li>
+  <li>Without the live link, the scan lists, history, dashboard and a running scan's log keep up (<code>frontend</code>)</li>
+  <li>Compact, Check now and Sync wait as long as an upload, and refresh their view however they end (<code>frontend</code>)</li>
+  <li>Scan again and Save as template leave out plugins disabled since, and say how many (<code>frontend</code>)</li>
+  <li>The Scans page stays on its tab when a scan starts or ends (<code>frontend</code>)</li>
+  <li>Check sources says when its list failed, and registers nothing until it knows the names taken (<code>frontend</code>)</li>
+  <li>A finding's note survives its panel's tabs, and a new status shows at once and lands in order (<code>frontend</code>)</li>
+  <li>A slow session read no longer leaves the role unknown; sign-out hides at once (<code>frontend</code>)</li>
+  <li>A saved view the server refused says "View not saved", not "View saved" (<code>frontend</code>)</li>
+  <li>A scan's tasks, hosts and log, the host checklist, History and Schedules tell a failed read from an empty one (<code>frontend</code>)</li>
+  <li>A new target group comes back with its creation time (<code>api</code>)</li>
+  <li>Admin controls show a change at once, keep what was typed, and say only what is so (<code>frontend</code>)</li>
+  <li>A scrolled-up scan log stays on its line as the buffer moves; a finished scan's log is pruned (<code>frontend</code>)</li>
+  <li>A queued scan's page does not read its whole task list every 15 s (<code>frontend</code>)</li>
+  <li>A part of the app that did not load says so and offers Reload (<code>frontend</code>)</li>
+  <li>⌘K is the Mac's only, waits for other dialogs and the sign-in, and finds running scans by name (<code>frontend</code>)</li>
+  <li>A SARIF report names no sections, and a viewer is not offered the desktop's save to disk (<code>frontend</code>)</li>
+  <li>Changes of a cancelled or failed scan shows no Resolved, and says why (<code>frontend</code>)</li>
+  <li>The EPSS day of a catalog pack reads as a date in the interface language (<code>frontend</code>)</li>
+  <li>/ and ? follow the character typed on German and French layouts (<code>frontend</code>)</li>
+  <li>An API-token sign-in after an ended session drops the old account (<code>frontend</code>)</li>
+  <li>Closing a dialog gives the focus back to what opened it (<code>frontend</code>)</li>
+  <li>The schedule dialog says there are no targets yet, why Create is off, and keeps its draft while targets are added (<code>frontend</code>)</li>
+  <li>Long unbroken names wrap on Schedules and Scans, and the wizard's steps are a row on a narrow window (<code>frontend</code>)</li>
+  <li>Keyboard and screen reader in the findings and targets lists (<code>frontend</code>)</li>
+  <li>A skip link and page focus; the shell and dialogs fit a short window (<code>frontend</code>)</li>
+  <li>Unchecked switches, checkboxes and radios are visible; native controls follow the theme (<code>frontend</code>)</li>
+  <li>Russian schedules, changes and dashboard agree with their numbers; the wizard's last step is «Сводка» (<code>frontend</code>)</li>
+  <li>The dashboard names finding types in the interface's language (<code>frontend</code>)</li>
+  <li>The finding panel speaks the interface's language — its error, score and dates (<code>frontend</code>)</li>
+  <li>The shell's Russian keeps its terms one way (<code>frontend</code>)</li>
+  <li>Sign-in and password-change errors read in the interface's language (<code>frontend</code>)</li>
+  <li>Counts and percents on the scan pages, History and the dashboard are written in the interface's locale (<code>frontend</code>)</li>
+  <li>History names 29 February in Russian as itself, not 1 March (<code>frontend</code>)</li>
+  <li>Re-matching the inventory waits as long as an upload, and refreshes even when it fails (<code>frontend</code>)</li>
+  <li>A scan's task list and log scroll from the keyboard (<code>frontend</code>)</li>
+  <li>The schedule dialog names the "New group" button where a group is made (<code>frontend</code>)</li>
+  <li>Every navigation landmark has a name, and Settings sections start at h2 (<code>frontend</code>)</li>
+  <li>A finding's scan link wraps in a narrow window (<code>frontend</code>)</li>
+  <li>The Schedules table names its actions column (<code>frontend</code>)</li>
+  <li>A re-match that ends after the Updates dialog closed still says what it found (<code>frontend</code>)</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+  <li>The reconcile poll no longer re-renders the page on screen (<code>frontend</code>)</li>
+  <li>The command palette's dialog loads on first open (<code>frontend</code>)</li>
+  <li>A table of more than a hundred rows renders the rows in view (<code>frontend</code>)</li>
+  <li>FormatNumber keeps one formatter per language and options (<code>frontend</code>)</li>
+  <li>Host names for a set of targets are one query, not one per target (<code>frontend</code>)</li>
+  <li>A scan's page redraws its log and progress on their events, not the whole page (<code>frontend</code>)</li>
+  <li>A scan's Ports and Attack surface draw a window of a long list (<code>frontend</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.0" rel="noreferrer">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.8.7">
       <h2>v1.8.7 <span class="meta">· 2026-11-28</span></h2>
 <h4>New</h4>
@@ -207,223 +431,6 @@
   <li>An open port's findings fill the scan page's card again (<code>frontend</code>)</li>
 </ul>
       <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.8.1" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.8.0">
-      <h2>v1.8.0 <span class="meta">· 2026-11-24</span></h2>
-<h4>New</h4>
-<ul>
-  <li>Make and fill target groups; schedule single hosts (<code>frontend</code>)</li>
-  <li>The palette searches; New scan opens the wizard; pages follow ?q= (<code>frontend</code>)</li>
-  <li>List the matcher's CVE rules in the catalog (<code>audits</code>)</li>
-  <li>Bound CVEs NVD has not analysed by their CNA's record (<code>cverulesgen</code>)</li>
-</ul>
-<h4>Fixes</h4>
-<ul>
-  <li>Imports go through the API client — token, timeout, the server's error (<code>frontend</code>)</li>
-  <li>A note is saved on the finding it was written for (<code>frontend</code>)</li>
-  <li>A selection belongs to the view it was made in (<code>frontend</code>)</li>
-  <li>A token sign-in applies the server's settings; no update check before it (<code>frontend</code>)</li>
-  <li>Reports download to the browser outside the desktop app (<code>frontend</code>)</li>
-  <li>The ports panel says when it covers part of a scan, and loads the rest (<code>frontend</code>)</li>
-  <li>Dates in the UI's language, as numbers already were (<code>frontend</code>)</li>
-  <li>The All entry counts every target, whichever group is open (<code>frontend</code>)</li>
-  <li>Scans — cancel asks first; paused scans are active, with Resume; Pause (<code>frontend</code>)</li>
-  <li>The scan wizard keeps what was entered; Review shows the mode; plugin search (<code>frontend</code>)</li>
-  <li>A finding's affected systems by name; references counted; two empty states; Add Targets' group (<code>frontend</code>)</li>
-  <li>Settings — the section in the address; the engine's real limits (<code>frontend</code>)</li>
-  <li>Colour classes the theme lacks; a test that finds them (<code>frontend</code>)</li>
-  <li>Accessibility — keyboard-reachable cards and links, named switches, pressed states (<code>frontend</code>)</li>
-  <li>Retry NVD's transient errors (<code>cverulesgen</code>)</li>
-  <li>Gorilla/websocket at the commit that fixes GO-2026-6278 (<code>deps</code>)</li>
-</ul>
-<h4>Performance</h4>
-<ul>
-  <li>A large scan's page — virtual task list, host picker, exact log filter, a readable live log (<code>frontend</code>)</li>
-  <li>The severity donut in SVG; Recharts removed (<code>frontend</code>)</li>
-  <li>Queries stay fresh for 30 s; every change refreshes what it touched (<code>frontend</code>)</li>
-  <li>Fewer requests — debounced searches, no flat page while grouped, a calmer scan poll (<code>frontend</code>)</li>
-  <li>Add Targets sends a list of hosts as one batch import (<code>frontend</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.8.0" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.7.0">
-      <h2>v1.7.0 <span class="meta">· 2026-11-19</span></h2>
-<h4>New</h4>
-<ul>
-  <li>Take affected versions from the vendor when NVD has none (<code>cve</code>)</li>
-  <li>Generate the browsable nginx pack from the same parse (<code>advisories</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.7.0" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.6.0">
-      <h2>v1.6.0 <span class="meta">· 2026-11-19</span></h2>
-<h4>New</h4>
-<ul>
-  <li>GET /scans/{id}/tasks?finished_after= returns what changed (<code>api</code>)</li>
-  <li>Sign in with the API token from the UI, the WebSocket included (<code>auth</code>)</li>
-  <li>Serve HTTPS with SS_TLS_CERT and SS_TLS_KEY (<code>server</code>)</li>
-  <li>Declarative check-pack format, compiler and matcher (<code>checkpack</code>)</li>
-  <li>Run byte and multi-step checks as a plugin per pack (<code>packs</code>)</li>
-  <li>Trust levels for check-pack sources, enforced at load (<code>sources</code>)</li>
-  <li>Sync a signed feed's check packs (<code>sources</code>)</li>
-  <li>A post-service stage, the snapshot it sees, and app logins (<code>engine</code>)</li>
-  <li>Run an operator's own check as a plugin (<code>scripts</code>)</li>
-  <li>Sign a check pack or a script manifest (<code>packsign</code>)</li>
-  <li>Packcheck, drop reasons at startup, and a tier-2 example (<code>sdk</code>)</li>
-  <li>A Sources page, and credentials in the scan wizard (<code>settings</code>)</li>
-  <li>Run the post-service stage for real, and show where a check came from (<code>sdk</code>)</li>
-  <li>Show where a check came from, and filter findings by it (<code>plugins</code>)</li>
-  <li>Read packs from a folder the operator points at (<code>sources</code>)</li>
-  <li>Point the scanner at a folder of your own packs (<code>sources</code>)</li>
-  <li>Refresh the CVE pack daily, over the signed feed (<code>cve</code>)</li>
-  <li>Refresh what the scanner finds with, daily and over the feed (<code>probes</code>)</li>
-</ul>
-<h4>Fixes</h4>
-<ul>
-  <li>Stop five false positives seen on the live bench (<code>plugins</code>)</li>
-  <li>Claim a CVE only when the check shows it, not on presence (<code>plugins</code>)</li>
-  <li>Run UDP, mail and CGI checks where the services really are (<code>plugins</code>)</li>
-  <li>Report RC4, 3DES and TLS 1.0 that a combined probe hid (<code>tls</code>)</li>
-  <li>Refuse cross-site changes, frame the UI nowhere, check what standalone serves (<code>security</code>)</li>
-  <li>Networks are created and deleted whole; imports are bounded (<code>targets</code>)</li>
-  <li>Report an exposed Apache mod_status page (<code>http</code>)</li>
-  <li>OpenSSH patch levels, KEV from the catalog, unescaped Cisco bounds (<code>cverules</code>)</li>
-  <li>Close waits for the background loops before the database closes (<code>app</code>)</li>
-  <li>A scan names the schedule that launched it (<code>schedules</code>)</li>
-  <li>API client survives odd error bodies, hung requests; query on every method (<code>frontend</code>)</li>
-  <li>One load-error toast, not a stream; say when a setting was not saved (<code>frontend</code>)</li>
-  <li>Add and delete a network with one request each (<code>frontend</code>)</li>
-  <li>Table rows keep their row role; numbers in the UI's own locale (<code>frontend</code>)</li>
-  <li>The PDF prints Cyrillic and other non-Latin text (<code>reports</code>)</li>
-  <li>Report a detection whose product has no CVE range (<code>packs</code>)</li>
-  <li>Give the sweep headers, detect, and the method it issues (<code>cgi</code>)</li>
-  <li>Run both tiers through the engine, and fix what that found (<code>sdk</code>)</li>
-  <li>Stop evidence claiming a reply contained what was missing (<code>checks</code>)</li>
-  <li>Do not announce a feature the release took back (<code>release</code>)</li>
-</ul>
-<h4>Performance</h4>
-<ul>
-  <li>Write a task's findings and log lines in one transaction each (<code>engine</code>)</li>
-  <li>A read-only connection pool beside the single writer (<code>storage</code>)</li>
-  <li>Index the findings list's default order (<code>storage</code>)</li>
-  <li>Keep Recharts and TanStack Table out of the startup path (<code>frontend</code>)</li>
-  <li>A live scan page follows the events and polls only to reconcile (<code>frontend</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.6.0" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.10">
-      <h2>v1.5.10 <span class="meta">· 2026-11-11</span></h2>
-<h4>Fixes</h4>
-<ul>
-  <li>Never truncate a log another copy still has open (<code>desktop</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.10" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.9">
-      <h2>v1.5.9 <span class="meta">· 2026-11-11</span></h2>
-<h4>New</h4>
-<ul>
-  <li>Keep the interface settings on the server (<code>settings</code>)</li>
-</ul>
-<h4>Fixes</h4>
-<ul>
-  <li>Report what the sweep actually probed, slow down before giving up (<code>cgi</code>)</li>
-  <li>Probe the target's virtual host, not the default one (<code>cgi</code>)</li>
-  <li>Honour exclude_group_id; list addresses in address order (<code>targets</code>)</li>
-  <li>Name the host of every finding; make the coverage notice readable (<code>reports</code>)</li>
-  <li>Classify connection errors with the codes Windows returns (<code>net</code>)</li>
-  <li>One running copy per database (<code>app</code>)</li>
-  <li>Close the database when startup fails part-way (<code>app</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.9" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.8">
-      <h2>v1.5.8 <span class="meta">· 2026-10-27</span></h2>
-<h4>Fixes</h4>
-<ul>
-  <li>Treat a hyphenated hostname as a host, not a range (<code>targets</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.8" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.7">
-      <h2>v1.5.7 <span class="meta">· 2026-10-23</span></h2>
-<h4>New</h4>
-<ul>
-  <li>Add a network (CIDR or range) as one entry and scan it whole (<code>targets</code>)</li>
-  <li>Import networks from CSV as one entry each, listing refused rows by line (<code>targets</code>)</li>
-</ul>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.7" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.6">
-      <h2>v1.5.6 <span class="meta">· 2026-10-06</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.6" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.4">
-      <h2>v1.5.4 <span class="meta">· 2026-09-30</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.4" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.3">
-      <h2>v1.5.3 <span class="meta">· 2026-08-11</span></h2>
-<h3>What's in this release</h3>
-<p>The app now writes <code>desktop.log</code> next to its database, so if it fails to start before the window appears it records why instead of closing silently.</p>
-<p>Release builds switched to Wails' production configuration. Earlier downloads were development builds and shipped developer tooling that end users never need; the Windows binary is about 3 MB smaller as a result.</p>
-<p>Built with Go 1.26.5.</p>
-<h3>Windows: the SmartScreen warning</h3>
-<p><strong>These binaries are not code-signed.</strong> Windows attaches a "downloaded from the internet" mark to the file and SmartScreen warns before running anything it has no reputation for. The application is not modified in any way — this is what Windows shows for any unsigned download.</p>
-<p>To run it, click <strong>More info</strong> → <strong>Run anyway</strong>.</p>
-<p>If nothing happens at all when you double-click, you are most likely signed in as the built-in <code>Administrator</code> account. Windows cannot display the SmartScreen dialog for that account and refuses the launch without showing anything. Clear the mark and it will start:</p>
-<pre><code>Unblock-File -Path .\ShadowSecurityScanner-windows-amd64.exe</code></pre>
-<p>Some antivirus products also flag unsigned security tools heuristically. This scanner contains thousands of CVE identifiers and references to public exploit databases, which is exactly what it needs to do its job and exactly what generic machine-learning detections react to.</p>
-<h3>macOS</h3>
-<p>The DMG is signed with a Developer ID and notarized by Apple, so it opens normally with no Gatekeeper warning.</p>
-<h3>Linux</h3>
-<p>Mark the file executable before running it:</p>
-<pre><code>chmod +x ShadowSecurityScanner-linux-amd64
-./ShadowSecurityScanner-linux-amd64</code></pre>
-<p>Requires GTK 4 and WebKitGTK 6.0.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.3" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.2">
-      <h2>v1.5.2 <span class="meta">· 2026-08-11</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.2" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.1">
-      <h2>v1.5.1 <span class="meta">· 2026-08-09</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.1" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.5.0">
-      <h2>v1.5.0 <span class="meta">· 2026-08-09</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.5.0" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.4.2">
-      <h2>v1.4.2 <span class="meta">· 2026-07-06</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.4.2" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.4.1">
-      <h2>v1.4.1 <span class="meta">· 2026-07-06</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.4.1" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.4.0">
-      <h2>v1.4.0 <span class="meta">· 2026-07-06</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.4.0" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.2.1">
-      <h2>v1.2.1 <span class="meta">· 2026-07-03</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.2.1" rel="noreferrer">Release page &amp; downloads →</a></p>
-    </section>
-    <section id="v1.2.0">
-      <h2>v1.2.0 <span class="meta">· 2026-07-03</span></h2>
-<p>Build release — bug fixes, catalog and dependency updates.</p>
-      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.2.0" rel="noreferrer">Release page &amp; downloads →</a></p>
     </section>
     <div class="cta-band">
       <h2 style="margin-top:0">Get the latest build</h2>
