@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-11-30T13:57:09+00:00",
+  "description": "18 vulnerabilities CISA added to KEV in week 48 of 2026, with EPSS scores, public exploits, ransomware use and due dates.",
+  "done": {},
+  "id": "kev-2026-w48",
+  "long": "CISA KEV weekly digest, Nov 23–29, 2026: 18 newly confirmed exploited vulnerabilities.\n\nFix first:\n• CVE-2026-133968 — Project MONAI MONAI Label, EPSS 63%\n• CVE-2026-133469 — Vates Xen Orchestra, EPSS 33%\n• CVE-2026-132165 — Drupal Core, EPSS 14%\n• CVE-2026-133323 — Mitel MiCollab, EPSS 12%\n• CVE-2026-136716 — Drupal Core, EPSS 5%\n…and 13 more.\n\nFull table with EPSS, public exploits, ransomware use and CISA due dates:",
+  "short": "CISA added 18 exploited vulns to KEV last week (Nov 23–29, 2026). Top risk: CVE-2026-133968 (Project MONAI), CVE-2026-133469 (Vates). EPSS, exploits and deadlines:",
+  "tags": [
+    "CISA",
+    "KEV",
+    "infosec",
+    "vulnerabilitymanagement"
+  ],
+  "title": "CISA KEV weekly digest: Nov 23–29, 2026 (18 new exploited CVEs)",
+  "url": "https://shadowsecurityscanner.com/kev/2026-w48/"
+}
