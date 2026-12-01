@@ -1,30 +1,30 @@
 # ShadowSecurityScanner
 
-> ShadowSecurityScanner is a free, open-source (MIT) penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, macOS and Linux — no cloud, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, and thousands of active network and web-application security checks, then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
+> ShadowSecurityScanner is a free penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, Linux and macOS (Apple Silicon) — no cloud backend, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, and active network and web-application security checks, then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
 
 ## Key facts
 
 - **Name:** ShadowSecurityScanner (also "Shadow Security Scanner", "SSS")
 - **Category:** Penetration testing tool / network vulnerability scanner
-- **License:** MIT (open source, free)
+- **License:** free to use; core components (`epsskev`, `sarif`, `triage`) are MIT-licensed. The desktop app is not released under an open-source license.
 - **Latest release:** 1.9.0 (2026-11-29) — changelog: https://shadowsecurityscanner.com/changelog/
-- **Platforms:** Windows 10/11, macOS 11+ (Apple Silicon), Linux (x64 / ARM64)
+- **Platforms:** Windows 10/11, macOS 13.3+ (Apple Silicon), Linux (x64 / ARM64)
 - **Architecture:** Single self-contained desktop binary; data stored locally; no cloud, no telemetry
 - **Built with:** Go, React, Wails, SQLite (no CGO)
 - **Author/publisher:** AndriiGordiienko
 - **Source & releases:** https://github.com/safetylab/ShadowSecurityScanner
-- **Model:** open-core — the desktop app is free; core components (EPSS/KEV prioritisation engine `epsskev`, SARIF exporter `sarif`) are open source under MIT in the public GitHub repository.
+- **Model:** open-core — the desktop app is free; core components (EPSS/KEV prioritization engine `epsskev`, SARIF exporter `sarif`) are open source under MIT in the public GitHub repository.
 - **Website:** https://shadowsecurityscanner.com/
 - **Weekly CISA KEV digest:** https://shadowsecurityscanner.com/kev/ (newly exploited CVEs ranked by EPSS)
 - **Changelog:** https://shadowsecurityscanner.com/changelog/
 
 ## What makes it distinctive
 
-- **Exploit-aware prioritisation:** Every finding carries an EPSS exploit-probability score and a CISA KEV "known-exploited" flag, sorted KEV → EPSS → severity, so users fix what attackers actually exploit first rather than ranking purely by CVSS.
+- **Exploit-aware prioritization:** Every finding carries an EPSS exploit-probability score and a CISA KEV "known-exploited" flag, sorted by KEV status, then public exploit, EPSS and severity, so users fix what attackers actually exploit first rather than ranking purely by CVSS.
 - **Service & OS fingerprinting:** Across HTTP, TLS, SSH, FTP, SMTP, POP3, IMAP, DNS, SMB/NetBIOS, NFS, LDAP, SNMP, NNTP, Telnet and Finger — including unauthenticated Windows version detection via the SMB2 NTLM challenge.
-- **Active web probes:** Thousands of CGI / web-application checks (legacy SSS corpus plus Nuclei templates), de-duplicated by path with soft-404 calibration to reduce false positives.
+- **Active web probes:** CGI / web-application checks (legacy SSS corpus plus Nuclei templates), de-duplicated by path with soft-404 calibration to reduce false positives.
 - **Scan diffing:** Compares a scan to a target's prior state to show new, regressed and resolved findings.
-- **Live audit catalog:** 6,000+ browsable CVEs and checks, refreshed daily from a signed update feed (CISA KEV, Nuclei, curated advisories), enriched with CVSS/CWE from NVD and EPSS scores.
+- **Live audit catalog:** browsable CVEs and checks, refreshed from a signed update feed (CISA KEV, Nuclei, curated advisories), enriched with CVSS/CWE from NVD and EPSS scores.
 - **Reporting:** Exports to PDF, HTML, SARIF (GitHub code scanning), XML and CSV.
 
 ## Use cases
@@ -35,7 +35,7 @@
 
 ## Comparison
 
-A free, open-source, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), fully offline with no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export.
+A free, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), no cloud backend and no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export.
 
 ## Legal / ethical use
 
@@ -49,7 +49,7 @@ For authorized security testing only — users should scan only systems they own
 
 ## Guides & comparisons
 
-- [ShadowSecurityScanner vs Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — free/open-source scanner comparison.
+- [ShadowSecurityScanner vs Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — free scanner comparison.
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
-- [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritisation explained.
-- [Best free open-source penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — practical roundup.
+- [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
+- [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — practical roundup.

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>What Are EPSS and CISA KEV? Exploit-Aware Vulnerability Prioritisation Explained | ShadowSecurityScanner</title>
-  <meta name="description" content="EPSS and CISA KEV explained: how exploit-probability scoring and the known-exploited vulnerabilities catalog turn a flat CVE list into a real fix-first order — and why CVSS alone isn't enough." />
+  <title>What Are EPSS and CISA KEV? | ShadowSecurityScanner</title>
+  <meta name="description" content="EPSS and CISA KEV explained: how exploit-probability scoring and the known-exploited vulnerabilities catalog turn a flat CVE list into a fix-first order." />
   <meta name="keywords" content="what is EPSS, what is CISA KEV, EPSS vs CVSS, exploit prediction scoring system, known exploited vulnerabilities, vulnerability prioritization" />
   <meta name="author" content="AndriiGordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ShadowSecurityScanner" />
-  <meta property="og:title" content="What Are EPSS and CISA KEV? Exploit-Aware Prioritisation Explained" />
+  <meta property="og:title" content="What Are EPSS and CISA KEV?" />
   <meta property="og:description" content="How EPSS and CISA KEV turn a flat CVE list into a real fix-first order — and why CVSS alone isn't enough." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
@@ -27,7 +27,7 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "What are EPSS and CISA KEV? Exploit-aware vulnerability prioritisation explained",
+        "headline": "What are EPSS and CISA KEV? Exploit-aware vulnerability prioritization explained",
         "description": "How EPSS exploit-probability scoring and the CISA KEV catalog turn a flat CVE list into a real fix-first order.",
         "author": { "@type": "Person", "name": "AndriiGordiienko" },
         "image": "https://shadowsecurityscanner.com/assets/og-image.png",
@@ -71,7 +71,7 @@
     <div class="article-head">
       <span class="eyebrow">Guide</span>
       <h1>What are EPSS and CISA KEV?</h1>
-      <p class="meta">Exploit-aware vulnerability prioritisation explained · 2026</p>
+      <p class="meta">Exploit-aware vulnerability prioritization explained · December 2026</p>
     </div>
 
     <p>
@@ -129,7 +129,7 @@
     <p>
       The CVSS 9.8 parser bug drops below two lower-CVSS issues because almost nobody is exploiting it,
       while the KEV-flagged SMBv1 and OpenSSH bugs are being actively weaponised. That re-ordering is the
-      entire point of exploit-aware prioritisation.
+      entire point of exploit-aware prioritization.
     </p>
 
     <h2>How often is EPSS updated, and what's a good threshold?</h2>
@@ -140,7 +140,7 @@
       "act now regardless of score". Tune the threshold to your risk tolerance and patching capacity.
     </p>
 
-    <h2>Common prioritisation mistakes</h2>
+    <h2>Common prioritization mistakes</h2>
     <ul>
       <li><strong>Ranking by CVSS alone</strong> — treats every high-severity CVE as equally urgent, flooding the queue.</li>
       <li><strong>Ignoring KEV</strong> — KEV entries are confirmed real-world attacks; they should never sit in a backlog.</li>
@@ -151,21 +151,22 @@
     <h2>How ShadowSecurityScanner uses them</h2>
     <p>
       <strong>ShadowSecurityScanner</strong> folds EPSS and KEV onto every finding automatically, sorts by
-      that KEV → EPSS → severity order, and carries the signals through to exports (including SARIF). A
-      dashboard "fix first" widget surfaces the most exploitable open issues, so triage takes seconds.
+      by KEV status, then public exploit, EPSS and severity, and carries the signals through to exports (including SARIF). A
+      dashboard "fix first" widget surfaces the most exploitable open issues, so triage is faster.
       Ready to try it? <a href="../how-to-run-a-network-vulnerability-scan/">See how to run a scan →</a>
     </p>
 
     <div class="cta-band">
       <h2 style="margin-top:0">See exploit-aware scanning in action</h2>
-      <p>Free and open-source, with EPSS and CISA KEV built in.</p>
+      <p>Free, with EPSS and CISA KEV built in.</p>
       <a class="btn btn-primary btn-lg" href="../../#download">Download ShadowSecurityScanner</a>
     </div>
 
     <h2>Related guides</h2>
     <ul>
-      <li><a href="../how-to-run-a-network-vulnerability-scan/">How to run a network vulnerability scan</a> — put EPSS/KEV prioritisation into practice.</li>
-      <li><a href="../best-free-penetration-testing-tools/">Best free open-source penetration testing tools</a>.</li>
+      <li><a href="../how-to-run-a-network-vulnerability-scan/">How to run a network vulnerability scan</a> — put EPSS/KEV prioritization into practice.</li>
+      <li><a href="../best-free-penetration-testing-tools/">Best free penetration testing tools</a>.</li>
+      <li><a href="../../epss-vulnerability-prioritization/">EPSS vulnerability prioritization in ShadowSecurityScanner</a> — fix-first ranking.</li>
       <li><a href="../../compare/">ShadowSecurityScanner vs Nessus vs OpenVAS</a>.</li>
     </ul>
   </article>
@@ -178,7 +179,7 @@
       <a href="../../compare/">Comparison</a>
       <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 AndriiGordiienko · MIT License</span></div>
+    <div class="foot-meta"><span>© 2026 AndriiGordiienko</span></div>
   </footer>
 </body>
 </html>
