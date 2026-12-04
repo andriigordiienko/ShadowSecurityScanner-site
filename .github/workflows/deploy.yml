@@ -4,6 +4,12 @@ name: Deploy site
 # marketing workflow after it regenerates pages (a push made with the job's
 # GITHUB_TOKEN does not trigger workflows, so it calls this one directly).
 #
+# It also serves the scanner's catalog feed under /feed/: the desktop app
+# fetches https://shadowsecurityscanner.com/feed/catalog-manifest.json for its
+# audit catalog updates. The source repo publishes the feed once a day to the
+# gh-pages branch of safetylab/ShadowSecurityScanner; every deploy copies it
+# here, and a run every 6 hours brings each day's feed in.
+#
 # Targets:
 #   - GitHub Pages: always. Serves the custom domain once Pages has
 #     shadowsecurityscanner.com set and DNS points at GitHub (marketing/README.md).
@@ -15,6 +21,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "47 */6 * * *"  # the day's catalog feed (see above)
   workflow_dispatch: {}
   workflow_call: {}
 
@@ -40,6 +48,35 @@ jobs:
           rsync -a --exclude='.*' --exclude='_site' --exclude='marketing/' --exclude='articles/' \
                 --exclude='scripts/' --exclude='*.md' ./ _site/
           find _site -maxdepth 1 | sort
+      # The catalog feed's manifest and the packs it lists, each pack checked
+      # against the manifest's SHA-256. A feed that does not check out fails
+      # the build, and the site keeps the last deployment's feed.
+      - name: Add the catalog feed
+        env:
+          FEED_REPO: https://github.com/safetylab/ShadowSecurityScanner.git
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch gh-pages "$FEED_REPO" "$RUNNER_TEMP/feed"
+          mkdir -p _site/feed
+          python3 - "$RUNNER_TEMP/feed" _site/feed <<'EOF'
+          import hashlib, json, os, shutil, sys
+          src, dst = sys.argv[1], sys.argv[2]
+          manifest = json.load(open(os.path.join(src, "catalog-manifest.json")))
+          packs = manifest.get("packs") or []
+          if not packs:
+              sys.exit("the feed's manifest lists no packs")
+          for p in packs:
+              name = p["file"]
+              if os.path.basename(name) != name or name.startswith("."):
+                  sys.exit(f"pack file {name!r} is not a plain file name")
+              with open(os.path.join(src, name), "rb") as f:
+                  if hashlib.sha256(f.read()).hexdigest() != p["sha256"]:
+                      sys.exit(f"{name}: its SHA-256 is not the manifest's")
+              shutil.copyfile(os.path.join(src, name), os.path.join(dst, name))
+          shutil.copyfile(os.path.join(src, "catalog-manifest.json"), os.path.join(dst, "catalog-manifest.json"))
+          print(f"feed {manifest.get('latest_version')}: {len(packs)} packs")
+          EOF
+          ls -l _site/feed
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
