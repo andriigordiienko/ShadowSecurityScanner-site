@@ -241,9 +241,13 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
       <a href="{up}guides/">Guides</a>
       <a href="{up}kev/">KEV digest</a>
       <a href="{up}changelog/">Changelog</a>
+      <a href="{up}about/">About</a>
+      <a href="{up}privacy/">Privacy</a>
+      <a href="{up}license/">License</a>
+      <a href="{up}contact/">Contact</a>
       <a href="https://github.com/{PUBLIC_REPO}" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
-    <div class="foot-meta"><span>© {today().year} AndriiGordiienko · MIT License</span></div>
+    <div class="foot-meta"><span>© {today().year} AndriiGordiienko · open-source components MIT-licensed</span></div>
   </footer>
 </body>
 </html>

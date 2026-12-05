@@ -5,28 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>Security Guides | ShadowSecurityScanner</title>
-  <meta name="description" content="Practical guides on penetration testing and network vulnerability scanning, including EPSS and CISA KEV prioritization and free tools." />
-  <meta name="keywords" content="penetration testing guide, how to run a vulnerability scan, EPSS KEV explained, free pentest tools, vulnerability scanning tutorial" />
+  <title>Penetration testing and vulnerability scanning guides</title>
+  <meta name="description" content="Practical guides on penetration testing and network vulnerability scanning: EPSS and KEV, free tools, scan walkthroughs and comparisons." />
   <meta name="author" content="AndriiGordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/guides/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Security Guides | ShadowSecurityScanner" />
-  <meta property="og:description" content="Practical guides on penetration testing and network vulnerability scanning." />
+  <meta property="og:title" content="Penetration testing and vulnerability scanning guides" />
+  <meta property="og:description" content="Practical guides on penetration testing and network vulnerability scanning: EPSS and KEV, free tools, scan walkthroughs and comparisons." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/guides/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Security Guides",
-    "description": "Guides on penetration testing and network vulnerability scanning.",
-    "url": "https://shadowsecurityscanner.com/guides/"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Security Guides",
+      "url": "https://shadowsecurityscanner.com/guides/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://shadowsecurityscanner.com/guides/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -36,7 +56,7 @@
       <span>Shadow<strong>Security</strong>Scanner</span>
     </a>
     <div class="header-cta">
-      <a class="btn btn-ghost" href="../compare/">vs Nessus</a>
+      <a class="btn btn-ghost" href="../compare/">Compare</a>
       <a class="btn btn-primary" href="../#download">Download</a>
     </div>
   </header>
@@ -47,41 +67,80 @@
     <div class="section-head">
       <span class="eyebrow">Guides</span>
       <h1>Penetration testing &amp; vulnerability scanning guides</h1>
-      <p>Practical guides for security engineers, sysadmins and red teams.</p>
+      <p>Practical guides for security engineers, sysadmins and red teams. New to scanning? Start with the first two.</p>
     </div>
+    <h2>Start here</h2>
     <div class="guide-cards">
-      <a class="card" href="how-to-run-a-network-vulnerability-scan/">
-        <div class="card-ic">🛰️</div>
-        <h3>How to run a network vulnerability scan</h3>
-        <p>A step-by-step walkthrough — from authorization and target selection to scanning, triage and reporting.</p>
-      </a>
       <a class="card" href="what-is-epss-and-kev/">
         <div class="card-ic">🔥</div>
         <h3>What are EPSS and CISA KEV?</h3>
-        <p>How exploit-probability scoring and the known-exploited catalog turn a flat CVE list into a real fix-first order.</p>
+        <p>How exploit-probability scoring and the known-exploited catalog turn a flat CVE list into a fix-first order.</p>
       </a>
+      <a class="card" href="how-to-run-a-network-vulnerability-scan/">
+        <div class="card-ic">🛰️</div>
+        <h3>How to run a network vulnerability scan</h3>
+        <p>A step-by-step walkthrough, from authorization and target selection to scanning, triage and reporting.</p>
+      </a>
+    </div>
+    <h2>Tools and comparisons</h2>
+    <div class="guide-cards">
       <a class="card" href="best-free-penetration-testing-tools/">
         <div class="card-ic">🧰</div>
-        <h3>Best free penetration testing tools</h3>
-        <p>A practical roundup of free pentest and vulnerability-scanning tools, and where each one fits.</p>
+        <h3>Best free pentest tools</h3>
+        <p>A roundup of free penetration testing and vulnerability scanning tools, and where each one fits.</p>
       </a>
+      <a class="card" href="../open-source-vulnerability-scanner/">
+        <div class="card-ic">🔓</div>
+        <h3>Open-source vulnerability scanners</h3>
+        <p>Which scanners are open source, which are only free to use, and how they differ.</p>
+      </a>
+      <a class="card" href="../nessus-free/">
+        <div class="card-ic">🆓</div>
+        <h3>Is Nessus free?</h3>
+        <p>What Nessus Essentials allows (5 IP addresses, non-commercial use) and when a free alternative fits.</p>
+      </a>
+      <a class="card" href="../windows-vulnerability-scanner/">
+        <div class="card-ic">🪟</div>
+        <h3>Windows vulnerability scanner</h3>
+        <p>Native Windows builds, SMB and version checks, and the limits to keep in mind.</p>
+      </a>
+    </div>
+    <h2>Data and updates</h2>
+    <div class="guide-cards">
       <a class="card" href="../kev/">
         <div class="card-ic">📅</div>
         <h3>CISA KEV weekly digest</h3>
         <p>Every week's newly exploited vulnerabilities, ranked by EPSS, with public exploits and patch deadlines.</p>
       </a>
+      <a class="card" href="../changelog/">
+        <div class="card-ic">📝</div>
+        <h3>Changelog</h3>
+        <p>Every release with its notes: new checks, fixes and performance work.</p>
+      </a>
     </div>
   </section>
+  <article class="article" style="padding-top:0">
+    <div class="cta-band">
+      <h2 style="margin-top:0">Find known-exploited vulnerabilities on your network</h2>
+      <p>ShadowSecurityScanner flags every KEV entry and sorts by EPSS.</p>
+      <a class="btn btn-primary btn-lg" href="../#download">Download ShadowSecurityScanner</a>
+    </div>
+  </article>
 
   <footer class="site-footer">
     <div class="foot-brand"><img src="../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
     <nav class="foot-nav">
       <a href="../">Home</a>
-      <a href="../compare/">Comparison</a>
-      <a href="../#download">Download</a>
+      <a href="../guides/">Guides</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../license/">License</a>
+      <a href="../contact/">Contact</a>
       <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 AndriiGordiienko</span></div>
+    <div class="foot-meta"><span>© 2026 AndriiGordiienko · open-source components MIT-licensed</span></div>
   </footer>
 </body>
 </html>

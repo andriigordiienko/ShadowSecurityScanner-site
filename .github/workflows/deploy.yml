@@ -10,6 +10,10 @@ name: Deploy site
 # gh-pages branch of safetylab/ShadowSecurityScanner; every deploy copies it
 # here, and a run every 6 hours brings each day's feed in.
 #
+# On scheduled and manual runs the build first syncs the site with the latest
+# public release (version in the page data, llms.txt, /changelog/) and commits
+# what changed. It does not queue social posts: marketing.yml does that.
+#
 # Targets:
 #   - GitHub Pages: always. Serves the custom domain once Pages has
 #     shadowsecurityscanner.com set and DNS points at GitHub (marketing/README.md).
@@ -22,7 +26,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "47 */6 * * *"  # the day's catalog feed (see above)
+    - cron: "47 */6 * * *"  # the day's catalog feed and the latest release (see above)
   workflow_dispatch: {}
   workflow_call: {}
 
@@ -38,14 +42,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Write access is only for the final commit of the release sync (below).
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main  # the marketing workflow pushes right before calling this
+          fetch-depth: 0  # sitemap lastmod is read from git history
+      - name: Sync with the latest release
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # without it GitHub allows 60 API calls an hour per runner IP
+          SKIP_ANNOUNCE: "1"  # no social post from here; see the header
+        # A failed sync must not stop the deploy: the catalog feed comes from the same run.
+        run: |
+          if ! python3 marketing/run.py release; then
+            echo "::warning::release sync failed; deploying the pages as they were"
+            git checkout -- .
+          fi
+      - name: Sitemap lastmod from git history
+        run: python3 marketing/lastmod.py
       # Only the public site: no automation code, data, drafts or docs.
+      # .well-known/ is published (security.txt) even though dot-files are not.
       - name: Assemble _site
         run: |
-          rsync -a --exclude='.*' --exclude='_site' --exclude='marketing/' --exclude='articles/' \
+          rsync -a --include='/.well-known/' --include='/.well-known/**' --exclude='.*' \
+                --exclude='_site' --exclude='marketing/' --exclude='articles/' \
                 --exclude='scripts/' --exclude='*.md' ./ _site/
           find _site -maxdepth 1 | sort
       # The catalog feed's manifest and the packs it lists, each pack checked
@@ -80,6 +105,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Last, and not allowed to fail the deploy: a push that loses a race with
+      # another commit is picked up by the next scheduled run.
+      - name: Commit the release sync
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo "nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "site: sync with the latest release [skip ci]"
+          git push origin HEAD:main
 
   pages:
     needs: build

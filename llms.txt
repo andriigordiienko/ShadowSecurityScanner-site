@@ -7,7 +7,7 @@
 - **Name:** ShadowSecurityScanner (also "Shadow Security Scanner", "SSS")
 - **Category:** Penetration testing tool / network vulnerability scanner
 - **License:** free to use; core components (`epsskev`, `sarif`, `triage`) are MIT-licensed. The desktop app is not released under an open-source license.
-- **Latest release:** 1.9.0 (2026-11-29) — changelog: https://shadowsecurityscanner.com/changelog/
+- **Latest release:** 1.9.13 (2026-12-04) — changelog: https://shadowsecurityscanner.com/changelog/
 - **Platforms:** Windows 10/11, macOS 13.3+ (Apple Silicon), Linux (x64 / ARM64)
 - **Architecture:** Single self-contained desktop binary; data stored locally; no cloud, no telemetry
 - **Built with:** Go, React, Wails, SQLite (no CGO)
@@ -53,3 +53,6 @@ For authorized security testing only — users should scan only systems they own
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
 - [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
 - [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — practical roundup.
+- [Open-source vulnerability scanners](https://shadowsecurityscanner.com/open-source-vulnerability-scanner/) — which scanners are open source, which are only free to use.
+- [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IP addresses, non-commercial use) and free alternatives.
+- [About](https://shadowsecurityscanner.com/about/), [Privacy](https://shadowsecurityscanner.com/privacy/), [License](https://shadowsecurityscanner.com/license/), [Contact](https://shadowsecurityscanner.com/contact/) — who publishes the project, what the app connects to, which parts are MIT-licensed, and how to reach the maintainer.

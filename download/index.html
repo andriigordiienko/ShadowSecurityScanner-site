@@ -3,39 +3,50 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Download the Free Network Scanner | ShadowSecurityScanner</title>
-  <meta name="description" content="Download the latest release (v1.9.0) for Windows, Linux and macOS (Apple Silicon). One self-contained file per platform." />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>Download ShadowSecurityScanner for Windows, macOS, Linux</title>
+  <meta name="description" content="Download the latest ShadowSecurityScanner build for Windows, Linux or macOS (Apple Silicon), with requirements, signing status and how to verify the file." />
+  <meta name="author" content="AndriiGordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/download/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="ShadowSecurityScanner" />
-  <meta property="og:title" content="Download ShadowSecurityScanner — v1.9.0" />
-  <meta property="og:description" content="Latest release for Windows, Linux and macOS (Apple Silicon), with requirements for each platform." />
+  <meta property="og:title" content="Download ShadowSecurityScanner for Windows, macOS, Linux" />
+  <meta property="og:description" content="Download the latest ShadowSecurityScanner build for Windows, Linux or macOS (Apple Silicon), with requirements, signing status and how to verify the file." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/download/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Download ShadowSecurityScanner",
-        "description": "Latest release of ShadowSecurityScanner with builds and requirements for Windows, Linux and macOS (Apple Silicon).",
-        "url": "https://shadowsecurityscanner.com/download/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shadowsecurityscanner.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Download", "item": "https://shadowsecurityscanner.com/download/" }
-        ]
-      }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Download ShadowSecurityScanner",
+      "url": "https://shadowsecurityscanner.com/download/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Download",
+          "item": "https://shadowsecurityscanner.com/download/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -46,7 +57,7 @@
     </a>
     <div class="header-cta">
       <a class="btn btn-ghost" href="../compare/">Compare</a>
-      <a class="btn btn-primary" href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest">Releases</a>
+      <a class="btn btn-primary" href="../#download">Download</a>
     </div>
   </header>
 
@@ -56,13 +67,11 @@
     <div class="article-head">
       <span class="eyebrow">Download</span>
       <h1>Download ShadowSecurityScanner</h1>
-      <p class="meta">Latest release v1.9.0, published November 29, 2026 · checked December 1, 2026</p>
+      <p class="meta">Latest release <span data-latest-version>v1.9.13</span> · Windows, Linux and macOS (Apple Silicon)</p>
     </div>
 
-    <p>
-      ShadowSecurityScanner is a free network vulnerability scanner. Each platform gets one self-contained file.
-      Choose the build for your system from the table below.
-    </p>
+    <p>ShadowSecurityScanner is a free network vulnerability scanner. Each platform gets one self-contained file.
+    Choose the build for your system.</p>
 
     <h2>Builds and requirements</h2>
     <div class="table-wrap" style="margin:16px 0 24px">
@@ -87,35 +96,53 @@
       <li><strong>Linux:</strong> make the file executable with <code>chmod +x</code>, then run it.</li>
     </ul>
 
-    <h2>Checksums and source</h2>
-    <p>
-      The latest release does not attach checksum files. Download only from this page or from the
-      <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest">GitHub release page</a>.
-    </p>
+    <h2>Signing status</h2>
+    <ul>
+      <li><strong>macOS (Apple Silicon):</strong> signed with an Apple Developer ID certificate and notarized by Apple.
+      Gatekeeper accepts the release file without a workaround (checked December 5, 2026).</li>
+      <li><strong>Windows:</strong> the builds are not code-signed. The Windows x64 build we checked on December 5, 2026
+      has no digital signature, so Windows SmartScreen may warn you. Verify the checksum below before you run it.</li>
+      <li><strong>Linux:</strong> no code signing. Verify the checksum below.</li>
+    </ul>
+
+    <h2>Verify the checksum</h2>
+    <p>Releases that include a <code>SHA256SUMS</code> file list the SHA-256 hash of every file in the release.
+    It shows that your download is intact and matches the release; it does not prove who published the file.
+    Download it from the release page, then check your file:</p>
+    <ul>
+      <li>Linux and macOS: <code>sha256sum -c SHA256SUMS --ignore-missing</code></li>
+      <li>Windows (PowerShell): <code>Get-FileHash .\ShadowSecurityScanner-windows-amd64.exe -Algorithm SHA256</code>,
+      then compare the result with the matching line in <code>SHA256SUMS</code></li>
+    </ul>
+    <p>Releases published before the file was added do not have one. If you need to check a file from such a release, ask in <a href="https://github.com/safetylab/ShadowSecurityScanner/issues">GitHub issues</a>.</p>
 
     <h2>Before you scan</h2>
-    <p>
-      Scan only systems you own or are explicitly permitted to assess. For a walkthrough, read
-      <a href="../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.
-    </p>
+    <p>Scan only systems you own or are explicitly permitted to assess. For a walkthrough, read
+    <a href="../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.</p>
 
     <h2>Related</h2>
     <ul>
       <li><a href="../windows-vulnerability-scanner/">Windows vulnerability scanner</a></li>
       <li><a href="../epss-vulnerability-prioritization/">EPSS vulnerability prioritization</a></li>
-      <li><a href="../compare/">ShadowSecurityScanner vs Nessus vs OpenVAS</a></li>
+      <li><a href="../license/">License</a> and <a href="../privacy/">privacy</a></li>
     </ul>
+
   </article>
 
   <footer class="site-footer">
     <div class="foot-brand"><img src="../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
     <nav class="foot-nav">
       <a href="../">Home</a>
-      <a href="../compare/">Comparison</a>
       <a href="../guides/">Guides</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../license/">License</a>
+      <a href="../contact/">Contact</a>
       <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 AndriiGordiienko</span></div>
+    <div class="foot-meta"><span>© 2026 AndriiGordiienko · open-source components MIT-licensed</span></div>
   </footer>
 </body>
 </html>

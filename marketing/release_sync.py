@@ -8,11 +8,15 @@
 """
 from __future__ import annotations
 
+import os
 import re
 
 from lib import (PUBLIC_REPO, ROOT, SITE, CONFIG, cta, enqueue_post, esc, github, load_state,
                  log, md_to_html, now, page, parse_ts, save_state, sitemap_upsert,
                  write_if_changed)
+
+# Pages marked up as <span data-latest-version>…</span> show the latest version.
+VERSION_SPAN = re.compile(r"(<span data-latest-version>)[^<]*(</span>)")
 
 PLACEHOLDER = re.compile(r"^\s*Automated build of ", re.I)
 
@@ -38,6 +42,21 @@ def update_index(version: str) -> bool:
     s = p.read_text()
     s2 = re.sub(r'("softwareVersion":\s*")[^"]*(")', rf"\g<1>{version}\g<2>", s)
     return write_if_changed(p, s2)
+
+
+def update_version_spans(version: str) -> bool:
+    """Rewrites every <span data-latest-version> in the site's HTML pages."""
+    changed = False
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).parts
+        if rel[0].startswith(".") or rel[0] in ("marketing", "node_modules", "articles", "scripts"):
+            continue
+        s = p.read_text()
+        if "data-latest-version" not in s:
+            continue
+        s2 = VERSION_SPAN.sub(rf"\g<1>v{version}\g<2>", s)
+        changed |= write_if_changed(p, s2)
+    return changed
 
 
 def update_llms(version: str, date: str) -> bool:
@@ -141,12 +160,16 @@ def main() -> bool:
     version, date = latest["tag_name"].lstrip("v"), latest["published_at"][:10]
     changed = False
     changed |= update_index(version)
+    changed |= update_version_spans(version)
     changed |= update_llms(version, date)
     changed |= write_if_changed(ROOT / "changelog" / "index.html", render_changelog(rels))
     if changed:
         sitemap_upsert([("", date, "weekly", "1.0"), ("changelog/", date, "weekly", "0.6")])
     state = load_state()
-    announce(state, latest)
+    # SKIP_ANNOUNCE=1 keeps the site in step without queuing a social post
+    # (the scheduled deploy runs the sync this way; posting stays in marketing.yml).
+    if os.environ.get("SKIP_ANNOUNCE") != "1":
+        announce(state, latest)
     save_state(state)
     log(f"release sync: latest {latest['tag_name']} ({date}), site changed: {changed}")
     return changed

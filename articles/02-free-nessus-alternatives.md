@@ -1,21 +1,21 @@
 ---
 title: "Free and Open-Source Alternatives to Nessus in 2026"
 published: false
-description: "Nessus is great, but the free tier caps at 16 IPs. Here are the best free and open-source vulnerability scanners — and how to pick between them."
+description: "Nessus is great, but its free Essentials tier covers only 5 IPs. Here are the best free and open-source vulnerability scanners — and how to pick between them."
 tags: security, cybersecurity, opensource, devops
 ---
 
 [Nessus](https://www.tenable.com/products/nessus) is a fine scanner, but the free
-"Essentials" tier caps you at 16 IP addresses, and the full product is a paid
+"Essentials" tier covers up to 5 IP addresses, and the full product is a paid
 subscription. If you're a solo pentester, a small team, or just want something
 genuinely open-source, here are the free alternatives worth knowing — and where each one
 fits.
 
 ## 1. ShadowSecurityScanner — exploit-aware, zero-setup
 
-[ShadowSecurityScanner](https://andriigordiienko.github.io/ShadowSecurityScanner-site/)
-is a free, MIT-licensed network vulnerability scanner that runs as a **single desktop
-binary** on Windows, macOS and Linux — no server stack, no account, no telemetry. It does
+[ShadowSecurityScanner](https://shadowsecurityscanner.com/)
+is a free network vulnerability scanner that runs as a **single desktop
+binary** on Windows, macOS and Linux — no server stack, no account needed by default, no telemetry. Its core components are MIT-licensed. It does
 port scanning, service and OS fingerprinting, and thousands of network and web checks.
 
 Its standout feature is **exploit-aware prioritisation**: every finding is scored with
@@ -64,4 +64,4 @@ is you can build a complete, capable vulnerability-scanning stack without paying
 
 > A reminder: only scan systems you own or are explicitly authorized to test.
 
-*See a side-by-side [ShadowSecurityScanner vs Nessus vs OpenVAS comparison](https://andriigordiienko.github.io/ShadowSecurityScanner-site/compare/).*
+*See a side-by-side [ShadowSecurityScanner vs Nessus vs OpenVAS comparison](https://shadowsecurityscanner.com/compare/).*
