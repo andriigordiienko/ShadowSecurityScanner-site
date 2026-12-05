@@ -15,8 +15,9 @@ import re
 from lib import (CONFIG, PUBLIC_REPO, ROOT, SITE, dry_run, enqueue_post, http, json, load_state,
                  log, now, parse_ts, save_state)
 
-FOOTER = (f"\n\n---\n\n*ShadowSecurityScanner is a free, open-source (MIT) network vulnerability scanner "
-          f"for Windows, macOS and Linux that ranks findings by EPSS and CISA KEV. "
+FOOTER = (f"\n\n---\n\n*ShadowSecurityScanner is a free network vulnerability scanner "
+          f"for Windows, macOS and Linux that ranks findings by EPSS and CISA KEV; "
+          f"its core components are MIT-licensed. "
           f"[Website]({SITE}/) · [GitHub](https://github.com/{PUBLIC_REPO}) · "
           f"[Weekly KEV digest]({SITE}/kev/)*\n")
 

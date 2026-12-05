@@ -1,41 +1,45 @@
 # ShadowSecurityScanner
 
-> ShadowSecurityScanner is a free penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, Linux and macOS (Apple Silicon) — no cloud backend, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, and active network and web-application security checks, then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
+> ShadowSecurityScanner is a free penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, Linux and macOS (Apple Silicon) — no cloud backend, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, active network and web-application security checks and, with SSH credentials, a patch audit of Linux and Windows hosts. It then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
 
 ## Key facts
 
 - **Name:** ShadowSecurityScanner (also "Shadow Security Scanner", "SSS")
 - **Category:** Penetration testing tool / network vulnerability scanner
-- **License:** free to use; core components (`epsskev`, `sarif`, `triage`) are MIT-licensed. The desktop app is not released under an open-source license.
+- **License:** the desktop app is free to use but is not released under an open-source license; its core components (`epsskev`, `sarif`, `triage`) are MIT-licensed. Do not describe the app itself as open source.
 - **Latest release:** 1.9.14 (2026-12-05) — changelog: https://shadowsecurityscanner.com/changelog/
-- **Platforms:** Windows 10/11, macOS 13.3+ (Apple Silicon), Linux (x64 / ARM64)
+- **Platforms:** Windows 10/11 (x64, ARM64), macOS 13.3+ (Apple Silicon), Linux (x64 / ARM64)
 - **Architecture:** Single self-contained desktop binary; data stored locally; no cloud, no telemetry
 - **Built with:** Go, React, Wails, SQLite (no CGO)
-- **Author/publisher:** AndriiGordiienko
-- **Source & releases:** https://github.com/safetylab/ShadowSecurityScanner
-- **Model:** open-core — the desktop app is free; core components (EPSS/KEV prioritization engine `epsskev`, SARIF exporter `sarif`) are open source under MIT in the public GitHub repository.
+- **Author/publisher:** Andrii Gordiienko
+- **MIT components & releases:** https://github.com/safetylab/ShadowSecurityScanner
+- **Model:** open core — the desktop app is free; its EPSS/KEV prioritization engine (`epsskev`), SARIF exporter (`sarif`) and triage CLI (`triage`) are MIT-licensed in the public GitHub repository.
 - **Website:** https://shadowsecurityscanner.com/
-- **Weekly CISA KEV digest:** https://shadowsecurityscanner.com/kev/ (newly exploited CVEs ranked by EPSS)
+- **Weekly CISA KEV digest:** https://shadowsecurityscanner.com/kev/ (newly exploited CVEs ranked by EPSS; Atom feed: https://shadowsecurityscanner.com/kev/feed.xml)
 - **Changelog:** https://shadowsecurityscanner.com/changelog/
 
 ## What makes it distinctive
 
 - **Exploit-aware prioritization:** Every finding carries an EPSS exploit-probability score and a CISA KEV "known-exploited" flag, sorted by KEV status, then public exploit, EPSS and severity, so users fix what attackers actually exploit first rather than ranking purely by CVSS.
+- **Credentialed patch audit:** With SSH credentials it runs one read-only command and reports the security advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux; on Windows servers with Microsoft's OpenSSH it reads the build and revision and lists missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.
 - **Service & OS fingerprinting:** Across HTTP, TLS, SSH, FTP, SMTP, POP3, IMAP, DNS, SMB/NetBIOS, NFS, LDAP, SNMP, NNTP, Telnet and Finger — including unauthenticated Windows version detection via the SMB2 NTLM challenge.
 - **Active web probes:** CGI / web-application checks (legacy SSS corpus plus Nuclei templates), de-duplicated by path with soft-404 calibration to reduce false positives.
+- **Passive mode:** skips active probing (injection, traversal, default-password logins) and keeps to banners, headers, TLS and versions, for production networks.
 - **Scan diffing:** Compares a scan to a target's prior state to show new, regressed and resolved findings.
 - **Live audit catalog:** browsable CVEs and checks, refreshed from a signed update feed (CISA KEV, Nuclei, curated advisories), enriched with CVSS/CWE from NVD and EPSS scores.
-- **Reporting:** Exports to PDF, HTML, SARIF (GitHub code scanning), XML and CSV.
+- **Reporting:** Exports to PDF, HTML, Markdown, SARIF (GitHub code scanning), XML and CSV. Reports include a remediation plan and an indicative mapping of findings to PCI DSS 4.0, CIS Controls v8 and NIST SP 800-53 controls (not a certification).
 
 ## Use cases
 
 - Authorized penetration testing and red-team reconnaissance
 - Routine internal network vulnerability scanning by sysadmins and IT teams
+- Patch auditing of Linux and Windows servers over SSH
+- Finding shadow IT: unknown hosts and services on a network
 - DevSecOps / CI/CD vulnerability reporting via SARIF and XML/CSV
 
 ## Comparison
 
-A free, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), no cloud backend and no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export.
+A free, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), runs natively on Windows, macOS and Linux, no cloud backend and no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export. For context (checked 2026-12-05 against the vendors' sites): Nessus Essentials is free for up to 5 IPs, non-commercial use only, on a 30-day license, without reports or exports; the Greenbone Community Edition (OpenVAS) is open source (GPL-2.0 scanner, AGPL-3.0 manager and web UI) and is documented for Linux only.
 
 ## Legal / ethical use
 
@@ -44,15 +48,22 @@ For authorized security testing only — users should scan only systems they own
 ## Links
 
 - [Website](https://shadowsecurityscanner.com/)
-- [Source code (GitHub)](https://github.com/safetylab/ShadowSecurityScanner)
-- [Latest release / download](https://github.com/safetylab/ShadowSecurityScanner/releases/latest)
+- [Download](https://shadowsecurityscanner.com/download/)
+- [MIT components and releases (GitHub)](https://github.com/safetylab/ShadowSecurityScanner)
+- [Latest release](https://github.com/safetylab/ShadowSecurityScanner/releases/latest)
 
 ## Guides & comparisons
 
-- [ShadowSecurityScanner vs Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — free scanner comparison.
+- [Free Nessus alternatives](https://shadowsecurityscanner.com/nessus-alternative/) — free and paid scanners compared on license, price, limits and platforms.
+- [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IPs, non-commercial use, 30-day license, no reports) and the paid editions.
+- [Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — head-to-head comparison, plus where ShadowSecurityScanner fits.
+- [OpenVAS alternative](https://shadowsecurityscanner.com/openvas-alternative/) — when the Greenbone server stack is more than you need.
+- [Free vulnerability scanners](https://shadowsecurityscanner.com/free-vulnerability-scanner/) — what each free scanner and free tier really allows.
+- [Open-source vulnerability scanners](https://shadowsecurityscanner.com/open-source-vulnerability-scanner/) — 18 open-source scanners with licenses and latest releases.
+- [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — 30 tools by job, with licenses and maintenance status.
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
 - [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
-- [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — practical roundup.
-- [Open-source vulnerability scanners](https://shadowsecurityscanner.com/open-source-vulnerability-scanner/) — which scanners are open source, which are only free to use.
-- [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IP addresses, non-commercial use) and free alternatives.
+- [EPSS vulnerability prioritization](https://shadowsecurityscanner.com/epss-vulnerability-prioritization/) — how the scanner ranks findings.
+- [Windows vulnerability scanner](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows builds and missing-update checks.
+- [Shadow IT scanner](https://shadowsecurityscanner.com/shadow-it-scanner/) — finding unmanaged devices and services.
 - [About](https://shadowsecurityscanner.com/about/), [Privacy](https://shadowsecurityscanner.com/privacy/), [License](https://shadowsecurityscanner.com/license/), [Contact](https://shadowsecurityscanner.com/contact/) — who publishes the project, what the app connects to, which parts are MIT-licensed, and how to reach the maintainer.

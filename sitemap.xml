@@ -8,8 +8,8 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://shadowsecurityscanner.com/assets/og-image.png</image:loc>
-      <image:title>ShadowSecurityScanner — free open-source penetration testing and network vulnerability scanner</image:title>
-      <image:caption>Free open-source penetration testing tool and network vulnerability scanner with EPSS/KEV exploit-aware prioritisation.</image:caption>
+      <image:title>ShadowSecurityScanner — free network vulnerability scanner with EPSS and CISA KEV prioritization</image:title>
+      <image:caption>Free network vulnerability scanner and penetration testing tool for Windows, macOS and Linux, with EPSS and CISA KEV exploit-aware prioritization.</image:caption>
     </image:image>
   </url>
   <url>
@@ -137,6 +137,18 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shadowsecurityscanner.com/free-vulnerability-scanner/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shadowsecurityscanner.com/shadow-it-scanner/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/download/</loc>

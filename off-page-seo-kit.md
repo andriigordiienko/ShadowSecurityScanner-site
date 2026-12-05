@@ -17,28 +17,34 @@ Work this list **top-down** — items are ordered by ROI.
 Canonical facts to paste everywhere (keep consistent — AI models reward consistency):
 - Name: **ShadowSecurityScanner**
 - Site: **https://shadowsecurityscanner.com/**
-- Source: **https://github.com/safetylab/ShadowSecurityScanner**
-- One-liner: *Free, open-source network vulnerability scanner & penetration testing tool
-  that ranks findings by real-world exploitability (EPSS + CISA KEV). Single desktop app
-  for Windows, macOS, Linux. No cloud, no telemetry. MIT-licensed.*
+- Source of the MIT components and releases: **https://github.com/safetylab/ShadowSecurityScanner**
+- One-liner: *Free network vulnerability scanner & penetration testing tool that ranks
+  findings by real-world exploitability (EPSS + CISA KEV). Single desktop app for Windows,
+  macOS, Linux. No cloud, no telemetry. Core components (epsskev, sarif, triage) are MIT-licensed.*
+- License, in one line: **the app is free to use but is not released under an open-source
+  license; its core components are MIT.** Never call the app "open source" or "MIT-licensed"
+  in a listing: the site, `llms.txt` and the license page say otherwise, and AI answers pick
+  up the contradiction. (December 2026: the GitHub description, AlternativeTo and older copy
+  in this file still said "open-source … MIT".)
 
 ---
 
 ## 0. Do these first (30 min, highest ROI) — YOUR ACCOUNTS
 
-- [ ] **Kill the duplicate.** The old GitHub Pages copy is still live at
-      `https://andriigordiienko.github.io/ShadowSecurityScanner-site/` and duplicates the
-      whole site. In the repo: **Settings → Pages → Source → None** (disable), and delete
-      `.github/workflows/pages.yml`. (See §7 for detail.)
-- [ ] **Google Search Console** — https://search.google.com/search-console → add property
+- [x] **Duplicate resolved.** Since December 2, 2026 this repository serves the custom domain
+      through GitHub Pages, and `andriigordiienko.github.io/ShadowSecurityScanner-site/`
+      answers with a 301 to it. `safetylab.github.io/ShadowSecurityScanner/` (the gh-pages
+      branch of the scanner repo, which also hosts the catalog feed) still shows an old landing
+      page; its canonical points here.
+- [x] **Google Search Console** (verified; November 2026 data reviewed) — after any batch of new pages: **Sitemaps → resubmit**, **URL Inspection → Request indexing** for the new URLs. Original steps: https://search.google.com/search-console → add property
       `shadowsecurityscanner.com` → verify (the `google-site-verification` meta tag is
       already in every page: `pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0`, so "HTML tag"
       verification should pass immediately) → **Sitemaps → submit** `sitemap.xml` →
       **URL Inspection → Request indexing** for the homepage and both alternative pages.
-- [ ] **Bing Webmaster Tools** — https://www.bing.com/webmasters → add site → the
+- [ ] **Bing Webmaster Tools** — check that the site is verified and the sitemap submitted (deploys also ping IndexNow, which Bing reads). https://www.bing.com/webmasters → add site → the
       `msvalidate.01` meta tag (`443E917CAA9649CC2AD1E681049AB99F`) is already present →
       submit `sitemap.xml`. (Bing also feeds DuckDuckGo **and** ChatGPT search.)
-- [ ] **GitHub repo About** — set Website = `https://shadowsecurityscanner.com`; add topics:
+- [x] **GitHub repo About** — Website and topics are set; keep the description in line with the one-liner above. Topics:
       `penetration-testing` `vulnerability-scanner` `security-tools` `pentest` `epss`
       `cisa-kev` `cve` `network-security` `infosec` `sarif`.
 
@@ -57,16 +63,21 @@ Each of these ranks well itself and is frequently cited by AI assistants.
 - [ ] **Wikidata** entry once notable (feeds Knowledge Graph + AI).
 
 **Directory description (≤ 200 chars):**
-> Free, open-source network vulnerability scanner & penetration testing tool.
-> Service/OS fingerprinting, EPSS + CISA KEV exploit prioritisation, scan diffing,
-> SARIF/PDF reports. Windows/macOS/Linux. No cloud.
+> Free network vulnerability scanner & pentest tool. Fingerprinting, credentialed patch
+> audit, EPSS + CISA KEV prioritization, scan diffing, SARIF/PDF reports. Windows/macOS/Linux.
+
+**Listings that hold the "Nessus alternative" results (from the November 2026 review):**
+AlternativeTo (add as an alternative to Nessus, OpenVAS, Nexpose and Qualys; fix the
+listing's "open-source" wording), Capterra (one vendor listing also appears on GetApp and
+Software Advice), G2, SourceForge, and Softpedia (its "Shadow Security Scanner" page is the
+2015 Safety-Lab version at $499: ask them to update it). Reviews and likes only from real users.
 
 **Product Hunt tagline:**
-> The open-source vulnerability scanner that ranks findings by what's actually exploited.
+> The free vulnerability scanner that ranks findings by what's actually exploited.
 
 **Product Hunt first comment:**
-> Hi PH 👋 I rebuilt the classic Shadow Security Scanner as a free, MIT-licensed,
-> cross-platform desktop app. Most scanners hand you a flat CVE list sorted by CVSS —
+> Hi PH 👋 I rebuilt the classic Shadow Security Scanner as a free, cross-platform
+> desktop app (its core components are MIT-licensed). Most scanners hand you a flat CVE list sorted by CVSS —
 > this one folds in FIRST.org EPSS (30-day exploit probability) and the CISA KEV catalog
 > and sorts KEV → EPSS → severity, so you fix what attackers actually use first. One
 > binary, fully offline, exports PDF/HTML/SARIF. Feedback very welcome.
@@ -75,20 +86,20 @@ Each of these ranks well itself and is frequently cited by AI assistants.
 
 ## 2. Show HN
 
-**Title:** Show HN: ShadowSecurityScanner – open-source vuln scanner that ranks by EPSS/KEV
+**Title:** Show HN: ShadowSecurityScanner – free vuln scanner that ranks by EPSS/KEV
 
 **URL:** https://shadowsecurityscanner.com/
 
 **Body:**
-> I rebuilt the classic Shadow Security Scanner as a free, open-source, cross-platform
-> desktop app (Go + React + Wails). It does port scanning, service/OS fingerprinting and
+> I rebuilt the classic Shadow Security Scanner as a free, cross-platform desktop app
+> (Go + React + Wails); its EPSS/KEV engine, SARIF exporter and triage CLI are MIT-licensed. It does port scanning, service/OS fingerprinting and
 > thousands of network + web checks — but the part I care about most is prioritisation:
 > every finding carries its FIRST.org EPSS exploit probability and a CISA KEV flag, sorted
 > KEV → EPSS → severity, so you fix what attackers actually exploit first instead of
 > chasing CVSS 9.8s nobody uses.
 >
 > Single binary, runs entirely offline (no cloud, no telemetry), exports PDF/HTML/SARIF/
-> XML/CSV. MIT-licensed. Source: https://github.com/safetylab/ShadowSecurityScanner
+> XML/CSV. MIT components and releases: https://github.com/safetylab/ShadowSecurityScanner
 >
 > Feedback welcome — especially on the detection corpus and false-positive handling.
 
@@ -100,15 +111,16 @@ Each of these ranks well itself and is frequently cited by AI assistants.
 
 Read each subreddit's self-promotion rules first; lead with value, not a pitch.
 
-**Title:** I built a free open-source vuln scanner that prioritises findings by EPSS + CISA KEV
+**Title:** I built a free vuln scanner that prioritises findings by EPSS + CISA KEV
 
 **Body:**
 > Frustrated that most scanners dump a flat CVE list sorted by CVSS, I built an
-> open-source desktop scanner that folds in FIRST.org EPSS (30-day exploit probability)
+> free desktop scanner that folds in FIRST.org EPSS (30-day exploit probability)
 > and the CISA KEV catalog so triage reflects real-world exploitation. Single binary,
-> Windows/macOS/Linux, fully offline, MIT. Scan diffing + SARIF export too.
+> Windows/macOS/Linux, fully offline; the EPSS/KEV engine and SARIF exporter are MIT.
+> Scan diffing, credentialed patch audit over SSH and SARIF export too.
 > Would love feedback from people doing regular internal scans / pentests.
-> Site: https://shadowsecurityscanner.com/ — Source: https://github.com/safetylab/ShadowSecurityScanner
+> Site: https://shadowsecurityscanner.com/ — MIT components: https://github.com/safetylab/ShadowSecurityScanner
 
 ---
 
@@ -117,8 +129,9 @@ Read each subreddit's self-promotion rules first; lead with value, not a pitch.
 - [ ] Answer relevant questions on **Stack Exchange (Security)**, **Quora**, **Reddit**
       threads asking "free Nessus alternative?" / "open source vulnerability scanner?" —
       give a genuinely useful answer, mention the tool where it fits, link once.
-- [ ] Periodically ask ChatGPT / Gemini / Perplexity *"free open-source vulnerability
-      scanner"* and *"Nessus alternative"* and track whether the tool surfaces. Improvement
+- [ ] Periodically ask ChatGPT / Gemini / Perplexity *"free vulnerability scanner"*,
+      *"Nessus alternative with authenticated scanning"* and *"Nessus alternative"* and track
+      whether the tool surfaces, and whether the answer gets the license right. Improvement
       here tracks your mention count on Reddit/HN/GitHub.
 
 ---
@@ -132,10 +145,10 @@ Next, in priority order:
 - [ ] **Replace CSS mock-ups with real screenshots** (Google Images traffic + trust + AI).
 - [ ] **YouTube demo** (2–3 min). Title + description with target keywords; embed on-site
       with `VideoObject` schema. YouTube is the #2 search engine and heavily cited by AI.
-- [ ] **"Nessus Essentials 16-IP limit / free alternatives"** deep-dive.
+- [x] **"Is Nessus free?"** (`/nessus-free/`, Essentials is 5 IPs, not 16) and **Nessus alternatives** (`/nessus-alternative/`).
 - [ ] **"EPSS vs CVSS"** standalone deep-dive (expand the existing guide).
-- [ ] **"Best free vulnerability scanners 2026"** roundup (include competitors honestly —
-      roundups earn links and rank).
+- [x] **"Best free vulnerability scanners 2026"** roundup (`/free-vulnerability-scanner/`), plus
+      `/shadow-it-scanner/` and the 30-tool pentest guide (December 2026).
 
 ---
 
@@ -150,9 +163,12 @@ Next, in priority order:
 
 ## 7. Detail: disabling the duplicate GitHub Pages site
 
-The domain now points to your own server (Apache on 5.78.116.238), so the github.io copy
-serves the same content on a second URL = duplicate content that splits ranking signals.
-Two ways to resolve — **A is recommended**:
+*Resolved December 2, 2026: the domain moved to GitHub Pages from this repository, and the
+project github.io URL now redirects to it. Kept for history.*
+
+The domain pointed to your own server (Apache on 5.78.116.238), so the github.io copy
+served the same content on a second URL = duplicate content that splits ranking signals.
+Two ways to resolve — **A was recommended**:
 
 **A. Disable Pages (cleanest):**
 1. Repo → **Settings → Pages → Build and deployment → Source → None**.

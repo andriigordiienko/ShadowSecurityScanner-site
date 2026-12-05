@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>CISA KEV weekly digest · ShadowSecurityScanner</title>
+  <subtitle>Vulnerabilities CISA added to the Known Exploited Vulnerabilities catalog each week, with EPSS scores, public exploits and due dates.</subtitle>
+  <link href="https://shadowsecurityscanner.com/kev/feed.xml" rel="self" />
+  <link href="https://shadowsecurityscanner.com/kev/" />
+  <id>https://shadowsecurityscanner.com/kev/</id>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <author><name>Andrii Gordiienko</name></author>
+  <entry>
+    <title>KEV weekly digest: Nov 23–29, 2026 (18 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w48/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w48/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>18 new CISA KEV entries; top EPSS: CVE-2026-133968 (Project MONAI MONAI Label).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Nov 16–22, 2026 (9 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w47/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w47/</id>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>9 new CISA KEV entries; top EPSS: CVE-2026-40217 (BerriAI LiteLLM).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Nov 9–15, 2026 (12 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w46/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w46/</id>
+    <published>2026-11-16T00:00:00Z</published>
+    <updated>2026-11-16T00:00:00Z</updated>
+    <summary>12 new CISA KEV entries; top EPSS: CVE-2026-123158 (OpenBSD OpenSSH).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Nov 2–8, 2026 (3 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w45/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w45/</id>
+    <published>2026-11-09T00:00:00Z</published>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <summary>3 new CISA KEV entries; top EPSS: CVE-2024-27834 (Apple Multiple Products).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Oct 26 – Nov 1, 2026 (10 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w44/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w44/</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>10 new CISA KEV entries; top EPSS: CVE-2026-109618 (PHP Group PHP).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Oct 19–25, 2026 (8 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w43/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w43/</id>
+    <published>2026-10-26T00:00:00Z</published>
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>8 new CISA KEV entries; top EPSS: CVE-2026-110447 (Collabora Online – Built-in CODE Server).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Oct 12–18, 2026 (9 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w42/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w42/</id>
+    <published>2026-10-19T00:00:00Z</published>
+    <updated>2026-10-19T00:00:00Z</updated>
+    <summary>9 new CISA KEV entries; top EPSS: CVE-2026-104935 (Ivanti Connect Secure).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Oct 5–11, 2026 (5 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w41/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w41/</id>
+    <published>2026-10-12T00:00:00Z</published>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <summary>5 new CISA KEV entries; top EPSS: CVE-2015-3306 (ProFTPD).</summary>
+  </entry>
+  <entry>
+    <title>KEV weekly digest: Sep 28 – Oct 4, 2026 (6 CVEs)</title>
+    <link href="https://shadowsecurityscanner.com/kev/2026-w40/" />
+    <id>https://shadowsecurityscanner.com/kev/2026-w40/</id>
+    <published>2026-10-05T00:00:00Z</published>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <summary>6 new CISA KEV entries; top EPSS: CVE-2026-104286 (Fortinet FortiMail).</summary>
+  </entry>
+</feed>

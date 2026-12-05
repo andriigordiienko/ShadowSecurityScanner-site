@@ -1,9 +1,9 @@
 {
-  "one_liner": "Free, open-source network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Windows, macOS, Linux. No cloud, no telemetry. MIT.",
+  "one_liner": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
   "hashtags": [
     "infosec",
     "cybersecurity",
-    "opensource",
+    "pentesting",
     "vulnerabilitymanagement"
   ],
   "post_window_utc": [

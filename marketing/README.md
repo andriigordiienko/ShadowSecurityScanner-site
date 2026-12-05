@@ -40,11 +40,16 @@ Workflow [`.github/workflows/marketing.yml`](../.github/workflows/marketing.yml)
 | `metrics` | раз в день | Звёзды, загрузки по ОС, трафик репозитория (GitHub хранит его всего 14 дней, здесь копится вся история), опционально статистика сайта из Cloudflare |
 | `mentions` | раз в день | HN, Stack Exchange, Reddit, GitHub: упоминания проекта и обсуждения, где уместен ответ, сводятся в issue `marketing-mentions` |
 | `devto` | раз в 14 дней, вт–чт | Следующая статья из [`articles/`](../articles/) публикуется на dev.to со ссылками на сайт, плюс анонс |
-| `kev` | понедельник | Страница [/kev/&lt;неделя&gt;/](https://shadowsecurityscanner.com/kev/): новые CVE из CISA KEV с EPSS, наличием эксплойтов, ransomware, сроками CISA и отметкой, есть ли у сканера активная проверка. Плюс анонс |
+| `kev` | понедельник | Страница [/kev/&lt;неделя&gt;/](https://shadowsecurityscanner.com/kev/): новые CVE из CISA KEV с EPSS, наличием эксплойтов, ransomware, сроками CISA и отметкой, есть ли у сканера активная проверка. Плюс Atom-фид [/kev/feed.xml](https://shadowsecurityscanner.com/kev/feed.xml) и анонс |
 | `report` | понедельник | Недельный отчёт в issue |
 
 После генерации изменённые страницы деплоятся ([`deploy.yml`](../.github/workflows/deploy.yml)), а
 очередь постов уходит в соцсети ([`post.py`](post.py)), только по будням с 12 до 21 UTC.
+
+После каждого деплоя [`indexnow.py`](indexnow.py) отправляет в IndexNow (Bing, Yandex, Seznam и
+другие) только те адреса из sitemap, чьи страницы изменились с прошлого деплоя. Коммит прошлого
+деплоя записан комментарием в опубликованном `sitemap.xml`. Ключ лежит в корне сайта в файле
+`<ключ>.txt`: если сменить ключ, переименуйте файл и поменяйте его содержимое.
 
 **KEV-дайджест — основной контентный двигатель.** Каждую неделю появляется новая страница
 с фактами из открытых источников (CISA, FIRST.org, Exploit-DB, Metasploit), без

@@ -1,7 +1,7 @@
 {
   "name": "ShadowSecurityScanner",
   "short_name": "SSS",
-  "description": "Modern open-source network vulnerability scanner with EPSS/KEV exploit prioritisation.",
+  "description": "Free network vulnerability scanner with EPSS/KEV exploit prioritisation.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

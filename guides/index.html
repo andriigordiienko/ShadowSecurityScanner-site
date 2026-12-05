@@ -7,7 +7,7 @@
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Penetration testing and vulnerability scanning guides</title>
   <meta name="description" content="Practical guides on penetration testing and network vulnerability scanning: EPSS and KEV, free tools, scan walkthroughs and comparisons." />
-  <meta name="author" content="AndriiGordiienko" />
+  <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/guides/" />
@@ -57,7 +57,7 @@
     </a>
     <div class="header-cta">
       <a class="btn btn-ghost" href="../compare/">Compare</a>
-      <a class="btn btn-primary" href="../#download">Download</a>
+      <a class="btn btn-primary" href="../download/">Download</a>
     </div>
   </header>
 
@@ -87,22 +87,55 @@
       <a class="card" href="best-free-penetration-testing-tools/">
         <div class="card-ic">🧰</div>
         <h3>Best free pentest tools</h3>
-        <p>A roundup of free penetration testing and vulnerability scanning tools, and where each one fits.</p>
+        <p>30 free penetration testing tools by job, with their licenses and how actively each one is maintained.</p>
+      </a>
+      <a class="card" href="../free-vulnerability-scanner/">
+        <div class="card-ic">🆓</div>
+        <h3>Free vulnerability scanners</h3>
+        <p>Scanners that cost nothing, and what each free tier really allows: assets, commercial use, reports and license terms.</p>
       </a>
       <a class="card" href="../open-source-vulnerability-scanner/">
         <div class="card-ic">🔓</div>
         <h3>Open-source vulnerability scanners</h3>
-        <p>Which scanners are open source, which are only free to use, and how they differ.</p>
+        <p>18 open-source scanners for networks, web apps, containers, code and cloud, with licenses and latest releases.</p>
+      </a>
+      <a class="card" href="../nessus-alternative/">
+        <div class="card-ic">🔁</div>
+        <h3>Nessus alternatives</h3>
+        <p>Free and paid alternatives to Nessus compared on license, price, limits, platforms and credentialed scanning.</p>
       </a>
       <a class="card" href="../nessus-free/">
-        <div class="card-ic">🆓</div>
+        <div class="card-ic">💲</div>
         <h3>Is Nessus free?</h3>
-        <p>What Nessus Essentials allows (5 IP addresses, non-commercial use) and when a free alternative fits.</p>
+        <p>What Nessus Essentials allows (5 IPs, non-commercial, a 30-day license, no reports) and what the paid editions cost.</p>
       </a>
+      <a class="card" href="../compare/">
+        <div class="card-ic">⚖️</div>
+        <h3>Nessus vs OpenVAS</h3>
+        <p>A head-to-head on licensing, setup, platforms, prioritization and reporting, plus where a desktop scanner fits.</p>
+      </a>
+      <a class="card" href="../openvas-alternative/">
+        <div class="card-ic">🦎</div>
+        <h3>OpenVAS alternative</h3>
+        <p>When Greenbone's server stack is more than you need, and what runs natively on Windows and macOS instead.</p>
+      </a>
+    </div>
+    <h2>Use cases</h2>
+    <div class="guide-cards">
       <a class="card" href="../windows-vulnerability-scanner/">
         <div class="card-ic">🪟</div>
         <h3>Windows vulnerability scanner</h3>
-        <p>Native Windows builds, SMB and version checks, and the limits to keep in mind.</p>
+        <p>Native Windows builds, SMB and version checks, missing Microsoft updates with credentials, and the limits to know.</p>
+      </a>
+      <a class="card" href="../shadow-it-scanner/">
+        <div class="card-ic">👻</div>
+        <h3>Shadow IT scanner</h3>
+        <p>Find unmanaged devices and unknown services on your network, then check them for known-exploited vulnerabilities.</p>
+      </a>
+      <a class="card" href="../epss-vulnerability-prioritization/">
+        <div class="card-ic">🎯</div>
+        <h3>EPSS vulnerability prioritization</h3>
+        <p>Rank scan findings by exploit probability and CISA KEV status instead of CVSS alone.</p>
       </a>
     </div>
     <h2>Data and updates</h2>
@@ -110,7 +143,7 @@
       <a class="card" href="../kev/">
         <div class="card-ic">📅</div>
         <h3>CISA KEV weekly digest</h3>
-        <p>Every week's newly exploited vulnerabilities, ranked by EPSS, with public exploits and patch deadlines.</p>
+        <p>Every week's newly exploited vulnerabilities, ranked by EPSS, with public exploits and patch deadlines. Also as an Atom feed.</p>
       </a>
       <a class="card" href="../changelog/">
         <div class="card-ic">📝</div>
@@ -123,7 +156,7 @@
     <div class="cta-band">
       <h2 style="margin-top:0">Find known-exploited vulnerabilities on your network</h2>
       <p>ShadowSecurityScanner flags every KEV entry and sorts by EPSS.</p>
-      <a class="btn btn-primary btn-lg" href="../#download">Download ShadowSecurityScanner</a>
+      <a class="btn btn-primary btn-lg" href="../download/">Download ShadowSecurityScanner</a>
     </div>
   </article>
 
@@ -138,9 +171,20 @@
       <a href="../privacy/">Privacy</a>
       <a href="../license/">License</a>
       <a href="../contact/">Contact</a>
-      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 AndriiGordiienko · open-source components MIT-licensed</span></div>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../nessus-alternative/">Nessus alternatives</a>
+      <a href="../nessus-free/">Is Nessus free?</a>
+      <a href="../compare/">Nessus vs OpenVAS</a>
+      <a href="../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>
 </body>
 </html>

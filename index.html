@@ -9,7 +9,7 @@
   <!-- ── Primary SEO ─────────────────────────────────────────── -->
   <title>Free Network Vulnerability Scanner | ShadowSecurityScanner</title>
   <meta name="description" content="Free network vulnerability scanner for Windows, Linux and macOS. Ranks findings by EPSS and CISA KEV. Runs locally, no cloud backend." />
-  <meta name="author" content="AndriiGordiienko" />
+  <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
@@ -82,16 +82,34 @@
           "EPSS & CISA KEV exploit-aware vulnerability prioritization",
           "Active web/CGI penetration testing probes with soft-404 calibration",
           "Scan diffing: new / regressed / resolved findings between scans",
+          "Credentialed patch audit over SSH (Debian, Ubuntu, RHEL, AlmaLinux, Rocky Linux; Windows builds against Microsoft security updates)",
+          "Compliance mapping in reports: PCI DSS 4.0, CIS Controls v8 and NIST SP 800-53 (indicative)",
+          "Passive scan mode without active probing",
           "Audit catalog of CVEs and security checks, updated with signed feed packs",
-          "PDF, HTML, SARIF, XML and CSV vulnerability reports"
+          "PDF, HTML, SARIF, XML, CSV and Markdown vulnerability reports"
         ],
         "publisher": { "@id": "https://shadowsecurityscanner.com/#org" }
       },
       {
-        "@type": "Person",
+        "@type": "Organization",
         "@id": "https://shadowsecurityscanner.com/#org",
-        "name": "AndriiGordiienko",
-        "sameAs": [ "https://github.com/safetylab/ShadowSecurityScanner" ]
+        "name": "ShadowSecurityScanner",
+        "url": "https://shadowsecurityscanner.com/",
+        "logo": "https://shadowsecurityscanner.com/assets/icon-512.png",
+        "founder": { "@id": "https://shadowsecurityscanner.com/#author" },
+        "sameAs": [
+          "https://github.com/safetylab/ShadowSecurityScanner",
+          "https://mastodon.social/@shadowsecurityscanner",
+          "https://bsky.app/profile/securityscanner.bsky.social",
+          "https://alternativeto.net/software/shadowsecurityscanner/about/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://shadowsecurityscanner.com/#author",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/",
+        "sameAs": [ "https://github.com/andriigordiienko" ]
       },
       {
         "@type": "WebSite",
@@ -113,6 +131,11 @@
             "@type": "Question",
             "name": "Is ShadowSecurityScanner a good alternative to Nessus or OpenVAS?",
             "acceptedAnswer": { "@type": "Answer", "text": "Yes. ShadowSecurityScanner is a free, self-hosted alternative to commercial scanners like Nessus and to OpenVAS. It is a single self-contained desktop binary with no server to deploy, keeps all data on your machine, and adds exploit-aware EPSS/KEV prioritization plus scan diffing and SARIF/PDF reporting." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ShadowSecurityScanner support authenticated (credentialed) scans?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Given SSH credentials, it signs in, runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows servers that run Microsoft's OpenSSH, it reads the build and revision from the registry and lists the missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them." }
           },
           {
             "@type": "Question",
@@ -193,7 +216,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-ghost" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-primary" href="#download">Download</a>
     </div>
   </header>
@@ -218,7 +241,7 @@
             <svg viewBox="0 0 24 24" class="ic"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for Windows
           </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">View source</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">View source</a>
         </div>
         <div class="hero-meta">
           <span>Native desktop app</span><i></i>
@@ -342,11 +365,13 @@
       </table>
     </div>
     <p style="text-align:center;margin-top:24px">
-      <a class="btn btn-ghost" href="compare/">Read the full ShadowSecurityScanner vs Nessus vs OpenVAS comparison →</a>
+      <a class="btn btn-ghost" href="compare/">Read the full Nessus vs OpenVAS comparison →</a>
     </p>
     <p style="text-align:center;margin-top:8px">
-      Looking to switch? See the <a href="nessus-alternative/">free Nessus alternative</a> and
-      <a href="openvas-alternative/">OpenVAS alternative</a> pages.
+      Looking to switch? Compare <a href="nessus-alternative/">Nessus alternatives, free and paid</a>, read
+      <a href="nessus-free/">whether Nessus is free</a>, see the <a href="openvas-alternative/">OpenVAS alternative</a>,
+      the <a href="open-source-vulnerability-scanner/">open-source scanners</a> and the
+      <a href="free-vulnerability-scanner/">best free vulnerability scanners</a>.
     </p>
     <p class="coverage-note">Comparison reflects publicly documented features at the time of writing and is provided for orientation only; verify current capabilities with each vendor. Product names are trademarks of their respective owners.</p>
   </section>
@@ -388,6 +413,21 @@
         <div class="card-ic">🖥️</div>
         <h3>Native desktop app</h3>
         <p>A single self-contained binary with its own window. No cloud, no agents, no database server — your data stays on your machine.</p>
+      </article>
+      <article class="card">
+        <div class="card-ic">🔑</div>
+        <h3>Credentialed patch audit</h3>
+        <p>With SSH credentials it reads installed packages and reports missing security advisories on <strong>Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux</strong>, and Windows builds against Microsoft's updates. One read-only command; nothing changes on the host.</p>
+      </article>
+      <article class="card">
+        <div class="card-ic">📋</div>
+        <h3>Compliance mapping</h3>
+        <p>Reports roll findings up against <strong>PCI DSS 4.0</strong>, <strong>CIS Controls v8</strong> and <strong>NIST SP 800-53</strong> controls: an indicative map for assessors, not a certification.</p>
+      </article>
+      <article class="card">
+        <div class="card-ic">🕊️</div>
+        <h3>Passive mode</h3>
+        <p>A passive scan skips active probing such as injection, traversal and default-password logins, and keeps to banners, headers, TLS and versions: safe for production networks.</p>
       </article>
     </div>
 
@@ -497,7 +537,9 @@
       <div class="fmt"><span class="fmt-x">SARIF</span><span>GitHub code scanning</span></div>
       <div class="fmt"><span class="fmt-x">XML</span><span>Machine-readable</span></div>
       <div class="fmt"><span class="fmt-x">CSV</span><span>Raw data</span></div>
+      <div class="fmt"><span class="fmt-x">MD</span><span>Markdown</span></div>
     </div>
+    <p class="coverage-note">Reports also include a remediation plan and map findings to PCI DSS 4.0, CIS Controls v8 and NIST SP 800-53 controls.</p>
     <div class="tech">
       <span class="tech-l">Built with</span>
       <span class="chip">Go</span><span class="chip">React</span><span class="chip">Wails</span><span class="chip">SQLite</span><span class="chip">No CGO</span>
@@ -512,23 +554,23 @@
       <p>ShadowSecurityScanner follows an open-core model: it's free to use, and parts of it are released as standalone open-source libraries you can read, audit and reuse.</p>
     </div>
     <div class="feature-grid">
-      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/epsskev" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit">
+      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/epsskev" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="card-ic">📦</div>
         <h3>epsskev <span class="badge-kev">MIT</span></h3>
         <p>The exploit-aware prioritization engine as a <strong>Go library &amp; CLI</strong>: fetch FIRST.org EPSS scores and CISA KEV status for any list of CVEs and sort them KEV → EPSS → CVSS. Read the code on GitHub →</p>
       </a>
-      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/sarif" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit">
+      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/sarif" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="card-ic">📄</div>
         <h3>sarif <span class="badge-kev">MIT</span></h3>
         <p>Convert vulnerability findings into <strong>SARIF 2.1.0</strong> for GitHub code scanning — per-CVE rules, NVD links and CVSS-based <code>security-severity</code>. Read the code on GitHub →</p>
       </a>
-      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/cmd/triage" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit">
+      <a class="card" href="https://github.com/safetylab/ShadowSecurityScanner/tree/main/cmd/triage" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="card-ic">⚙️</div>
         <h3>triage <span class="badge-kev">MIT</span></h3>
         <p>A CLI that ties it together: read findings as JSON, enrich with EPSS &amp; CISA KEV, sort fix-first, and emit a ranked table or a SARIF report for CI. Read the code on GitHub →</p>
       </a>
     </div>
-    <p style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">Browse all open-source components on GitHub →</a></p>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">Browse all open-source components on GitHub →</a></p>
   </section>
 
   <!-- ───────────────────────── Screens ───────────────────────── -->
@@ -674,6 +716,10 @@
         <p>Yes. It's a free, self-hosted alternative to commercial scanners like <strong>Nessus</strong> and to <strong>OpenVAS</strong>. It's a single self-contained desktop binary with no server to deploy, keeps all data on your machine, and adds exploit-aware EPSS/KEV prioritization plus scan diffing and SARIF/PDF reporting. See the <a href="#compare">comparison table</a>.</p>
       </details>
       <details>
+        <summary>Does it support authenticated (credentialed) scans?</summary>
+        <p>Yes. Given SSH credentials, it signs in, runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows servers that run Microsoft's OpenSSH, it reads the build and revision from the registry and lists the missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.</p>
+      </details>
+      <details>
         <summary>How do I run a vulnerability scan or penetration test?</summary>
         <p>Download the single binary for Windows, macOS or Linux, launch it, add the targets you are authorized to test, choose a scan profile, and start. The app discovers services, fingerprints them, runs cataloged checks, then presents findings ranked by EPSS exploit probability and CISA KEV status — with one-click export to PDF, HTML, SARIF, XML or CSV.</p>
       </details>
@@ -695,7 +741,7 @@
       </details>
       <details>
         <summary>Is it open source?</summary>
-        <p>ShadowSecurityScanner follows an <strong>open-core</strong> model. The app is free to use, and core components are released as MIT-licensed open source in the <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">public GitHub repository</a> — such as the EPSS/KEV prioritization engine and the SARIF exporter, which you can read, audit and reuse. See the <a href="#opensource">open-source components</a> section.</p>
+        <p>ShadowSecurityScanner follows an <strong>open-core</strong> model. The app is free to use, and core components are released as MIT-licensed open source in the <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">public GitHub repository</a> — such as the EPSS/KEV prioritization engine and the SARIF exporter, which you can read, audit and reuse. See the <a href="#opensource">open-source components</a> section.</p>
       </details>
     </div>
   </section>
@@ -709,13 +755,13 @@
         <p>We'd love to hear how you're using ShadowSecurityScanner. Reach out — we usually reply within a day.</p>
       </div>
       <div class="contact-actions">
-        <a class="contact-link" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">
+        <a class="contact-link" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">
           <span class="ci">🐙</span>
           <span><b>GitHub</b><br>Source, issues &amp; releases</span>
         </a>
         <div class="contact-link static">
           <span class="ci">🏢</span>
-          <span><b>AndriiGordiienko</b></span>
+          <span><b>Andrii Gordiienko</b><br>Maintainer</span>
         </div>
       </div>
     </div>
@@ -739,10 +785,21 @@
       <a href="privacy/">Privacy</a>
       <a href="license/">License</a>
       <a href="contact/">Contact</a>
-      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="nessus-alternative/">Nessus alternatives</a>
+      <a href="nessus-free/">Is Nessus free?</a>
+      <a href="compare/">Nessus vs OpenVAS</a>
+      <a href="openvas-alternative/">OpenVAS alternative</a>
+      <a href="open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="windows-vulnerability-scanner/">Windows scanner</a>
     </nav>
     <div class="foot-meta">
-      <span>© <span id="year">2026</span> AndriiGordiienko</span>
+      <span>© <span id="year">2026</span> Andrii Gordiienko</span>
       <span class="muted">For authorized security testing only.</span>
     </div>
   </footer>
