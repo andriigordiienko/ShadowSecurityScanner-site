@@ -176,8 +176,11 @@ esc = html.escape
 
 
 def page(*, path: str, title: str, description: str, body: str, breadcrumbs: list,
-         jsonld: list, og_type: str = "article", header_link: tuple = ("Guides", "guides/")) -> str:
-    """Renders a page in the site's layout. path is like "kev/2026-w41/"."""
+         jsonld: list, og_type: str = "article", header_link: tuple = ("Guides", "guides/"),
+         head_extra: str = "") -> str:
+    """Renders a page in the site's layout. path is like "kev/2026-w41/".
+
+    head_extra is markup added at the end of <head>, such as a feed link."""
     depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
     up = "../" * depth
     url = f"{SITE}/{path}"
@@ -203,7 +206,7 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}" />
-  <meta name="author" content="AndriiGordiienko" />
+  <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="{url}" />
@@ -217,7 +220,7 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
   <link rel="stylesheet" href="{up}styles.css" />
   <script type="application/ld+json">
 {ld}
-  </script>
+  </script>{head_extra}
 </head>
 <body>
   <header class="site-header">
@@ -227,7 +230,7 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
     </a>
     <div class="header-cta">
       <a class="btn btn-ghost" href="{up}{hl_path}">{esc(hl_label)}</a>
-      <a class="btn btn-primary" href="{up}#download">Download</a>
+      <a class="btn btn-primary" href="{up}download/">Download</a>
     </div>
   </header>
 
@@ -246,20 +249,41 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
       <a href="{up}privacy/">Privacy</a>
       <a href="{up}license/">License</a>
       <a href="{up}contact/">Contact</a>
-      <a href="https://github.com/{PUBLIC_REPO}" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/{PUBLIC_REPO}" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
     </nav>
-    <div class="foot-meta"><span>© {today().year} AndriiGordiienko · open-source components MIT-licensed</span></div>
+{compare_nav(up)}
+    <div class="foot-meta"><span>© {today().year} Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>
 </body>
 </html>
 """
 
 
+# Sitewide links to the comparison pages, in every footer: they carry most of
+# the non-brand search traffic, so every page links to them.
+COMPARE_LINKS = [
+    ("Nessus alternatives", "nessus-alternative/"),
+    ("Is Nessus free?", "nessus-free/"),
+    ("Nessus vs OpenVAS", "compare/"),
+    ("OpenVAS alternative", "openvas-alternative/"),
+    ("Open-source scanners", "open-source-vulnerability-scanner/"),
+    ("Free vulnerability scanners", "free-vulnerability-scanner/"),
+    ("Windows scanner", "windows-vulnerability-scanner/"),
+]
+
+
+def compare_nav(up: str) -> str:
+    links = "\n".join(f'      <a href="{up}{p}">{esc(label)}</a>' for label, p in COMPARE_LINKS)
+    return f'    <nav class="foot-nav" aria-label="Comparisons">\n{links}\n    </nav>'
+
+
 def cta(up: str, heading: str, text: str) -> str:
     return f"""    <div class="cta-band">
       <h2 style="margin-top:0">{esc(heading)}</h2>
       <p>{esc(text)}</p>
-      <a class="btn btn-primary btn-lg" href="{up}#download">Download ShadowSecurityScanner</a>
+      <a class="btn btn-primary btn-lg" href="{up}download/">Download ShadowSecurityScanner</a>
     </div>"""
 
 

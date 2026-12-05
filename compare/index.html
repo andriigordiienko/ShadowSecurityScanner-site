@@ -5,53 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>ShadowSecurityScanner vs Nessus vs OpenVAS | Comparison</title>
-  <meta name="description" content="A comparison of ShadowSecurityScanner, Nessus and OpenVAS: licensing, price, deployment, EPSS/KEV prioritization, scan diffing and reporting." />
-  <meta name="author" content="AndriiGordiienko" />
+  <title>Nessus vs OpenVAS (2026): Licensing, Setup and Features</title>
+  <meta name="description" content="Nessus vs OpenVAS head-to-head: license, price, platforms, credentialed scans, compliance, prioritization and reports, plus a free desktop scanner." />
+  <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/compare/" />
-
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="ShadowSecurityScanner" />
-  <meta property="og:title" content="ShadowSecurityScanner vs Nessus vs OpenVAS — Scanner Comparison" />
-  <meta property="og:description" content="Licensing, price, deployment, EPSS/KEV prioritization, scan diffing and reporting compared across three vulnerability scanners." />
+  <meta property="og:title" content="Nessus vs OpenVAS (2026): Licensing, Setup and Features" />
+  <meta property="og:description" content="Nessus vs OpenVAS head-to-head: license, price, platforms, credentialed scans, compliance, prioritization and reports, plus a free desktop scanner." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/compare/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../styles.css" />
-
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "headline": "ShadowSecurityScanner vs Nessus vs OpenVAS: scanner comparison",
-        "description": "A detailed comparison of ShadowSecurityScanner, Nessus and OpenVAS across licensing, price, deployment, exploit prioritization and reporting.",
-        "author": { "@type": "Person", "name": "AndriiGordiienko" },
-        "image": "https://shadowsecurityscanner.com/assets/og-image.png",
-        "mainEntityOfPage": "https://shadowsecurityscanner.com/compare/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Nessus vs OpenVAS: a head-to-head comparison",
+      "description": "Nessus vs OpenVAS head-to-head: license, price, platforms, credentialed scans, compliance, prioritization and reports, plus a free desktop scanner.",
+      "author": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Which is the best free vulnerability scanner?", "acceptedAnswer": { "@type": "Answer", "text": "Free options include ShadowSecurityScanner, a desktop app with built-in EPSS/KEV prioritization, and OpenVAS/GVM (GPL), a server stack that suits an always-on Linux scanning server. Nessus offers the most enterprise features but is proprietary; its Essentials tier covers up to 5 IP addresses (Tenable, checked December 5, 2026)." } },
-          { "@type": "Question", "name": "Is ShadowSecurityScanner a good alternative to Nessus?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to use, requires no activation code, runs on your machine with no cloud backend, and ranks findings by EPSS exploit probability and CISA KEV status out of the box. Nessus remains stronger for large-scale compliance auditing and vendor support." } },
-          { "@type": "Question", "name": "How is ShadowSecurityScanner different from OpenVAS?", "acceptedAnswer": { "@type": "Answer", "text": "OpenVAS/GVM is open source (GPL) and runs as a multi-component server stack, typically on Linux. ShadowSecurityScanner runs as a single cross-platform desktop binary with no server setup, and adds built-in EPSS/KEV prioritization, scan diffing and SARIF export." } }
-        ]
+      "publisher": {
+        "@id": "https://shadowsecurityscanner.com/#org"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shadowsecurityscanner.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Comparison", "item": "https://shadowsecurityscanner.com/compare/" }
-        ]
-      }
-    ]
-  }
+      "datePublished": "2026-06-17",
+      "dateModified": "2026-12-05",
+      "image": "https://shadowsecurityscanner.com/assets/og-image.png",
+      "mainEntityOfPage": "https://shadowsecurityscanner.com/compare/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is OpenVAS better than Nessus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither is better in every way. OpenVAS is open source and free, but it is a Linux server stack to build and maintain, and CIS benchmark audits and Greenbone's in-house tests need the paid Enterprise Feed. Nessus installs quickly on Windows, macOS and Linux, but its free Essentials edition is limited to 5 IP addresses and non-commercial use, and Professional costs $4,790 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenVAS a fork of Nessus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When Nessus stopped being open source (Greenbone dates the decision to 2005; Nessus 3 shipped as proprietary software in January 2006), several forks of its last open-source code appeared. OpenVAS is the one that stayed active, and Greenbone develops it today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenVAS free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Greenbone Community Edition, which includes the OpenVAS scanner, is free and open source: GPL-2.0 for the scanner and AGPL-3.0 for the manager and web interface. Greenbone sells the Enterprise Feed, appliances and subscriptions; OPENVAS BASIC costs 2,524 euros a year for fewer than 150 assets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does OpenVAS run on Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not natively. Greenbone documents the Community Edition for Linux, built from source or run as containers. On Windows and macOS, Greenbone offers OPENVAS FREE, a virtual appliance for VMware Workstation Pro or VirtualBox."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Nessus run on Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Nessus 10.12 supports Windows 10 and 11 and Windows Server 2012 to 2025, but not Server Core editions, as well as macOS and many Linux distributions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which is easier to set up, Nessus or OpenVAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nessus: it installs as one service and is activated with a code. The OpenVAS Community Edition is several services built from source or run as containers on Linux, and Greenbone says neither setup is intended for production."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nessus vs OpenVAS",
+          "item": "https://shadowsecurityscanner.com/compare/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -62,96 +122,166 @@
     </a>
     <div class="header-cta">
       <a class="btn btn-ghost" href="../guides/">Guides</a>
-      <a class="btn btn-primary" href="../#download">Download</a>
+      <a class="btn btn-primary" href="../download/">Download</a>
     </div>
   </header>
 
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../">Home</a><span>/</span>Comparison
-  </nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Nessus vs OpenVAS</nav>
 
   <article class="article">
     <div class="article-head">
       <span class="eyebrow">Comparison</span>
-      <h1>ShadowSecurityScanner vs Nessus vs OpenVAS</h1>
-      <p class="meta">Free vulnerability scanner comparison · updated December 2026</p>
+      <h1>Nessus vs OpenVAS: a head-to-head comparison</h1>
+      <p class="meta">Checked against Tenable's and Greenbone's own pages and documentation on December 5, 2026</p>
     </div>
 
-    <p>
-      Choosing a <strong>network vulnerability scanner</strong> usually comes down to three popular
-      options: the commercial <strong>Nessus</strong>, the open-source <strong>OpenVAS / GVM</strong>,
-      and <strong>ShadowSecurityScanner</strong> — a free penetration testing tool that
-      runs as a single desktop app. This page compares them across the criteria that matter most.
-    </p>
+    <p>Nessus and OpenVAS share a history: OpenVAS began as a fork of the last open-source Nessus code after Tenable made
+    Nessus proprietary. Today they are different products. <strong>Nessus</strong> is a commercial scanner with a free
+    edition so narrow it is mostly for home labs. <strong>OpenVAS</strong>, the scanner in the Greenbone Community
+    Edition, is open source and free, but it is a Linux server stack you build and run yourself, and several features
+    need Greenbone's paid feed. This page compares them head to head, from the vendors' own pages and documentation.</p>
+    <div class="callout"><p><strong>Disclosure:</strong> this site publishes ShadowSecurityScanner, a third option
+    described <a href="#third-option">at the end</a>. The Nessus and OpenVAS facts below were checked on December 5,
+    2026 against the <a href="#sources">sources</a> listed.</p></div>
 
-    <div class="table-wrap" style="margin:24px 0">
+    <h2 id="head-to-head">Nessus vs OpenVAS at a glance</h2>
+    <div class="table-wrap" style="margin:16px 0 24px">
       <table class="cmp">
         <thead>
-          <tr><th scope="col">Capability</th><th scope="col">ShadowSecurityScanner</th><th scope="col">Nessus</th><th scope="col">OpenVAS / GVM</th></tr>
+          <tr><th scope="col">&nbsp;</th><th scope="col">Nessus</th><th scope="col">OpenVAS (Greenbone Community Edition)</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">License</th><td class="yes">Free app; MIT-licensed components</td><td>Proprietary</td><td>Open source (GPL)</td></tr>
-          <tr><th scope="row">Price</th><td class="yes">Free</td><td>Free tier (5 IPs) / paid Pro</td><td>Free</td></tr>
-          <tr><th scope="row">Deployment</th><td class="yes">Single desktop binary</td><td>Local service + web UI</td><td>Server stack (feeds, scanner, GSA)</td></tr>
-          <tr><th scope="row">Setup time</th><td class="yes">Seconds (download &amp; run)</td><td>Minutes</td><td>Longer (multi-component)</td></tr>
-          <tr><th scope="row">Cloud / telemetry</th><td class="yes">None — no cloud backend, no telemetry</td><td>Account &amp; registration</td><td>Self-hosted</td></tr>
-          <tr><th scope="row">EPSS exploit scoring</th><td class="yes">Built in</td><td>Partial</td><td>No</td></tr>
-          <tr><th scope="row">CISA KEV flagging</th><td class="yes">Built in</td><td>Partial</td><td>No</td></tr>
-          <tr><th scope="row">Scan diffing</th><td class="yes">New / regressed / resolved</td><td>Limited</td><td>Limited</td></tr>
-          <tr><th scope="row">SARIF export</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
-          <tr><th scope="row">Platforms</th><td class="yes">Windows · Linux · macOS (Apple Silicon)</td><td>Windows · macOS · Linux</td><td>Linux</td></tr>
+          <tr><th scope="row">Made by</th><td>Tenable</td><td>Greenbone; the Community Edition is open source</td></tr>
+          <tr><th scope="row">License</th><td>Proprietary since Nessus 3 (2006); GPL up to version 2.x</td><td>GPL-2.0 scanner; AGPL-3.0 manager (gvmd) and web interface (GSA)</td></tr>
+          <tr><th scope="row">Free option</th><td>Essentials: 5 IPs, non-commercial use, 30-day license, no reports or exports</td><td>Community Edition with the Community Feed</td></tr>
+          <tr><th scope="row">Paid options</th><td>Essentials Plus $199 a year (20 IPs, non-commercial); Professional $4,790 a year; Expert $6,790 a year</td><td>Enterprise Feed, appliances and subscriptions; OPENVAS BASIC &euro;2,524 a year for fewer than 150 assets</td></tr>
+          <tr><th scope="row">Runs on</th><td>Windows 10/11 and Windows Server 2012&ndash;2025, macOS 14 and later, many Linux distributions</td><td>Linux, built from source or run as containers; Windows and macOS only through the OPENVAS FREE virtual appliance</td></tr>
+          <tr><th scope="row">Architecture</th><td>One service with a web interface; an activation code is required</td><td>Several services: the scanner, gvmd with PostgreSQL, the GSA web interface and feed sync</td></tr>
+          <tr><th scope="row">Credentialed scans</th><td>Yes, including SSH logins to Linux hosts</td><td>Yes, with SSH and SMB credentials</td></tr>
+          <tr><th scope="row">Compliance audits</th><td>CIS benchmarks and other audits in Professional and Expert; not in Essentials or Essentials Plus</td><td>CIS benchmarks with the Enterprise Feed only; BSI IT-Grundschutz in both feeds</td></tr>
+          <tr><th scope="row">Vulnerability tests</th><td>Tenable's plugins; Essentials receives them 30 days late</td><td>The free Community Feed; Greenbone's in-house tests and enterprise-software coverage are in the Enterprise Feed only</td></tr>
+          <tr><th scope="row">Prioritization</th><td>CVSS and Tenable's Vulnerability Priority Rating (VPR)</td><td>CVSS severity; EPSS-based prioritization with the Enterprise Feed</td></tr>
+          <tr><th scope="row">Reports and exports</th><td>Professional and Expert: PDF, HTML and CSV reports, .nessus XML; Essentials: none</td><td>XML, CSV, PDF and other report formats; delta reports between two scans</td></tr>
+          <tr><th scope="row">SARIF for CI pipelines</th><td>Not among Tenable's documented formats</td><td>Not among Greenbone's documented report formats</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>When to choose ShadowSecurityScanner</h2>
-    <p>
-      Pick ShadowSecurityScanner if you want a <strong>zero-setup, privacy-first scanner</strong> that
-      you can download and run immediately, with no server to maintain and no data leaving your machine.
-      Its standout feature is <strong>exploit-aware prioritization</strong>: findings are ranked by
-      FIRST.org EPSS probability and CISA KEV status, so you fix what attackers actually exploit first.
-      It's a strong fit for individual pentesters, small teams, consultants and anyone who wants a free desktop tool.
-    </p>
+    <h2>The differences that matter</h2>
+    <h3>Cost and license</h3>
+    <p>OpenVAS costs nothing and its code is open: you can read it, change it and run it commercially under the GPL
+    and AGPL. Free Nessus means Essentials, which Tenable limits to 5 IP addresses and non-commercial use, on a license
+    that lasts 30 days. Any business use of Nessus starts at Professional, $4,790 for a one-year license on Tenable's
+    store on December 5, 2026. Details on <a href="../nessus-free/">Is Nessus free?</a></p>
+    <h3>Setup and upkeep</h3>
+    <p>Nessus installs as one service on Windows, macOS or Linux and is activated with a code. The Greenbone Community
+    Edition is a set of services (scanner, manager, PostgreSQL database, web interface and feed sync) that you build
+    from source or run as containers on Linux. Greenbone notes that both setups are not intended for production and
+    publishes no packages for Linux distributions other than its commercial Greenbone OS. On Windows and macOS, the free
+    route is OPENVAS FREE, a virtual appliance for VMware Workstation Pro or VirtualBox that needs 2 virtual CPUs, 5 GB
+    of RAM and a 500 GB virtual disk.</p>
+    <h3>Coverage</h3>
+    <p>Both scan networks with and without credentials. The free Community Feed gives OpenVAS every test except
+    Greenbone's in-house ones and its coverage of enterprise software, which Greenbone keeps for the Enterprise Feed.
+    Nessus Essentials gets Tenable's plugins 30 days after the paid editions.</p>
+    <h3>Compliance and prioritization</h3>
+    <p>Configuration audits against CIS benchmarks are a paid feature on both sides: Nessus Professional or Expert, or
+    Greenbone's Enterprise Feed. For prioritization, Nessus adds Tenable's own Vulnerability Priority Rating to CVSS;
+    Greenbone offers EPSS-based prioritization with the Enterprise Feed.</p>
+    <h3>Reports</h3>
+    <p>OpenVAS produces XML, CSV, PDF and other report formats and can build a delta report from two scans of the same
+    task. Nessus Professional exports PDF, HTML, CSV and its .nessus XML format; Essentials cannot create reports or
+    exports at all.</p>
 
-    <h2>When to choose Nessus</h2>
-    <p>
-      Nessus is a mature commercial scanner with a very large plugin library and enterprise features
-      (compliance auditing, credentialed scans at scale, support contracts). Its free "Essentials" tier
-      covers up to 5 IP addresses, and the full product is a paid subscription. Choose it when you need
-      vendor support and broad compliance coverage and have the budget.
-    </p>
+    <h2>Which should you choose?</h2>
+    <p><strong>Choose Nessus</strong> if you have the budget for Professional or Expert and want a polished,
+    supported scanner that installs in minutes on any major operating system, with compliance audits included.</p>
+    <p><strong>Choose OpenVAS</strong> if you want open-source code, no license fees and an always-on scanning server,
+    and you are comfortable running a multi-service Linux stack. Budget for Greenbone's Enterprise Feed if you need CIS
+    benchmark audits or Greenbone's in-house tests.</p>
 
-    <h2>When to choose OpenVAS / GVM</h2>
-    <p>
-      OpenVAS (part of Greenbone's GVM) is a capable, fully open-source scanner with a large feed of
-      network vulnerability tests. It runs as a multi-component server stack on Linux, which gives
-      flexibility but takes more effort to deploy and maintain. Choose it when you want an always-on,
-      Linux-hosted scanning server and don't mind the setup.
-    </p>
-
-    <h2>Summary</h2>
+    <h2 id="third-option">A third option: a free desktop scanner</h2>
+    <p>If neither fits, because you need a scanner on Windows or a Mac without a virtual machine, more than five
+    addresses without a license fee, or results you can keep and export, <a href="../">ShadowSecurityScanner</a> is a
+    free desktop app for Windows, macOS and Linux:</p>
     <ul>
-      <li><strong>Zero-setup desktop scanning:</strong> ShadowSecurityScanner — one binary, no cloud backend.</li>
-      <li><strong>Built-in EPSS and KEV prioritization:</strong> ShadowSecurityScanner.</li>
-      <li><strong>Most enterprise features &amp; support:</strong> Nessus (paid).</li>
-      <li><strong>Always-on Linux server scanning:</strong> OpenVAS / GVM.</li>
+      <li>one self-contained app, no server, no cloud account and no telemetry;</li>
+      <li>credentialed patch audit over SSH for Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux, and missing Microsoft
+      updates on Windows servers that run OpenSSH;</li>
+      <li>every finding ranked by <a href="../guides/what-is-epss-and-kev/">EPSS exploit probability and CISA KEV
+      status</a>, with scan diffing between runs;</li>
+      <li>PDF, HTML, Markdown, SARIF, XML and CSV reports, with an indicative mapping to PCI DSS 4.0, CIS Controls v8 and
+      NIST SP 800-53.</li>
+    </ul>
+    <p>It is free to use but not open source; its core components are MIT-licensed. It is not a central multi-user
+    server, and it does not audit configurations against CIS benchmarks. Side-by-side tables:
+    <a href="../nessus-alternative/">Nessus alternatives</a> and <a href="../openvas-alternative/">OpenVAS
+    alternative</a>.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Tenable: <a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">Nessus Essentials</a>,
+      <a href="https://www.tenable.com/buy" target="_blank" rel="noopener">store</a>,
+      <a href="https://docs.tenable.com/general-requirements/Content/nessus/scanner-software-requirements.htm" target="_blank" rel="noopener">supported operating systems</a>,
+      <a href="https://docs.tenable.com/nessus/Content/ScanAndPolicyTemplates.htm" target="_blank" rel="noopener">scan templates</a>,
+      <a href="https://docs.tenable.com/nessus/Content/ScanReportFormats.htm" target="_blank" rel="noopener">report formats</a>,
+      <a href="https://docs.tenable.com/nessus/Content/RiskMetrics.htm" target="_blank" rel="noopener">CVSS and VPR</a>.</li>
+      <li>Greenbone: <a href="https://greenbone.github.io/docs/latest/" target="_blank" rel="noopener">Community Edition documentation</a>
+      (architecture, source build, containers, FAQ, history),
+      <a href="https://www.greenbone.net/en/feed-comparison/" target="_blank" rel="noopener">feed comparison</a>,
+      <a href="https://www.greenbone.net/en/openvas-free/" target="_blank" rel="noopener">OPENVAS FREE</a>,
+      <a href="https://www.greenbone.net/en/openvas-basic-order/" target="_blank" rel="noopener">OPENVAS BASIC</a>,
+      <a href="https://docs.greenbone.net/GSM-Manual/gos-24.10/en/reports.html" target="_blank" rel="noopener">reports manual</a>.</li>
+      <li>Licenses from the GitHub repositories
+      <a href="https://github.com/greenbone/openvas-scanner" target="_blank" rel="noopener">openvas-scanner</a>,
+      <a href="https://github.com/greenbone/gvmd" target="_blank" rel="noopener">gvmd</a> and
+      <a href="https://github.com/greenbone/gsa" target="_blank" rel="noopener">gsa</a>.</li>
     </ul>
 
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is OpenVAS better than Nessus?</summary>
+        <p>Neither is better in every way. OpenVAS is open source and free, but it is a Linux server stack to build and maintain, and CIS benchmark audits and Greenbone&#x27;s in-house tests need the paid Enterprise Feed. Nessus installs quickly on Windows, macOS and Linux, but its free Essentials edition is limited to 5 IP addresses and non-commercial use, and Professional costs $4,790 a year.</p>
+      </details>
+      <details>
+        <summary>Is OpenVAS a fork of Nessus?</summary>
+        <p>Yes. When Nessus stopped being open source (Greenbone dates the decision to 2005; Nessus 3 shipped as proprietary software in January 2006), several forks of its last open-source code appeared. OpenVAS is the one that stayed active, and Greenbone develops it today.</p>
+      </details>
+      <details>
+        <summary>Is OpenVAS free?</summary>
+        <p>The Greenbone Community Edition, which includes the OpenVAS scanner, is free and open source: GPL-2.0 for the scanner and AGPL-3.0 for the manager and web interface. Greenbone sells the Enterprise Feed, appliances and subscriptions; OPENVAS BASIC costs 2,524 euros a year for fewer than 150 assets.</p>
+      </details>
+      <details>
+        <summary>Does OpenVAS run on Windows?</summary>
+        <p>Not natively. Greenbone documents the Community Edition for Linux, built from source or run as containers. On Windows and macOS, Greenbone offers OPENVAS FREE, a virtual appliance for VMware Workstation Pro or VirtualBox.</p>
+      </details>
+      <details>
+        <summary>Does Nessus run on Windows?</summary>
+        <p>Yes. Nessus 10.12 supports Windows 10 and 11 and Windows Server 2012 to 2025, but not Server Core editions, as well as macOS and many Linux distributions.</p>
+      </details>
+      <details>
+        <summary>Which is easier to set up, Nessus or OpenVAS?</summary>
+        <p>Nessus: it installs as one service and is activated with a code. The OpenVAS Community Edition is several services built from source or run as containers on Linux, and Greenbone says neither setup is intended for production.</p>
+      </details>
+    </div>
+
     <div class="cta-band">
-      <h2 style="margin-top:0">Try the free option</h2>
-      <p>Download ShadowSecurityScanner for Windows, Linux or macOS (Apple Silicon) — a single self-contained download.</p>
-      <a class="btn btn-primary btn-lg" href="../#download">Download ShadowSecurityScanner</a>
+      <h2 style="margin-top:0">Try the free third option</h2>
+      <p>Download ShadowSecurityScanner for Windows, Linux or macOS. One self-contained file per platform, no server to maintain.</p>
+      <a class="btn btn-primary btn-lg" href="../download/">Download ShadowSecurityScanner</a>
     </div>
 
     <h2>Related</h2>
     <ul>
-      <li><a href="../nessus-alternative/">Free Nessus alternative</a> — no activation code.</li>
-      <li><a href="../openvas-alternative/">Simpler OpenVAS alternative</a> — no server stack.</li>
-      <li><a href="../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a> — exploit-aware prioritization explained.</li>
-      <li><a href="../guides/best-free-penetration-testing-tools/">Best free penetration testing tools</a>.</li>
+      <li><a href="../nessus-alternative/">Free Nessus alternatives: 9 scanners compared</a></li>
+      <li><a href="../nessus-free/">Is Nessus free? Editions, limits and prices</a></li>
+      <li><a href="../openvas-alternative/">OpenVAS alternative</a></li>
+      <li><a href="../free-vulnerability-scanner/">Best free vulnerability scanners</a></li>
+      <li><a href="../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Comparison reflects publicly documented features at the time of writing and is for orientation only; verify current capabilities with each vendor. Nessus is a trademark of Tenable; OpenVAS/GVM are projects of Greenbone. Product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Comparison of publicly documented features and prices, checked on December 5, 2026 and for orientation only; verify current capabilities with each vendor. Nessus is a trademark of Tenable, Inc.; OpenVAS and GVM are projects of Greenbone. Product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">
@@ -159,14 +289,26 @@
     <nav class="foot-nav">
       <a href="../">Home</a>
       <a href="../guides/">Guides</a>
-      <a href="../#download">Download</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
       <a href="../about/">About</a>
       <a href="../privacy/">Privacy</a>
       <a href="../license/">License</a>
       <a href="../contact/">Contact</a>
-      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 AndriiGordiienko</span></div>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../nessus-alternative/">Nessus alternatives</a>
+      <a href="../nessus-free/">Is Nessus free?</a>
+      <a href="../compare/">Nessus vs OpenVAS</a>
+      <a href="../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>
 </body>
 </html>

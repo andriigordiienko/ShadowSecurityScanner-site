@@ -93,7 +93,7 @@ def render_changelog(rels: list) -> str:
         sections.append(f"""    <section id="{esc(tag)}">
       <h2>{esc(tag)} <span class="meta">· {date}</span></h2>
 {notes}
-      <p><a href="{esc(r['html_url'])}" rel="noreferrer">Release page &amp; downloads →</a></p>
+      <p><a href="{esc(r['html_url'])}" rel="noopener">Release page &amp; downloads →</a></p>
     </section>""")
     latest = rels[0]
     body = f"""  <article class="article">
@@ -102,16 +102,16 @@ def render_changelog(rels: list) -> str:
       <h1>ShadowSecurityScanner changelog</h1>
       <p class="meta">Latest: {esc(latest['tag_name'])} · {latest['published_at'][:10]} · {len(rels)} releases</p>
     </div>
-    <p>Every release of the free, open-source vulnerability scanner — new checks, fixes and
+    <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
-    <a href="https://github.com/{PUBLIC_REPO}/releases" rel="noreferrer">GitHub</a>.</p>
+    <a href="https://github.com/{PUBLIC_REPO}/releases" rel="noopener">GitHub</a>.</p>
 {chr(10).join(sections)}
-{cta(up, "Get the latest build", "Free and open-source. Windows, macOS and Linux.")}
+{cta(up, "Get the latest build", "Free desktop app for Windows, macOS and Linux.")}
   </article>"""
     return page(
         path="changelog/",
         title="Changelog — ShadowSecurityScanner releases",
-        description=f"Release history of ShadowSecurityScanner, the free open-source vulnerability "
+        description=f"Release history of ShadowSecurityScanner, the free network vulnerability "
                     f"scanner. Latest: {latest['tag_name']} ({latest['published_at'][:10]}).",
         body=body,
         breadcrumbs=[("Changelog", "changelog/")],
@@ -141,14 +141,14 @@ def announce(state: dict, latest: dict) -> None:
         return
     hl = highlights(latest.get("body") or "")
     hl_short = "; ".join(hl[:2])
-    short = f"ShadowSecurityScanner {tag} is out — free, open-source vuln scanner with EPSS + CISA KEV prioritisation."
+    short = f"ShadowSecurityScanner {tag} is out — free vuln scanner with EPSS + CISA KEV prioritisation."
     if hl_short and len(short) + len(hl_short) + 6 <= 230:
         short += f"\n\nNew: {hl_short}"
     long = (f"ShadowSecurityScanner {tag} is out.\n\n"
             + ("What's new:\n" + "\n".join(f"• {h}" for h in hl) + "\n\n" if hl else "")
-            + "Free, open-source network vulnerability scanner that ranks findings by real-world "
+            + "Free network vulnerability scanner that ranks findings by real-world "
               "exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS "
-              "and Linux — no cloud, no telemetry, MIT-licensed.\n\n"
+              "and Linux — no cloud, no telemetry; core components MIT-licensed.\n\n"
             + f"Full changelog: {SITE}/changelog/#{tag}")
     enqueue_post(f"release-{tag}", url=latest["html_url"], title=f"ShadowSecurityScanner {tag}",
                  description=CONFIG["one_liner"], short=short, long=long)
