@@ -36,7 +36,7 @@ Workflow [`.github/workflows/marketing.yml`](../.github/workflows/marketing.yml)
 
 | Задача | Когда | Что делает |
 |---|---|---|
-| `release` | каждый запуск | Новый релиз в `safetylab/ShadowSecurityScanner`, и сразу: версия в JSON-LD главной, `llms.txt`, страница [/changelog/](https://shadowsecurityscanner.com/changelog/), sitemap, анонс в соцсети |
+| `release` | каждый запуск | Новый релиз в `safetylab/ShadowSecurityScanner`: версия в JSON-LD главной, `llms.txt`, страница [/changelog/](https://shadowsecurityscanner.com/changelog/), sitemap. Анонс в соцсети ставит только `marketing.yml`. [`deploy.yml`](../.github/workflows/deploy.yml) делает ту же синхронизацию по расписанию, но с `SKIP_ANNOUNCE=1`: сайт совпадает с последним релизом, и анонс не дублируется |
 | `metrics` | раз в день | Звёзды, загрузки по ОС, трафик репозитория (GitHub хранит его всего 14 дней, здесь копится вся история), опционально статистика сайта из Cloudflare |
 | `mentions` | раз в день | HN, Stack Exchange, Reddit, GitHub: упоминания проекта и обсуждения, где уместен ответ, сводятся в issue `marketing-mentions` |
 | `devto` | раз в 14 дней, вт–чт | Следующая статья из [`articles/`](../articles/) публикуется на dev.to со ссылками на сайт, плюс анонс |
@@ -134,7 +134,7 @@ changelog из `feat` / `fix` / `perf`-коммитов вместо «Automated
   обсуждениях. Инструмент упоминать только там, где он действительно решает вопрос.
 - **Раз в 2 недели:** положить новую статью в `articles/NN-*.md` (формат front matter как у
   существующих, `published: false`), dev.to-задача опубликует её сама. Темы: «EPSS vs CVSS на
-  реальных данных KEV за квартал», «Nessus Essentials 16 IP: что дальше», «SARIF из сканера
+  реальных данных KEV за квартал», «Nessus Essentials на 5 IP: что дальше», «SARIF из сканера
   в GitHub code scanning».
 - **Каждый релиз:** ничего делать не нужно. Если релиз большой, можно добавить пост на Reddit/HN
   о самой интересной фиче.

@@ -152,7 +152,8 @@ def render(slug: str, start: dt.date, end: dt.date, rows: list, catalog_total: i
     <a href="https://www.first.org/epss/" rel="noreferrer">FIRST.org EPSS</a>, Exploit-DB, Metasploit. ·
     <a href="../">All weekly digests</a></p>
   </article>"""
-    title = f"CISA KEV weekly digest: {span} ({n} new exploited CVEs)"
+    # Kept under ~60 characters so search results do not cut it off.
+    title = f"KEV weekly digest: {span} ({n} CVEs)"
     desc = (f"{n} vulnerabilities CISA added to KEV in week {week_no} of {start.isocalendar()[0]}, "
             f"with EPSS scores, public exploits, ransomware use and due dates.")
     html_ = page(

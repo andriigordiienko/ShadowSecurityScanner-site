@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>Privacy: what ShadowSecurityScanner connects to</title>
+  <meta name="description" content="What the ShadowSecurityScanner app and this website connect to, what is sent, and how to turn each connection off." />
+  <meta name="author" content="AndriiGordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/privacy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy: what ShadowSecurityScanner connects to" />
+  <meta property="og:description" content="What the ShadowSecurityScanner app and this website connect to, what is sent, and how to turn each connection off." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/privacy/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Privacy: what ShadowSecurityScanner connects to",
+      "url": "https://shadowsecurityscanner.com/privacy/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://shadowsecurityscanner.com/privacy/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="ShadowSecurityScanner home">
+      <img src="../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../compare/">Compare</a>
+      <a class="btn btn-primary" href="../#download">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Privacy</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">Privacy</span>
+      <h1>Privacy</h1>
+      <p class="meta">Last updated December 5, 2026</p>
+    </div>
+
+    <p>The short version: the app has no telemetry and no analytics, and it does not send scan results to us. It contacts
+    the servers below only for the purposes listed. The website sets no cookies and loads no third-party scripts.</p>
+
+    <h2>What the desktop app connects to</h2>
+    <div class="table-wrap" style="margin:16px 0 24px">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">Purpose</th><th scope="col">Server</th><th scope="col">When</th><th scope="col">How to turn it off</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Audit catalog updates</th><td>shadowsecurityscanner.com (the signed catalog feed)</td><td>Every 24 hours by default</td><td>Set <code>SS_AUDIT_AUTOUPDATE_HOURS=0</code>, or clear the update URL in the Audit Updates settings</td></tr>
+          <tr><th scope="row">Update check</th><td>api.github.com (the public list of releases)</td><td>When the app checks for a newer version</td><td>Block the address in your firewall</td></tr>
+          <tr><th scope="row">Scanning</th><td>The hosts and networks you add as targets</td><td>When you start a scan</td><td>Choose the targets</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What is sent</h2>
+    <p>Catalog and release requests are ordinary HTTPS GET requests and contain no scan data. As with any web request, the
+    server sees your IP address.</p>
+
+    <h2>What the app does not do</h2>
+    <ul>
+      <li>No telemetry, analytics or crash reporting. The app's error screen only writes to the local console.</li>
+      <li>No cloud account. By default the app runs locally without sign-in. Access control is optional: an API token, or
+      multi-user accounts that you create and that are kept in the app's local database.</li>
+      <li>Scan results and findings are kept in a local database on your machine.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>shadowsecurityscanner.com sets no cookies, loads no third-party scripts, fonts or embedded content, and runs no
+    analytics. It is hosted on GitHub Pages. GitHub handles the requests and may keep access logs under its own
+    <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">privacy statement</a>.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Turn off catalog updates with <code>SS_AUDIT_AUTOUPDATE_HOURS=0</code>, or leave the update URL empty.</li>
+      <li>Block api.github.com if you do not want the version check.</li>
+      <li>Scan only the targets you choose. The app does not scan anything on its own.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>We update this page when the app's network behaviour changes. Questions: see the <a href="../contact/">contact page</a>.</p>
+
+  </article>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../">Home</a>
+      <a href="../guides/">Guides</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../license/">License</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 AndriiGordiienko · open-source components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>
