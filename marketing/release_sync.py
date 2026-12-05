@@ -20,11 +20,15 @@ VERSION_SPAN = re.compile(r"(<span data-latest-version>)[^<]*(</span>)")
 
 PLACEHOLDER = re.compile(r"^\s*Automated build of ", re.I)
 
+# The tag is written into pages as the version, so only a plain version number is
+# accepted. A release tagged any other way is left off the site.
+VERSION_TAG = re.compile(r"v\d+(\.\d+){1,3}")
+
 
 def releases() -> list:
     rels = github(f"repos/{PUBLIC_REPO}/releases?per_page=100")
     rels = [r for r in rels if not r["draft"] and not r["prerelease"]
-            and re.match(r"^v\d", r["tag_name"]) and r.get("published_at")]
+            and VERSION_TAG.fullmatch(r["tag_name"]) and r.get("published_at")]
     return sorted(rels, key=lambda r: r["published_at"], reverse=True)
 
 

@@ -192,6 +192,7 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
             for i, (name, p) in enumerate(crumbs)],
     }]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+    ld = ld.replace("<", "\\u003c")  # a "</script>" inside a value must not end the block
     hl_label, hl_path = header_link
     return f"""<!doctype html>
 <html lang="en">
@@ -262,19 +263,38 @@ def cta(up: str, heading: str, text: str) -> str:
     </div>"""
 
 
-_INLINE = [
-    (re.compile(r"`([^`]+)`"), r"<code>\1</code>"),
-    (re.compile(r"\*\*([^*]+)\*\*"), r"<strong>\1</strong>"),
-    (re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)"), r'<a href="\2" rel="noreferrer">\1</a>'),
-    (re.compile(r"(?<![\"'>])(https?://[^\s<)]+[^\s<).,])"), r'<a href="\1" rel="noreferrer">\1</a>'),
-]
+# Matched against the raw text in one pass: what one alternative consumed is not
+# scanned again, so no rule can match inside markup that another rule wrote.
+_INLINE = re.compile(
+    r"`(?P<code>[^`]+)`"
+    r"|\*\*(?P<bold>[^*]+)\*\*"
+    r"|\[(?P<label>[^\]]+)\]\((?P<href>https?://[^)\s]+)\)"
+    r"|(?P<url>https?://[^\s<>\"`)]+[^\s<>\"'`).,])")
 
 
-def md_inline(text: str) -> str:
-    out = esc(text, quote=False)
-    for rx, repl in _INLINE:
-        out = rx.sub(repl, out)
-    return out
+def _link(url: str, label: str) -> str:
+    return f'<a href="{esc(url)}" rel="noreferrer">{label}</a>'
+
+
+def md_inline(text: str, links: bool = True) -> str:
+    """`code`, **bold**, [links](…) and bare URLs. All other text and every link
+    target are escaped."""
+    out, pos = [], 0
+    for m in _INLINE.finditer(text):
+        out.append(esc(text[pos:m.start()], quote=False))
+        if m["code"]:
+            out.append(f"<code>{esc(m['code'], quote=False)}</code>")
+        elif m["bold"]:
+            out.append(f"<strong>{md_inline(m['bold'], links)}</strong>")
+        elif links and m["href"]:
+            out.append(_link(m["href"], md_inline(m["label"], links=False)))
+        elif links and m["url"]:
+            out.append(_link(m["url"], esc(m["url"], quote=False)))
+        else:
+            out.append(esc(m.group(0), quote=False))
+        pos = m.end()
+    out.append(esc(text[pos:], quote=False))
+    return "".join(out)
 
 
 def md_to_html(md: str, h_offset: int = 0) -> str:
