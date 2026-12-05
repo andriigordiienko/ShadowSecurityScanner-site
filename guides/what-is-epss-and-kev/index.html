@@ -119,16 +119,18 @@
         </thead>
         <tbody>
           <tr><th scope="row">SMBv1 RCE (MS17-010)</th><td>9.3</td><td>0.97</td><td class="yes">Yes</td><td class="yes">1</td></tr>
-          <tr><th scope="row">OpenSSH regreSSHion</th><td>8.1</td><td>0.92</td><td class="yes">Yes</td><td class="yes">2</td></tr>
+          <tr><th scope="row">OpenSSH regreSSHion</th><td>8.1</td><td>0.92</td><td>No</td><td class="yes">2</td></tr>
           <tr><th scope="row">Obscure parser bug</th><td>9.8</td><td>0.04</td><td>No</td><td>3</td></tr>
           <tr><th scope="row">Weak TLS ciphers</th><td>5.3</td><td>0.03</td><td>No</td><td>4</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      The CVSS 9.8 parser bug drops below two lower-CVSS issues because almost nobody is exploiting it,
-      while the KEV-flagged SMBv1 and OpenSSH bugs are being actively weaponised. That re-ordering is the
-      entire point of exploit-aware prioritization.
+      The CVSS 9.8 parser bug drops below two lower-CVSS issues because almost nobody is exploiting it.
+      The SMBv1 bug is in KEV: CISA has evidence that attackers use it, so it comes first. The OpenSSH bug
+      is not in KEV, but its high EPSS score puts it next. That re-ordering is the entire point of
+      exploit-aware prioritization. To check real CVEs, use the <a href="../../epss-kev-lookup/">EPSS and KEV
+      lookup</a>.
     </p>
 
     <h2>How often is EPSS updated, and what's a good threshold?</h2>

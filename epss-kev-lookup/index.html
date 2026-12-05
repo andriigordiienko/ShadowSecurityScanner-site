@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>EPSS &amp; KEV Lookup: Check Any CVE | ShadowSecurityScanner</title>
+  <meta name="description" content="Free EPSS and CISA KEV lookup. Paste CVE IDs and get them in fix-first order, with public exploits and scanner coverage. Runs in your browser." />
+  <meta name="author" content="Andrii Gordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/epss-kev-lookup/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EPSS &amp; KEV Lookup: Check Any CVE | ShadowSecurityScanner" />
+  <meta property="og:description" content="Free EPSS and CISA KEV lookup. Paste CVE IDs and get them in fix-first order, with public exploits and scanner coverage. Runs in your browser." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/epss-kev-lookup/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://shadowsecurityscanner.com/epss-kev-lookup/#app",
+      "name": "EPSS and CISA KEV lookup",
+      "url": "https://shadowsecurityscanner.com/epss-kev-lookup/",
+      "description": "Free EPSS and CISA KEV lookup. Paste CVE IDs and get them in fix-first order, with public exploits and scanner coverage. Runs in your browser.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://shadowsecurityscanner.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the CVE list I paste sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page downloads its data files from this site and looks the CVEs up in your browser. Each file holds thousands of CVEs, so a request shows which file was needed, never the CVE IDs you entered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What EPSS score should count as high?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no universal cut-off: a lower threshold catches more of the vulnerabilities that get exploited, but it also means more work. ShadowSecurityScanner's priority note mentions EPSS scores of 10% and higher. Fix KEV entries first, whatever their EPSS score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a CVE not found?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ID may be reserved, rejected or too new to have an EPSS score, and none of the other sources lists it. Check the ID on NVD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often is the data updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The data is rebuilt every time the site is published, several times a day. FIRST publishes new EPSS scores daily, and CISA adds to the KEV catalog as it confirms exploitation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I paste a whole scan report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The lookup picks the CVE IDs out of any text, such as a CSV or HTML report from another scanner, and looks up to 500 of them at a time."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EPSS & KEV lookup",
+          "item": "https://shadowsecurityscanner.com/epss-kev-lookup/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="ShadowSecurityScanner home">
+      <img src="../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../guides/">Guides</a>
+      <a class="btn btn-primary" href="../download/">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>EPSS &amp; KEV lookup</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">Free tool</span>
+      <h1>EPSS and CISA KEV lookup</h1>
+      <p class="meta">Exploitation signals for any CVE, in fix-first order · Data updated daily</p>
+    </div>
+
+    <p>Paste CVE IDs from a scan report, an advisory or a ticket. The lookup puts them in fix-first order:
+    CVEs in the CISA Known Exploited Vulnerabilities (KEV) catalog first, then CVEs with a public exploit, then the
+    rest by EPSS score. It is the order <a href="../">ShadowSecurityScanner</a> uses for its findings.</p>
+    <div class="callout"><p><strong>Your list stays in your browser.</strong> The page downloads its data files from
+    this site and looks the CVEs up locally. The CVE IDs you enter are not sent to us or to anyone else.</p></div>
+
+    <form id="lookup" class="lookup" data-src="data/" autocomplete="off">
+      <label for="cves">CVE IDs, one per line or in any text</label>
+      <textarea id="cves" name="cves" rows="7" spellcheck="false"
+        placeholder="CVE-2024-3400&#10;CVE-2023-48795&#10;…or paste a scan report"></textarea>
+      <div class="lookup-actions">
+        <button class="btn btn-primary" type="submit">Look up</button>
+        <button class="btn btn-ghost" type="button" id="lookup-example">Try an example</button>
+        <button class="btn btn-ghost" type="button" id="lookup-csv" hidden>Download CSV</button>
+      </div>
+    </form>
+    <p id="lookup-status" class="lookup-status" role="status" aria-live="polite"></p>
+    <noscript><p>The lookup runs in your browser and needs JavaScript.</p></noscript>
+    <div id="lookup-results" class="lookup-results"></div>
+
+    <p class="meta"><!--lookup-stats-->The data comes from FIRST (EPSS), CISA (KEV), Exploit-DB, Metasploit and
+    the scanner's own catalog, and is rebuilt every time the site is published.<!--/lookup-stats--></p>
+
+    <h2 id="order">How the order works</h2>
+    <ol>
+      <li><strong>CISA KEV.</strong> CISA has evidence that the vulnerability is exploited. Check the due date that
+      CISA set for it.</li>
+      <li><strong>Public exploit.</strong> An exploit is published on Exploit-DB, or a Metasploit module exists.</li>
+      <li><strong>EPSS.</strong> FIRST's estimate of the probability of exploitation in the next 30 days, highest
+      first.</li>
+      <li><strong>CVSS.</strong> Breaks ties where the scanner's version rules carry a score.</li>
+    </ol>
+    <p>The details of each CVE include the priority note the scanner adds to a finding with that CVE. More on the
+    method: <a href="../epss-vulnerability-prioritization/">EPSS and KEV prioritization in scans</a> and
+    <a href="../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a></p>
+
+    <h2 id="columns">What the columns mean</h2>
+    <ul>
+      <li><strong>CISA KEV:</strong> "Yes" when the CVE is in CISA's catalog, with the date CISA added it. The
+      details add CISA's name for the vulnerability, the due date (under Binding Operational Directive 22-01, US
+      federal civilian agencies must fix it by then) and whether CISA knows of its use in ransomware campaigns.</li>
+      <li><strong>Public exploit:</strong> Exploit-DB entries and Metasploit modules that name the CVE. "None found"
+      only means that neither source lists one.</li>
+      <li><strong>EPSS:</strong> the probability, from 0 to 100%, that the vulnerability will be exploited in the
+      next 30 days, and its percentile: the share of scored CVEs with the same or a lower score.</li>
+      <li><strong>Detected by the scanner:</strong> how ShadowSecurityScanner finds the CVE. A version rule means
+      the scanner reports the CVE when it identifies the product at a version in an affected range; an active web
+      check sends requests that test for the flaw. The column covers the rules and checks in the scanner's catalog
+      feed. Its built-in protocol checks (SMB, RDP, TLS and others) are not listed, so a dash does not mean the
+      scanner cannot find the vulnerability.</li>
+    </ul>
+
+    <h2 id="sources">Where the data comes from</h2>
+    <ul>
+      <li><strong>EPSS:</strong> the daily scores file of <a href="https://www.first.org/epss/" rel="noreferrer">FIRST's
+      Exploit Prediction Scoring System</a>, covering every scored CVE.</li>
+      <li><strong>KEV:</strong> CISA's catalog, from CISA's
+      <a href="https://github.com/cisagov/kev-data" rel="noreferrer">kev-data repository</a>.</li>
+      <li><strong>Public exploits:</strong> <a href="https://www.exploit-db.com/" rel="noreferrer">Exploit-DB</a>
+      and the <a href="https://github.com/rapid7/metasploit-framework" rel="noreferrer">Metasploit Framework</a>,
+      through the scanner's catalog feed.</li>
+      <li><strong>Detection:</strong> the version rules and active checks in ShadowSecurityScanner's signed catalog
+      feed, the same data the app downloads.</li>
+    </ul>
+    <p>The lookup shows the sources' values as they are. It adds no text of its own about any CVE.</p>
+
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>EPSS is a model estimate, and it changes daily. A low score is not a promise that nobody will exploit the
+      flaw.</li>
+      <li>KEV lists the exploitation CISA has evidence of. Many exploited vulnerabilities are not in it.</li>
+      <li>Exploit-DB and Metasploit are two public sources. Exploit code also circulates elsewhere.</li>
+      <li>A version rule can flag a distribution build that carries the fix without changing its version number.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is the CVE list I paste sent anywhere?</summary>
+        <p>No. The page downloads its data files from this site and looks the CVEs up in your browser. Each file holds thousands of CVEs, so a request shows which file was needed, never the CVE IDs you entered.</p>
+      </details>
+      <details>
+        <summary>What EPSS score should count as high?</summary>
+        <p>There is no universal cut-off: a lower threshold catches more of the vulnerabilities that get exploited, but it also means more work. ShadowSecurityScanner&#x27;s priority note mentions EPSS scores of 10% and higher. Fix KEV entries first, whatever their EPSS score.</p>
+      </details>
+      <details>
+        <summary>Why is a CVE not found?</summary>
+        <p>The ID may be reserved, rejected or too new to have an EPSS score, and none of the other sources lists it. Check the ID on NVD.</p>
+      </details>
+      <details>
+        <summary>How often is the data updated?</summary>
+        <p>The data is rebuilt every time the site is published, several times a day. FIRST publishes new EPSS scores daily, and CISA adds to the KEV catalog as it confirms exploitation.</p>
+      </details>
+      <details>
+        <summary>Can I paste a whole scan report?</summary>
+        <p>Yes. The lookup picks the CVE IDs out of any text, such as a CSV or HTML report from another scanner, and looks up to 500 of them at a time.</p>
+      </details>
+    </div>
+
+    <div class="cta-band">
+      <h2 style="margin-top:0">Get this order for every finding</h2>
+      <p>ShadowSecurityScanner scans the networks you choose and ranks what it finds by KEV status, public exploits and EPSS. It is free and runs on your own machine.</p>
+      <a class="btn btn-primary btn-lg" href="../download/">Download ShadowSecurityScanner</a>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="../epss-vulnerability-prioritization/">EPSS vulnerability prioritization</a></li>
+      <li><a href="../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a></li>
+      <li><a href="../kev/">CISA KEV weekly digest</a></li>
+      <li><a href="../free-vulnerability-scanner/">Free vulnerability scanners</a></li>
+    </ul>
+  </article>
+  <script src="../assets/epss-kev-lookup.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../">Home</a>
+      <a href="../guides/">Guides</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../license/">License</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../nessus-alternative/">Nessus alternatives</a>
+      <a href="../nessus-free/">Is Nessus free?</a>
+      <a href="../compare/">Nessus vs OpenVAS</a>
+      <a href="../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>

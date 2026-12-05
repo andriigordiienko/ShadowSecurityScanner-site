@@ -227,7 +227,8 @@ def render_index(weeks: dict) -> str:
       <span class="eyebrow">KEV digest</span>
       <h1>CISA KEV weekly digest</h1>
       <p>Every week: the vulnerabilities CISA confirmed as exploited in the wild, ranked by EPSS
-      exploit probability, with public exploits, ransomware use and patch deadlines.</p>
+      exploit probability, with public exploits, ransomware use and patch deadlines. To check any CVE, use the
+      <a href="{up}epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
     </div>
     <div class="guide-cards">
 {cards}

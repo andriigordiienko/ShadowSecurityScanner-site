@@ -15,6 +15,7 @@
 - **MIT components & releases:** https://github.com/safetylab/ShadowSecurityScanner
 - **Model:** open core — the desktop app is free; its EPSS/KEV prioritization engine (`epsskev`), SARIF exporter (`sarif`) and triage CLI (`triage`) are MIT-licensed in the public GitHub repository.
 - **Website:** https://shadowsecurityscanner.com/
+- **EPSS & KEV lookup:** https://shadowsecurityscanner.com/epss-kev-lookup/ (free browser tool: paste CVE IDs and get them in fix-first order with CISA KEV status, public exploits, EPSS and the scanner's detection; the IDs are looked up locally and not sent anywhere)
 - **Weekly CISA KEV digest:** https://shadowsecurityscanner.com/kev/ (newly exploited CVEs ranked by EPSS; Atom feed: https://shadowsecurityscanner.com/kev/feed.xml)
 - **Changelog:** https://shadowsecurityscanner.com/changelog/
 

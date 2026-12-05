@@ -339,3 +339,30 @@ a.contact-link:hover { border-color: hsl(199 89% 52% / .5); }
 .guide-cards a.card:hover { border-color: hsl(199 89% 52% / .5); }
 .guide-cards h3 { margin: 0 0 8px; }
 .cta-band { max-width: 760px; margin: 40px auto 0; text-align: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 28px 24px; }
+
+/* ── In-text links in landing sections (articles and .prose have their own) ── */
+.section p a:not(.btn), .card p a { color: var(--primary); border-bottom: 1px solid hsl(199 89% 52% / .35); }
+.section p a:not(.btn):hover, .card p a:hover { border-bottom-color: var(--primary); }
+
+/* ── EPSS and KEV lookup (/epss-kev-lookup/) ── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lookup { margin: 8px 0 20px; }
+.lookup label { display: block; font-weight: 600; color: var(--fg); margin: 0 0 8px; }
+.lookup textarea { width: 100%; min-height: 150px; resize: vertical; background: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lookup textarea:focus { outline: 2px solid hsl(199 89% 52% / .45); outline-offset: 1px; border-color: var(--primary); }
+.lookup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.article .lookup-status { min-height: 1.6em; font-size: 14.5px; color: var(--fg); margin: 14px 0 18px; }
+.lookup-results .cmp { font-size: 14px; }
+.lookup-results .cmp th, .lookup-results .cmp td { vertical-align: top; padding: 11px 13px; }
+.lookup-results .sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.lookup-results .kev-yes { color: var(--crit); }
+.lookup-results .cmp th[scope="row"] a, .lookup-results .nw { white-space: nowrap; }
+.lookup-details { margin-top: 8px; }
+.lookup-details details { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 10px 14px; margin: 0 0 10px; scroll-margin-top: 84px; }
+.lookup-details summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+.lookup-details dl { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 6px 14px; margin: 12px 0 4px; font-size: 14.5px; }
+.lookup-details dt { color: var(--fg); }
+.lookup-details dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.lookup-details dd ul { margin: 0 0 6px; padding-left: 18px; }
+.lookup-details dd li { font-size: 14.5px; margin: 0 0 4px; }
+@media (max-width: 560px) { .lookup-details dl { grid-template-columns: 1fr; } .lookup-details dd { margin-bottom: 6px; } }
