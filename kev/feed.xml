@@ -21,7 +21,7 @@
     <id>https://shadowsecurityscanner.com/kev/2026-w47/</id>
     <published>2026-11-23T00:00:00Z</published>
     <updated>2026-11-23T00:00:00Z</updated>
-    <summary>9 new CISA KEV entries; top EPSS: CVE-2026-40217 (BerriAI LiteLLM).</summary>
+    <summary>9 new CISA KEV entries; top EPSS: CVE-2024-10441 (Synology DiskStation Manager (DSM)).</summary>
   </entry>
   <entry>
     <title>KEV weekly digest: Nov 9–15, 2026 (12 CVEs)</title>
@@ -37,7 +37,7 @@
     <id>https://shadowsecurityscanner.com/kev/2026-w45/</id>
     <published>2026-11-09T00:00:00Z</published>
     <updated>2026-11-09T00:00:00Z</updated>
-    <summary>3 new CISA KEV entries; top EPSS: CVE-2024-27834 (Apple Multiple Products).</summary>
+    <summary>3 new CISA KEV entries; top EPSS: CVE-2026-119977 (WordPress Core).</summary>
   </entry>
   <entry>
     <title>KEV weekly digest: Oct 26 – Nov 1, 2026 (10 CVEs)</title>
@@ -69,7 +69,7 @@
     <id>https://shadowsecurityscanner.com/kev/2026-w41/</id>
     <published>2026-10-12T00:00:00Z</published>
     <updated>2026-10-12T00:00:00Z</updated>
-    <summary>5 new CISA KEV entries; top EPSS: CVE-2015-3306 (ProFTPD).</summary>
+    <summary>5 new CISA KEV entries; top EPSS: CVE-2015-5477 (ISC BIND).</summary>
   </entry>
   <entry>
     <title>KEV weekly digest: Sep 28 – Oct 4, 2026 (6 CVEs)</title>
@@ -77,6 +77,6 @@
     <id>https://shadowsecurityscanner.com/kev/2026-w40/</id>
     <published>2026-10-05T00:00:00Z</published>
     <updated>2026-10-05T00:00:00Z</updated>
-    <summary>6 new CISA KEV entries; top EPSS: CVE-2026-104286 (Fortinet FortiMail).</summary>
+    <summary>6 new CISA KEV entries; top EPSS: CVE-2026-76504 (Cisco Catalyst SD-WAN Manager).</summary>
   </entry>
 </feed>

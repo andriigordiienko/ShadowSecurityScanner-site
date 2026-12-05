@@ -47,7 +47,7 @@ scanner shouldn't. Every finding now carries:
 - its **EPSS** score (FIRST.org's 30-day exploit probability), and
 - a **CISA KEV** flag if it's known to be actively exploited,
 
-sorted KEV → EPSS → severity so you fix what attackers actually use first. The catalog
+sorted KEV → public exploit → EPSS → severity so you fix what attackers actually use first. The catalog
 refreshes daily from a signed feed (CISA KEV, Nuclei templates, curated advisories) and
 is enriched with CVSS/CWE from NVD.
 
@@ -64,6 +64,6 @@ into GitHub code scanning and CI.
 - **Offline-first is a feature.** For a security tool especially, "your data stays here"
   is a selling point, not a limitation.
 
-It's free and MIT-licensed — [the source is on GitHub](https://github.com/safetylab/ShadowSecurityScanner)
+It's free, and its core components are MIT-licensed in the [public repository on GitHub](https://github.com/safetylab/ShadowSecurityScanner)
 and the [site has the downloads and docs](https://andriigordiienko.github.io/ShadowSecurityScanner-site/).
 Feedback on detection coverage and false positives is very welcome.

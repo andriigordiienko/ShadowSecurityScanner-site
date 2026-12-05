@@ -79,7 +79,7 @@ Software Advice), G2, SourceForge, and Softpedia (its "Shadow Security Scanner" 
 > Hi PH 👋 I rebuilt the classic Shadow Security Scanner as a free, cross-platform
 > desktop app (its core components are MIT-licensed). Most scanners hand you a flat CVE list sorted by CVSS —
 > this one folds in FIRST.org EPSS (30-day exploit probability) and the CISA KEV catalog
-> and sorts KEV → EPSS → severity, so you fix what attackers actually use first. One
+> and sorts KEV → public exploit → EPSS → severity, so you fix what attackers actually use first. One
 > binary, fully offline, exports PDF/HTML/SARIF. Feedback very welcome.
 
 ---
@@ -95,7 +95,7 @@ Software Advice), G2, SourceForge, and Softpedia (its "Shadow Security Scanner" 
 > (Go + React + Wails); its EPSS/KEV engine, SARIF exporter and triage CLI are MIT-licensed. It does port scanning, service/OS fingerprinting and
 > thousands of network + web checks — but the part I care about most is prioritisation:
 > every finding carries its FIRST.org EPSS exploit probability and a CISA KEV flag, sorted
-> KEV → EPSS → severity, so you fix what attackers actually exploit first instead of
+> KEV → public exploit → EPSS → severity, so you fix what attackers actually exploit first instead of
 > chasing CVSS 9.8s nobody uses.
 >
 > Single binary, runs entirely offline (no cloud, no telemetry), exports PDF/HTML/SARIF/

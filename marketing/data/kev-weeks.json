@@ -2,12 +2,12 @@
   "2026-w40": {
     "count": 6,
     "span": "Sep 28 – Oct 4, 2026",
-    "top": "CVE-2026-104286 (Fortinet FortiMail)"
+    "top": "CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)"
   },
   "2026-w41": {
     "count": 5,
     "span": "Oct 5–11, 2026",
-    "top": "CVE-2015-3306 (ProFTPD)"
+    "top": "CVE-2015-5477 (ISC BIND)"
   },
   "2026-w42": {
     "count": 9,
@@ -27,7 +27,7 @@
   "2026-w45": {
     "count": 3,
     "span": "Nov 2–8, 2026",
-    "top": "CVE-2024-27834 (Apple Multiple Products)"
+    "top": "CVE-2026-119977 (WordPress Core)"
   },
   "2026-w46": {
     "count": 12,
@@ -37,7 +37,7 @@
   "2026-w47": {
     "count": 9,
     "span": "Nov 16–22, 2026",
-    "top": "CVE-2026-40217 (BerriAI LiteLLM)"
+    "top": "CVE-2024-10441 (Synology DiskStation Manager (DSM))"
   },
   "2026-w48": {
     "count": 18,

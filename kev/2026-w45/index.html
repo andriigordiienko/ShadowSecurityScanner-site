@@ -38,15 +38,15 @@
       "about": [
         {
           "@type": "Thing",
-          "name": "CVE-2024-27834"
-        },
-        {
-          "@type": "Thing",
           "name": "CVE-2026-119977"
         },
         {
           "@type": "Thing",
           "name": "CVE-2026-19868"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2024-27834"
         }
       ]
     },
@@ -96,82 +96,92 @@
     <div class="article-head">
       <span class="eyebrow">KEV weekly digest · week 45</span>
       <h1>Known exploited vulnerabilities: Nov 2–8, 2026</h1>
-      <p class="meta">3 new CISA KEV entries · EPSS as of 2026-11-09</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 3 new CISA KEV entries · EPSS as of 2026-12-05</p>
     </div>
-    <p>CISA added <strong>3</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 2–8, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 0 have a public exploit, and 0 have an EPSS score of 10% or more. The catalog now holds 1769 entries.</p>
+    <p>CISA added <strong>3</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 2–8, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 0 have a public exploit, and 1 has an EPSS score of 10% or more. The catalog now holds 1814 entries.</p>
     <h2>Fix-first order</h2>
     <p>Sorted the way <a href="../../guides/what-is-epss-and-kev/">exploit-aware triage</a> works:
     ransomware-linked first, then by EPSS exploit probability.</p>
     <div class="table-wrap" style="margin:0 0 20px">
-      <table class="cmp">
+      <table class="cmp kev-week">
         <thead>
-          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransomware</th><th scope="col">CISA due</th><th scope="col">Scanner</th></tr>
+          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransom&shy;ware</th><th scope="col">CISA due</th><th scope="col">Detection</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2024-27834">CVE-2024-27834</a></th>
-            <td>Apple Multiple Products</td>
-            <td>1.5% <span class="meta">(p74)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-11-18</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-119977">CVE-2026-119977</a></th>
             <td>WordPress Core</td>
-            <td>1.2% <span class="meta">(p67)</span></td>
+            <td>57.1% <span class="meta">(p99)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-06</td>
-            <td>Catalog</td>
+            <td class="yes">Version rule</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-19868">CVE-2026-19868</a></th>
             <td>SonicWall SonicOS SSLVPN</td>
-            <td>0.6% <span class="meta">(p50)</span></td>
+            <td>8.0% <span class="meta">(p95)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-20</td>
-            <td>Catalog</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2024-27834">CVE-2024-27834</a></th>
+            <td>Apple Multiple Products</td>
+            <td>1.0% <span class="meta">(p65)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-11-18</td>
+            <td>—</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="meta"><strong>Scanner</strong>: “Active check” means ShadowSecurityScanner ships a
-    network or web probe for this CVE; “Catalog” means it is tracked in the KEV-synced audit catalog
-    and flagged when version fingerprinting matches.</p>
-    <h2 id="cve-2024-27834">CVE-2024-27834 — Apple Multiple Products Improper Authentication Vulnerability</h2>
-    <p>Apple iOS, iPadOS, macOS, Safari, tvOS and watchOS 10.5 contain an improper authentication vulnerability which could allow an attacker with arbitrary read and write capability to bypass pointer authentication.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-11-04 · <strong>CISA due date:</strong> 2026-11-18</li>
-      <li><strong>EPSS:</strong> 1.5% <span class="meta">(p74)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-287</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://support.apple.com/en-us/120896" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120898" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120901" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120902" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120903" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120905" rel="noreferrer nofollow">support.apple.com</a></li>
-    </ul>
+    <p class="meta"><strong>Detection</strong>, how ShadowSecurityScanner finds the CVE: a version rule means it
+    reports the CVE when it identifies the product at a version in an affected range; an active web check
+    sends requests that test for the flaw. 1 of 3 have a version rule and none an
+    active web check. The column covers the rules and checks in the scanner's catalog feed. Its built-in protocol
+    checks (SMB, RDP, TLS and others) and its credentialed checks for missing Linux and Windows updates are
+    not listed, so a dash does not mean the scanner cannot find the vulnerability. Any CVE can be checked in
+    the <a href="../../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
     <h2 id="cve-2026-119977">CVE-2026-119977 — WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability</h2>
     <p>WordPress WordPress Core contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that could allow unauthenticated attackers to execute code on the server during the upgrade window. This is due to predictable, web-accessible staging paths used during full-package core upgrades.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-03 · <strong>CISA due date:</strong> 2026-11-06</li>
-      <li><strong>EPSS:</strong> 1.2% <span class="meta">(p67)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 57.1% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-367</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-119977">CVE-2026-119977 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://wordpress.org/news/2026/10/wordpress-7-1-4" rel="noreferrer nofollow">wordpress.org</a> · <a href="https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-core/wordpress-core-470-713-unauthenticated-upgrade-window-staged-installer-remote-code-execution" rel="noreferrer nofollow">wordfence.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-19868">CVE-2026-19868 — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability</h2>
     <p>SonicWall SonicOS SSLVPN contains a use of single-factor authentication vulnerability that may allow a user with valid credentials for an alternate authentication method to bypass SAML authentication controls. Successful exploitation may also bypass SAML-enforced multi-factor authentication (MFA).</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-06 · <strong>CISA due date:</strong> 2026-11-20</li>
-      <li><strong>EPSS:</strong> 0.6% <span class="meta">(p50)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 8.0% <span class="meta">(p95)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-308</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-19868">CVE-2026-19868 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" rel="noreferrer nofollow">psirt.global.sonicwall.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
+    <h2 id="cve-2024-27834">CVE-2024-27834 — Apple Multiple Products Improper Authentication Vulnerability</h2>
+    <p>Apple iOS, iPadOS, macOS, Safari, tvOS and watchOS 10.5 contain an improper authentication vulnerability which could allow an attacker with arbitrary read and write capability to bypass pointer authentication.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-04 · <strong>CISA due date:</strong> 2026-11-18</li>
+      <li><strong>EPSS:</strong> 1.0% <span class="meta">(p65)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-287</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2024-27834">CVE-2024-27834 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://support.apple.com/en-us/120896" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120898" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120901" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120902" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120903" rel="noreferrer nofollow">support.apple.com</a> · <a href="https://support.apple.com/en-us/120905" rel="noreferrer nofollow">support.apple.com</a></li>
+    </ul>
     <h2>How to find these on your network</h2>
-    <p>Every KEV entry is flagged automatically in ShadowSecurityScanner: findings are sorted KEV →
-    EPSS → severity, and a daily catalog update pulls new KEV entries without a reinstall. See
-    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.</p>
+    <p>When a scan finds a CVE that is on the KEV list, ShadowSecurityScanner marks the finding and puts it
+    first: findings are sorted KEV → public exploit → EPSS → severity, and a daily catalog update pulls new
+    KEV entries without a reinstall. See
+    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>,
+    and for missing updates on servers, the <a href="../../linux-vulnerability-scanner/">Linux</a> and
+    <a href="../../windows-vulnerability-scanner/">Windows</a> credentialed checks.</p>
     <div class="cta-band">
       <h2 style="margin-top:0">Scan for known-exploited vulnerabilities</h2>
       <p>Free desktop app, with CISA KEV and EPSS built in.</p>
@@ -205,6 +215,7 @@
       <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

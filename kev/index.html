@@ -29,6 +29,62 @@
       "url": "https://shadowsecurityscanner.com/kev/"
     },
     {
+      "@type": "Dataset",
+      "@id": "https://shadowsecurityscanner.com/kev/#dataset",
+      "url": "https://shadowsecurityscanner.com/kev/",
+      "name": "CISA KEV with EPSS scores, public exploits and scanner detection",
+      "description": "Every CVE in the CISA Known Exploited Vulnerabilities catalog with its FIRST EPSS score and percentile, the Exploit-DB entries and Metasploit modules that name it, and whether ShadowSecurityScanner detects it. Rebuilt every time the site is published.",
+      "keywords": [
+        "CISA KEV",
+        "known exploited vulnerabilities",
+        "EPSS",
+        "CVE",
+        "Exploit-DB",
+        "Metasploit"
+      ],
+      "creator": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
+      },
+      "isAccessibleForFree": true,
+      "isBasedOn": [
+        "https://github.com/cisagov/kev-data",
+        "https://www.first.org/epss/",
+        "https://www.exploit-db.com/",
+        "https://github.com/rapid7/metasploit-framework"
+      ],
+      "variableMeasured": [
+        "cve",
+        "vendor",
+        "product",
+        "name",
+        "date_added",
+        "due_date",
+        "known_ransomware_use",
+        "cwes",
+        "epss",
+        "epss_percentile",
+        "epss_date",
+        "exploitdb_ids",
+        "metasploit_modules",
+        "version_rule_products",
+        "active_checks"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://shadowsecurityscanner.com/kev/kev-epss.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://shadowsecurityscanner.com/kev/kev-epss.json"
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -81,7 +137,7 @@
       <a class="card" href="2026-w47/">
         <div class="card-ic">🔥</div>
         <h3>Nov 16–22, 2026</h3>
-        <p>9 new KEV entries · top EPSS: CVE-2026-40217 (BerriAI LiteLLM)</p>
+        <p>9 new KEV entries · top EPSS: CVE-2024-10441 (Synology DiskStation Manager (DSM))</p>
       </a>
       <a class="card" href="2026-w46/">
         <div class="card-ic">🔥</div>
@@ -91,7 +147,7 @@
       <a class="card" href="2026-w45/">
         <div class="card-ic">🔥</div>
         <h3>Nov 2–8, 2026</h3>
-        <p>3 new KEV entries · top EPSS: CVE-2024-27834 (Apple Multiple Products)</p>
+        <p>3 new KEV entries · top EPSS: CVE-2026-119977 (WordPress Core)</p>
       </a>
       <a class="card" href="2026-w44/">
         <div class="card-ic">🔥</div>
@@ -111,19 +167,58 @@
       <a class="card" href="2026-w41/">
         <div class="card-ic">🔥</div>
         <h3>Oct 5–11, 2026</h3>
-        <p>5 new KEV entries · top EPSS: CVE-2015-3306 (ProFTPD)</p>
+        <p>5 new KEV entries · top EPSS: CVE-2015-5477 (ISC BIND)</p>
       </a>
       <a class="card" href="2026-w40/">
         <div class="card-ic">🔥</div>
         <h3>Sep 28 – Oct 4, 2026</h3>
-        <p>6 new KEV entries · top EPSS: CVE-2026-104286 (Fortinet FortiMail)</p>
+        <p>6 new KEV entries · top EPSS: CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)</p>
       </a>
     </div>
   </section>
   <article class="article" style="padding-top:0">
+    <h2 id="dataset">Download the KEV catalog with EPSS and public exploits</h2>
+    <p>Every CVE in the CISA KEV catalog in one file, with the data to rank it: its FIRST EPSS score and
+    percentile, the Exploit-DB entries and Metasploit modules that name it, and whether ShadowSecurityScanner
+    detects it. The files are rebuilt every time the site is published, several times a day, so a script can
+    fetch them on a schedule.</p>
+    <p><a class="btn btn-primary" href="kev-epss.csv" download>Download CSV</a>
+    <a class="btn btn-ghost" href="kev-epss.json">JSON</a></p>
+    <p class="meta"><!--dataset-stats-->The data is rebuilt every time the site is published.<!--/dataset-stats--></p>
+    <div class="table-wrap" style="margin:0 0 20px">
+      <table class="cmp">
+        <thead><tr><th scope="col">Column</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>cve</code></td><td>CVE ID</td></tr>
+          <tr><td><code>vendor</code></td><td>CISA&#x27;s vendorProject</td></tr>
+          <tr><td><code>product</code></td><td>CISA&#x27;s product</td></tr>
+          <tr><td><code>name</code></td><td>CISA&#x27;s vulnerabilityName</td></tr>
+          <tr><td><code>date_added</code></td><td>Date CISA added the CVE to the catalog</td></tr>
+          <tr><td><code>due_date</code></td><td>CISA&#x27;s due date under BOD 22-01</td></tr>
+          <tr><td><code>known_ransomware_use</code></td><td>CISA&#x27;s knownRansomwareCampaignUse: Known or Unknown</td></tr>
+          <tr><td><code>cwes</code></td><td>CISA&#x27;s CWE IDs</td></tr>
+          <tr><td><code>epss</code></td><td>FIRST EPSS probability of exploitation in the next 30 days, 0 to 1</td></tr>
+          <tr><td><code>epss_percentile</code></td><td>Share of scored CVEs with the same or a lower EPSS score, 0 to 1</td></tr>
+          <tr><td><code>epss_date</code></td><td>Date of the EPSS scores</td></tr>
+          <tr><td><code>exploitdb_ids</code></td><td>Exploit-DB entries that name the CVE</td></tr>
+          <tr><td><code>metasploit_modules</code></td><td>Metasploit modules that name the CVE</td></tr>
+          <tr><td><code>version_rule_products</code></td><td>Products for which a ShadowSecurityScanner version rule reports the CVE</td></tr>
+          <tr><td><code>active_checks</code></td><td>ShadowSecurityScanner active web checks that test for the CVE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The newest additions come first. In the CSV, a list (CWE IDs, Exploit-DB IDs, Metasploit modules,
+    products, checks) is separated by semicolons, and an empty cell means the source has no value. The JSON has
+    the same fields, with lists as arrays, plus the versions and dates of the sources.</p>
+    <p><strong>Sources and terms.</strong> CISA's fields come from its
+    <a href="https://github.com/cisagov/kev-data" rel="noreferrer">kev-data repository</a>, EPSS from
+    <a href="https://www.first.org/epss/" rel="noreferrer">FIRST's daily scores file</a>, and the Exploit-DB and
+    Metasploit references and the detection columns from ShadowSecurityScanner's catalog feed. Values are copied as
+    the sources publish them, and each source keeps its own terms. Nothing in the files is written by us about any
+    CVE. To check a few CVEs by hand, use the <a href="../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
     <div class="cta-band">
       <h2 style="margin-top:0">Find KEV vulnerabilities on your network</h2>
-      <p>ShadowSecurityScanner flags every KEV entry and sorts by EPSS.</p>
+      <p>ShadowSecurityScanner marks the KEV entries among its findings and lists them first.</p>
       <a class="btn btn-primary btn-lg" href="../download/">Download ShadowSecurityScanner</a>
     </div>
   </article>
@@ -151,6 +246,7 @@
       <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

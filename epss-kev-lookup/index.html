@@ -177,8 +177,9 @@
       <li><strong>Detected by the scanner:</strong> how ShadowSecurityScanner finds the CVE. A version rule means
       the scanner reports the CVE when it identifies the product at a version in an affected range; an active web
       check sends requests that test for the flaw. The column covers the rules and checks in the scanner's catalog
-      feed. Its built-in protocol checks (SMB, RDP, TLS and others) are not listed, so a dash does not mean the
-      scanner cannot find the vulnerability.</li>
+      feed. Its built-in protocol checks (SMB, RDP, TLS and others) and its credentialed checks for missing
+      <a href="../linux-vulnerability-scanner/">Linux</a> and <a href="../windows-vulnerability-scanner/">Windows</a>
+      updates are not listed, so a dash does not mean the scanner cannot find the vulnerability.</li>
     </ul>
 
     <h2 id="sources">Where the data comes from</h2>
@@ -194,6 +195,13 @@
       feed, the same data the app downloads.</li>
     </ul>
     <p>The lookup shows the sources' values as they are. It adds no text of its own about any CVE.</p>
+
+    <h2 id="dataset">Download the whole KEV catalog</h2>
+    <p>The same data for every CVE in the CISA KEV catalog is published as an open dataset in
+    <a href="../kev/kev-epss.csv">CSV</a> and <a href="../kev/kev-epss.json">JSON</a>: CISA's fields, the EPSS score
+    and percentile, Exploit-DB and Metasploit references, and the scanner's version rules and active checks. It is
+    rebuilt with the lookup data. The columns and sources are described on the
+    <a href="../kev/#dataset">KEV digest page</a>.</p>
 
     <h2 id="limits">Limits</h2>
     <ul>
@@ -238,7 +246,8 @@
     <ul>
       <li><a href="../epss-vulnerability-prioritization/">EPSS vulnerability prioritization</a></li>
       <li><a href="../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a></li>
-      <li><a href="../kev/">CISA KEV weekly digest</a></li>
+      <li><a href="../kev/">CISA KEV weekly digest</a> and <a href="../kev/#dataset">KEV dataset (CSV, JSON)</a></li>
+      <li><a href="../linux-vulnerability-scanner/">Linux vulnerability scanner</a></li>
       <li><a href="../free-vulnerability-scanner/">Free vulnerability scanners</a></li>
     </ul>
   </article>
@@ -267,6 +276,7 @@
       <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

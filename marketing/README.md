@@ -36,11 +36,11 @@ Workflow [`.github/workflows/marketing.yml`](../.github/workflows/marketing.yml)
 
 | Задача | Когда | Что делает |
 |---|---|---|
-| `release` | каждый запуск | Новый релиз в `safetylab/ShadowSecurityScanner`: версия в JSON-LD главной, `llms.txt`, страница [/changelog/](https://shadowsecurityscanner.com/changelog/), sitemap. Анонс в соцсети ставит только `marketing.yml`. [`deploy.yml`](../.github/workflows/deploy.yml) делает ту же синхронизацию по расписанию, но с `SKIP_ANNOUNCE=1`: сайт совпадает с последним релизом, и анонс не дублируется |
+| `release` | каждый запуск | Новый релиз в `safetylab/ShadowSecurityScanner`: версия в JSON-LD главной, `llms.txt`, страница [/changelog/](https://shadowsecurityscanner.com/changelog/), таблица SHA-256 файлов релиза на [/download/](https://shadowsecurityscanner.com/download/#verify) (из поля `digest`, которое GitHub считает для каждого файла), прямые ссылки на файлы, закреплённые на теге релиза (`releases/download/vX.Y.Z/`, чтобы ссылки, версия и хеши менялись одновременно), sitemap. Анонс в соцсети ставит только `marketing.yml`. [`deploy.yml`](../.github/workflows/deploy.yml) делает ту же синхронизацию по расписанию, но с `SKIP_ANNOUNCE=1`: сайт совпадает с последним релизом, и анонс не дублируется |
 | `metrics` | раз в день | Звёзды, загрузки по ОС, трафик репозитория (GitHub хранит его всего 14 дней, здесь копится вся история), опционально статистика сайта из Cloudflare |
 | `mentions` | раз в день | HN, Stack Exchange, Reddit, GitHub: упоминания проекта и обсуждения, где уместен ответ, сводятся в issue `marketing-mentions` |
 | `devto` | раз в 14 дней, вт–чт | Следующая статья из [`articles/`](../articles/) публикуется на dev.to со ссылками на сайт, плюс анонс |
-| `kev` | понедельник | Страница [/kev/&lt;неделя&gt;/](https://shadowsecurityscanner.com/kev/): новые CVE из CISA KEV с EPSS, наличием эксплойтов, ransomware, сроками CISA и отметкой, есть ли у сканера активная проверка. Плюс Atom-фид [/kev/feed.xml](https://shadowsecurityscanner.com/kev/feed.xml) и анонс |
+| `kev` | понедельник | Страница [/kev/&lt;неделя&gt;/](https://shadowsecurityscanner.com/kev/): новые CVE из CISA KEV с EPSS, наличием эксплойтов, ransomware, сроками CISA и колонкой Detection: правило по версии (`cverules.json`) или активная веб-проверка (`nuclei_probes.json.gz`), как в lookup. Описательный каталог `sss_chk` покрытием не считается. Плюс Atom-фид [/kev/feed.xml](https://shadowsecurityscanner.com/kev/feed.xml) и анонс |
 | `report` | понедельник | Недельный отчёт в issue |
 
 После генерации изменённые страницы деплоятся ([`deploy.yml`](../.github/workflows/deploy.yml)), а
@@ -58,8 +58,16 @@ Workflow [`.github/workflows/marketing.yml`](../.github/workflows/marketing.yml)
 скачивает только нужные и ищет CVE в браузере, поэтому введённые ID никуда не уходят. В git
 данные не попадают: они есть только в собранном `_site`. Если шаг упал, сайт деплоится без них,
 а страница пишет, что данные не загрузились. Встроенные проверки протоколов (SMB, RDP, TLS) в
-фид не входят, поэтому колонка «Detected by the scanner» их не показывает, и страница это
-оговаривает.
+фид не входят, как и учётные проверки обновлений Linux и Windows, поэтому колонка «Detected by
+the scanner» их не показывает, и страница это оговаривает.
+
+Тот же шаг (`--dataset _site/kev`) пишет открытый датасет: все CVE из CISA KEV с EPSS и
+перцентилем, Exploit-DB, Metasploit и покрытием сканера, файлы
+[/kev/kev-epss.csv](https://shadowsecurityscanner.com/kev/kev-epss.csv) и
+[/kev/kev-epss.json](https://shadowsecurityscanner.com/kev/kev-epss.json). Колонки описаны на
+[/kev/#dataset](https://shadowsecurityscanner.com/kev/#dataset), а даты и счётчики вписываются в эту
+страницу между маркерами `<!--dataset-stats-->` при сборке. Датасет пишется, только если удалось
+скачать и каталог CISA, и файл FIRST: с запасными источниками в нём были бы пропуски.
 
 **KEV-дайджест — основной контентный двигатель.** Каждую неделю появляется новая страница
 с фактами из открытых источников (CISA, FIRST.org, Exploit-DB, Metasploit), без
