@@ -307,8 +307,23 @@ a.contact-link:hover { border-color: hsl(199 89% 52% / .5); }
 .cmp thead th:first-child { border-top-left-radius: var(--radius); }
 .cmp thead th:last-child { border-top-right-radius: var(--radius); }
 .cmp tbody th { color: var(--fg); font-weight: 600; }
+.checksums code { font-size: 12.5px; }
+.checksums code.hash { display: inline-block; word-break: break-all; }
+.checksums tbody th code { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* File name above its hash: the table fits the screen with no sideways scrolling. */
+  .checksums { min-width: 0; }
+  .checksums thead th + th { display: none; }
+  .checksums tbody tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .checksums tbody tr:last-child { border-bottom: none; }
+  .checksums tbody th, .checksums tbody td { display: block; border-bottom: none; padding: 2px 16px; }
+  .checksums tbody th code { white-space: normal; overflow-wrap: anywhere; }
+}
 .cmp tbody td { color: var(--muted); }
 .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: none; }
+/* The KEV week table has seven columns: tighter cells keep it inside the article. */
+.kev-week th, .kev-week td { padding: 12px 10px; }
+.kev-week { font-size: 14px; }
 .cmp td.yes { color: var(--res); font-weight: 600; }
 .cmp tbody tr:hover { background: hsl(199 89% 52% / .04); }
 
@@ -329,6 +344,13 @@ a.contact-link:hover { border-color: hsl(199 89% 52% / .5); }
 .article strong { color: var(--fg); }
 .article a { color: var(--primary); text-decoration: none; border-bottom: 1px solid hsl(199 89% 52% / .35); }
 .article a:hover { border-bottom-color: var(--primary); }
+/* Buttons inside an article keep their own colors: .article a would paint a
+   primary button's text in the button's own color. */
+.article a.btn { border-bottom: 1px solid transparent; }
+.article a.btn-primary { color: #04121c; }
+.article a.btn-primary:hover { border-bottom-color: transparent; }
+.article a.btn-ghost { color: var(--fg); border-color: var(--border); }
+.article a.btn-ghost:hover { color: #fff; border-color: hsl(199 89% 52% / .5); }
 .article ul, .article ol { margin: 0 0 18px; padding-left: 22px; }
 .article li { margin: 0 0 8px; }
 .article code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 14px; }

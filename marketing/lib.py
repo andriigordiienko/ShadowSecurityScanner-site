@@ -271,6 +271,7 @@ COMPARE_LINKS = [
     ("Open-source scanners", "open-source-vulnerability-scanner/"),
     ("Free vulnerability scanners", "free-vulnerability-scanner/"),
     ("Windows scanner", "windows-vulnerability-scanner/"),
+    ("Linux scanner", "linux-vulnerability-scanner/"),
 ]
 
 

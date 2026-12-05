@@ -1,12 +1,17 @@
 """Builds the data behind /epss-kev-lookup/ at deploy time.
 
-usage: cve_index.py <feed-dir> <page-dir> [--epss-csv FILE] [--kev-json FILE]
+usage: cve_index.py <feed-dir> <page-dir> [--dataset DIR] [--epss-csv FILE] [--kev-json FILE]
 
 <feed-dir> holds the catalog feed the deploy has just checked against its
 manifest (catalog-manifest.json and its packs). <page-dir> is the lookup page
 in the assembled site (_site/epss-kev-lookup). The script writes
 <page-dir>/data/meta.json and one shard per CVE year and bucket, and puts the
 data's counts and dates into <page-dir>/index.html between the stats markers.
+--dataset DIR also writes the open dataset: every CVE in CISA's KEV catalog
+with its EPSS score, public exploits and the scanner's detection, as
+DIR/kev-epss.csv and DIR/kev-epss.json, and puts its counts into
+DIR/index.html between the dataset markers. It is written only when both
+CISA's catalog and FIRST's scores were read: a fallback would publish gaps.
 --epss-csv and --kev-json read local copies instead of downloading (tests).
 
 Every value is copied from a source: EPSS from FIRST's daily CSV, KEV from
@@ -42,6 +47,26 @@ EDB_RX = re.compile(r"exploit-db\.com/exploits/(\d+)")
 MSF_RX = re.compile(r"^Metasploit module (\S+) exploits ")
 START = "<!--lookup-stats-->"
 END = "<!--/lookup-stats-->"
+DS_START = "<!--dataset-stats-->"
+DS_END = "<!--/dataset-stats-->"
+DS_NAME = "kev-epss"
+DS_FIELDS = [  # (column, what it holds): the JSON's "fields" and the CSV's header
+    ("cve", "CVE ID"),
+    ("vendor", "CISA's vendorProject"),
+    ("product", "CISA's product"),
+    ("name", "CISA's vulnerabilityName"),
+    ("date_added", "Date CISA added the CVE to the catalog"),
+    ("due_date", "CISA's due date under BOD 22-01"),
+    ("known_ransomware_use", "CISA's knownRansomwareCampaignUse: Known or Unknown"),
+    ("cwes", "CISA's CWE IDs"),
+    ("epss", "FIRST EPSS probability of exploitation in the next 30 days, 0 to 1"),
+    ("epss_percentile", "Share of scored CVEs with the same or a lower EPSS score, 0 to 1"),
+    ("epss_date", "Date of the EPSS scores"),
+    ("exploitdb_ids", "Exploit-DB entries that name the CVE"),
+    ("metasploit_modules", "Metasploit modules that name the CVE"),
+    ("version_rule_products", "Products for which a ShadowSecurityScanner version rule reports the CVE"),
+    ("active_checks", "ShadowSecurityScanner active web checks that test for the CVE"),
+]
 CAP_EDB, CAP_MSF, CAP_RULES = 10, 5, 20
 
 
@@ -110,20 +135,23 @@ def epss_scores(feed_rules, csv_path: str | None):
 
 
 def kev_entries(feed: Path, json_path: str | None):
-    """{cve: [name, date added, due date, ransomware 1/0]} and the catalog's
-    own version. The feed's KEV pack has names only, so it is the fallback."""
+    """{cve: [name, date added, due date, ransomware 1/0]}, the catalog's own
+    version, and {cve: CISA's entry} for the dataset. The feed's KEV pack has
+    names only, so it is the fallback, with no entries for the dataset."""
     try:
         raw = Path(json_path).read_bytes() if json_path else fetch(KEV_URL)
         cat = json.loads(raw)
-        out = {}
+        out, full = {}, {}
         for v in cat["vulnerabilities"]:
-            out[v["cveID"].strip().upper()] = [
+            cve = v["cveID"].strip().upper()
+            out[cve] = [
                 v.get("vulnerabilityName", ""), v.get("dateAdded", ""), v.get("dueDate", ""),
                 1 if str(v.get("knownRansomwareCampaignUse", "")).lower() == "known" else 0]
+            full[cve] = v
         if len(out) < 1000:
             raise ValueError(f"only {len(out)} entries")
         return out, {"source": "CISA KEV catalog", "version": cat.get("catalogVersion", ""),
-                     "released": cat.get("dateReleased", ""), "count": len(out)}
+                     "released": cat.get("dateReleased", ""), "count": len(out)}, full
     except Exception as e:  # noqa: BLE001
         warn(f"CISA KEV download failed ({e}); using the catalog feed's KEV pack")
     pack = load_pack(feed, "kev.json.gz") or {"entries": []}
@@ -132,14 +160,14 @@ def kev_entries(feed: Path, json_path: str | None):
         for c in e.get("cves") or []:
             out[c.strip().upper()] = [e.get("name", ""), None, None, None]
     return out, {"source": "ShadowSecurityScanner KEV pack", "version": str(pack.get("version", "")),
-                 "released": "", "count": len(out)}
+                 "released": "", "count": len(out)}, {}
 
 
 def main(argv: list[str]) -> int:
     args, opts = [], {}
     it = iter(argv)
     for a in it:
-        if a in ("--epss-csv", "--kev-json"):
+        if a in ("--epss-csv", "--kev-json", "--dataset"):
             opts[a] = next(it)
         else:
             args.append(a)
@@ -218,7 +246,7 @@ def main(argv: list[str]) -> int:
         meta["metasploit"] = {"version": versions.get("metasploit.json.gz"),
                               "cves": sum(1 for d in sig.values() if "m" in d)}
 
-    kev, meta["kev"] = kev_entries(feed, opts.get("--kev-json"))
+    kev, meta["kev"], kev_full = kev_entries(feed, opts.get("--kev-json"))
     for cve, row in kev.items():
         d = s(cve)
         if d is not None:
@@ -278,7 +306,110 @@ def main(argv: list[str]) -> int:
           f"EPSS {meta['epss']['date']} from {meta['epss']['source']}; KEV {meta['kev']['count']:,}")
 
     stamp(page / "index.html", meta)
+    if opts.get("--dataset"):
+        if kev_full and meta["epss"]["source"] == "FIRST":
+            write_dataset(Path(opts["--dataset"]), kev_full, sig, scores, meta)
+        else:
+            warn("the dataset needs CISA's catalog and FIRST's scores; it is not written")
     return 0
+
+
+def dataset_rows(kev_full: dict, sig: dict, scores: dict, epss_date: str) -> list[dict]:
+    """One row per CVE in CISA's catalog, newest addition first. Every value is
+    a source's own: CISA's fields as CISA spells them, FIRST's scores, the
+    Exploit-DB and Metasploit references and the scanner's rules and checks."""
+    rows = []
+    for cve, v in kev_full.items():
+        d = sig.get(cve, {})
+        e, p = scores.get(cve, (None, None))
+        rows.append({
+            "cve": cve,
+            "vendor": v.get("vendorProject", ""),
+            "product": v.get("product", ""),
+            "name": v.get("vulnerabilityName", ""),
+            "date_added": v.get("dateAdded", ""),
+            "due_date": v.get("dueDate", ""),
+            "known_ransomware_use": v.get("knownRansomwareCampaignUse", ""),
+            "cwes": [c for c in v.get("cwes") or [] if isinstance(c, str)],
+            "epss": e,
+            "epss_percentile": p,
+            "epss_date": epss_date if e is not None else "",
+            "exploitdb_ids": sorted(d.get("x", ())),
+            "metasploit_modules": sorted(d.get("m", ())),
+            "version_rule_products": sorted({prod for prod, _ in d.get("r", [])}, key=str.lower),
+            "active_checks": sorted(set(d.get("a", []))),
+        })
+    rows.sort(key=lambda r: (r["date_added"], r["cve"]), reverse=True)
+    return rows
+
+
+def write_dataset(out: Path, kev_full: dict, sig: dict, scores: dict, meta: dict) -> None:
+    rows = dataset_rows(kev_full, sig, scores, meta["epss"]["date"])
+    out.mkdir(parents=True, exist_ok=True)
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow([f for f, _ in DS_FIELDS])
+    for r in rows:
+        cells = []
+        for f, _ in DS_FIELDS:
+            x = r[f]
+            if isinstance(x, list):  # IDs and names joined; a product name never holds "; "
+                x = "; ".join(str(i) for i in x)
+            elif x is None:
+                x = ""
+            cells.append(x)
+        w.writerow(cells)
+    (out / f"{DS_NAME}.csv").write_text(buf.getvalue(), encoding="utf-8")
+    doc = {
+        "name": "CISA KEV with EPSS scores, public exploits and scanner detection",
+        "url": "https://shadowsecurityscanner.com/kev/#dataset",
+        "built": meta["built"],
+        "sources": {
+            "kev": {"url": KEV_URL, "version": meta["kev"].get("version"), "released": meta["kev"].get("released")},
+            "epss": {"url": EPSS_URL, "date": meta["epss"].get("date"), "model": meta["epss"].get("model")},
+            "exploitdb": {"via": "ShadowSecurityScanner catalog feed", "version": meta.get("exploitdb", {}).get("version")},
+            "metasploit": {"via": "ShadowSecurityScanner catalog feed", "version": meta.get("metasploit", {}).get("version")},
+            "detection": {"via": "ShadowSecurityScanner catalog feed", "version": meta.get("feed")},
+        },
+        "terms": "Values are copied from the sources named here; each source keeps its own terms.",
+        "count": len(rows),
+        "fields": dict(DS_FIELDS),
+        "vulnerabilities": rows,
+    }
+    (out / f"{DS_NAME}.json").write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    stats = {"rows": len(rows), "epss": sum(r["epss"] is not None for r in rows),
+             "exploit": sum(bool(r["exploitdb_ids"] or r["metasploit_modules"]) for r in rows),
+             "detected": sum(bool(r["version_rule_products"] or r["active_checks"]) for r in rows)}
+    print(f"dataset: {stats['rows']:,} KEV CVEs, {stats['epss']:,} with EPSS, {stats['exploit']:,} with a public "
+          f"exploit, {stats['detected']:,} detected by the scanner -> {out / DS_NAME}.csv/.json")
+    stamp_dataset(out / "index.html", meta, stats)
+
+
+def stamp_dataset(index: Path, meta: dict, stats: dict) -> None:
+    """The dataset's counts and dates, in the page that describes it."""
+    if not index.exists():
+        warn(f"{index} not found; the dataset counts are not stamped")
+        return
+    html = index.read_text(encoding="utf-8")
+    if DS_START not in html or DS_END not in html:
+        warn(f"{index} has no dataset markers; the counts are not stamped")
+        return
+    text = (f"Rebuilt on {day(meta['built'])}: {stats['rows']:,} CVEs from KEV catalog version "
+            f"{meta['kev'].get('version') or 'unknown'}, EPSS scores dated {day(meta['epss']['date'])}. "
+            f"{stats['exploit']:,} have a public exploit on Exploit-DB or in Metasploit, and "
+            f"{stats['detected']:,} have a ShadowSecurityScanner version rule or active web check.")
+    a, b = html.index(DS_START) + len(DS_START), html.index(DS_END)
+    index.write_text(html[:a] + text + html[b:], encoding="utf-8")
+
+
+def day(iso: str) -> str:
+    """"2026-12-05…" → "December 5, 2026"; anything else as it is."""
+    try:
+        d = dt.date.fromisoformat((iso or "")[:10])
+    except ValueError:
+        return iso
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
 def stamp(index: Path, meta: dict) -> None:
@@ -294,13 +425,6 @@ def stamp(index: Path, meta: dict) -> None:
 
     def n(x):
         return f"{x:,}"
-
-    def day(iso):
-        try:
-            d = dt.date.fromisoformat(iso[:10])
-        except ValueError:
-            return iso
-        return f"{d.strftime('%B')} {d.day}, {d.year}"
 
     parts = [f"EPSS scores for {n(meta['epss']['count'])} CVEs from {meta['epss']['source']}"
              + (f", dated {day(meta['epss']['date'])}" if meta["epss"].get("date") else "")]

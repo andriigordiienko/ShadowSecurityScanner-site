@@ -46,7 +46,7 @@ No installer required.
 ## What it does
 
 - **Exploit-aware prioritisation** — every finding carries its **EPSS** score and a
-  **CISA KEV** "known-exploited" flag, sorted KEV → EPSS → severity.
+  **CISA KEV** "known-exploited" flag, sorted KEV → public exploit → EPSS → severity.
 - **Service & OS fingerprinting** — HTTP, TLS, SSH, FTP, SMTP, POP3, IMAP, DNS, SMB/NetBIOS,
   NFS, LDAP, SNMP and more, including unauthenticated Windows version detection via the
   SMB2 NTLM challenge.

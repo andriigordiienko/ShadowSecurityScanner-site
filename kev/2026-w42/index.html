@@ -42,27 +42,11 @@
         },
         {
           "@type": "Thing",
+          "name": "CVE-2026-21589"
+        },
+        {
+          "@type": "Thing",
           "name": "CVE-2026-105134"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-76519"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-96951"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-0322"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-102764"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2025-61624"
         },
         {
           "@type": "Thing",
@@ -70,7 +54,23 @@
         },
         {
           "@type": "Thing",
-          "name": "CVE-2026-21589"
+          "name": "CVE-2026-102764"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-96951"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-76519"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-0322"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2025-61624"
         }
       ]
     },
@@ -120,190 +120,206 @@
     <div class="article-head">
       <span class="eyebrow">KEV weekly digest · week 42</span>
       <h1>Known exploited vulnerabilities: Oct 12–18, 2026</h1>
-      <p class="meta">9 new CISA KEV entries · EPSS as of 2026-10-19</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 9 new CISA KEV entries · EPSS as of 2026-12-05</p>
     </div>
-    <p>CISA added <strong>9</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Oct 12–18, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 0 have a public exploit, and 1 has an EPSS score of 10% or more. The catalog now holds 1748 entries.</p>
+    <p>CISA added <strong>9</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Oct 12–18, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 3 have a public exploit, and 6 have an EPSS score of 10% or more. The catalog now holds 1814 entries.</p>
     <h2>Fix-first order</h2>
     <p>Sorted the way <a href="../../guides/what-is-epss-and-kev/">exploit-aware triage</a> works:
     ransomware-linked first, then by EPSS exploit probability.</p>
     <div class="table-wrap" style="margin:0 0 20px">
-      <table class="cmp">
+      <table class="cmp kev-week">
         <thead>
-          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransomware</th><th scope="col">CISA due</th><th scope="col">Scanner</th></tr>
+          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransom&shy;ware</th><th scope="col">CISA due</th><th scope="col">Detection</th></tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-104935">CVE-2026-104935</a></th>
             <td>Ivanti Connect Secure</td>
-            <td>26.0% <span class="meta">(p98)</span></td>
+            <td>93.1% <span class="meta">(p100)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-10-16</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-105134">CVE-2026-105134</a></th>
-            <td>AhsayCBS</td>
-            <td>4.8% <span class="meta">(p92)</span></td>
             <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-17</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-76519">CVE-2026-76519</a></th>
-            <td>Cisco Secure Email Gateway</td>
-            <td>1.6% <span class="meta">(p75)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-17</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-96951">CVE-2026-96951</a></th>
-            <td>Microsoft Windows</td>
-            <td>1.5% <span class="meta">(p74)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-16</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-0322">CVE-2026-0322</a></th>
-            <td>Palo Alto Networks PAN-OS</td>
-            <td>1.2% <span class="meta">(p68)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-17</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-102764">CVE-2026-102764</a></th>
-            <td>BeyondTrust Remote Support</td>
-            <td>1.2% <span class="meta">(p67)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-19</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2025-61624">CVE-2025-61624</a></th>
-            <td>Fortinet Multiple Products</td>
-            <td>1.1% <span class="meta">(p65)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-19</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-105133">CVE-2026-105133</a></th>
-            <td>AhsayCBS</td>
-            <td>0.9% <span class="meta">(p58)</span></td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-10-17</td>
-            <td>Catalog</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-21589">CVE-2026-21589</a></th>
             <td>Atlassian Multiple Products</td>
-            <td>—</td>
-            <td>—</td>
+            <td>91.0% <span class="meta">(p100)</span></td>
+            <td>Metasploit</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-10-18</td>
-            <td>Catalog</td>
+            <td class="yes">Version rule</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-105134">CVE-2026-105134</a></th>
+            <td>AhsayCBS</td>
+            <td>87.4% <span class="meta">(p100)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-17</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-105133">CVE-2026-105133</a></th>
+            <td>AhsayCBS</td>
+            <td>84.5% <span class="meta">(p100)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-17</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-102764">CVE-2026-102764</a></th>
+            <td>BeyondTrust Remote Support</td>
+            <td>60.7% <span class="meta">(p99)</span></td>
+            <td>Metasploit</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-19</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-96951">CVE-2026-96951</a></th>
+            <td>Microsoft Windows</td>
+            <td>13.1% <span class="meta">(p96)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-16</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-76519">CVE-2026-76519</a></th>
+            <td>Cisco Secure Email Gateway</td>
+            <td>6.6% <span class="meta">(p94)</span></td>
+            <td>Metasploit</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-17</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-0322">CVE-2026-0322</a></th>
+            <td>Palo Alto Networks PAN-OS</td>
+            <td>2.4% <span class="meta">(p84)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-17</td>
+            <td class="yes">Version rule</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2025-61624">CVE-2025-61624</a></th>
+            <td>Fortinet Multiple Products</td>
+            <td>1.3% <span class="meta">(p72)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-10-19</td>
+            <td>—</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="meta"><strong>Scanner</strong>: “Active check” means ShadowSecurityScanner ships a
-    network or web probe for this CVE; “Catalog” means it is tracked in the KEV-synced audit catalog
-    and flagged when version fingerprinting matches.</p>
+    <p class="meta"><strong>Detection</strong>, how ShadowSecurityScanner finds the CVE: a version rule means it
+    reports the CVE when it identifies the product at a version in an affected range; an active web check
+    sends requests that test for the flaw. 2 of 9 have a version rule and none an
+    active web check. The column covers the rules and checks in the scanner's catalog feed. Its built-in protocol
+    checks (SMB, RDP, TLS and others) and its credentialed checks for missing Linux and Windows updates are
+    not listed, so a dash does not mean the scanner cannot find the vulnerability. Any CVE can be checked in
+    the <a href="../../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
     <h2 id="cve-2026-104935">CVE-2026-104935 — Ivanti Connect Secure Authentication Bypass by Spoofing Vulnerability</h2>
     <p>Ivanti Connect Secure contains an authentication bypass by spoofing vulnerability that allows a remote unauthenticated attacker to execute arbitrary commands.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-10-13 · <strong>CISA due date:</strong> 2026-10-16</li>
-      <li><strong>EPSS:</strong> 26.0% <span class="meta">(p98)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 93.1% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-290</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-104935">CVE-2026-104935 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104935" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-105134">CVE-2026-105134 — Ahsay AhsayCBS Command Injection Vulnerability</h2>
-    <p>Ahsay AhsayCBS contains a command injection vulnerability that could allow a remote attacker to execute operating system commands via manipulation of the random parameter in the Replication Receiver component’s /rps/api/json/UpdateReceivers.do endpoint. This vulnerability can be chained with CVE-2026-105133.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
-      <li><strong>EPSS:</strong> 4.8% <span class="meta">(p92)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-77, CWE-78</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://www.ahsay.com/en/company/announcements/patch-cve-105133-105134-update" rel="noreferrer nofollow">ahsay.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105134" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-76519">CVE-2026-76519 — Cisco Secure Email Gateway Relative Path Traversal Vulnerability</h2>
-    <p>Cisco Secure Email Gateway contains a relative path traversal vulnerability that could allow an unauthenticated, remote attacker to write arbitrary files on the underlying operating system.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
-      <li><strong>EPSS:</strong> 1.6% <span class="meta">(p75)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-23</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noreferrer nofollow">sec.cloudapps.cisco.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76519" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-96951">CVE-2026-96951 — Microsoft Windows Command Injection Vulnerability</h2>
-    <p>Microsoft Windows Shell contains a command injection vulnerability that allows an unauthorized attacker to bypass a security feature over a network.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-13 · <strong>CISA due date:</strong> 2026-10-16</li>
-      <li><strong>EPSS:</strong> 1.5% <span class="meta">(p74)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-77</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951" rel="noreferrer nofollow">msrc.microsoft.com</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-96951" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-0322">CVE-2026-0322 — Palo Alto Networks PAN-OS Code Injection Vulnerability</h2>
-    <p>Palo Alto Networks PAN-OS contains a code injection vulnerability that could allow an authenticated attacker with network access to execute arbitrary code with root privileges on the firewall.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
-      <li><strong>EPSS:</strong> 1.2% <span class="meta">(p68)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-94</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://security.paloaltonetworks.com/CVE-2026-0322" rel="noreferrer nofollow">security.paloaltonetworks.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0322" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-102764">CVE-2026-102764 — BeyondTrust Remote Support Authentication Bypass by Spoofing Vulnerability</h2>
-    <p>BeyondTrust Remote Support contains an authentication bypass by spoofing vulnerability that could allow a remote attacker to perform file operations on the appliance.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-16 · <strong>CISA due date:</strong> 2026-10-19</li>
-      <li><strong>EPSS:</strong> 1.2% <span class="meta">(p67)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-290</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://www.beyondtrust.com/trust-center/security-advisories/bt26-05" rel="noreferrer nofollow">beyondtrust.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2025-61624">CVE-2025-61624 — Fortinet Multiple Products Path Traversal Vulnerability</h2>
-    <p>FortiOS, FortiPAM, FortiProxy, and FortiSwitchManager contain a path traversal vulnerability that may allow an authenticated attacker with admin profile and at least read-write permissions to write or delete arbitrary files via specific CLI commands.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-16 · <strong>CISA due date:</strong> 2026-10-19</li>
-      <li><strong>EPSS:</strong> 1.1% <span class="meta">(p65)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-22</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-122" rel="noreferrer nofollow">fortiguard.fortinet.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-61624" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-105133">CVE-2026-105133 — Ahsay AhsayCBS Improper Authentication Vulnerability</h2>
-    <p>Ahsay AhsayCBS contains an improper authentication vulnerability that could allow a remote attacker to bypass authentication via manipulation of the random parameter in the API component’s checkSysPwd function. This vulnerability can be chained with CVE-2026-105134.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
-      <li><strong>EPSS:</strong> 0.9% <span class="meta">(p58)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-287</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://www.ahsay.com/en/company/announcements/patch-cve-105133-105134-update" rel="noreferrer nofollow">ahsay.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105133" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-21589">CVE-2026-21589 — Atlassian Multiple Products Files or Directories Accessible to External Parties Vulnerability</h2>
     <p>Multiple Atlassian products (Bitbucket Data Center ,Confluence Data Center, Jira Service Management Data Center, Jira Software Data Center, Bamboo Data Center, Crowd Data Center, Crucible and Fisheye) contain a files or directories accessible to external parties vulnerability which could allow an unauthenticated attacker to access specific files within the web application root directory in affected versions.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-10-15 · <strong>CISA due date:</strong> 2026-10-18</li>
-      <li><strong>EPSS:</strong> — · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 91.0% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-552</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-21589">CVE-2026-21589 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://confluence.atlassian.com/security/cve-2026-21589-arbitrary-file-access-vulnerability-impacts-multiple-products-1870495748.html?ref=labs.watchtowr.com" rel="noreferrer nofollow">confluence.atlassian.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21589" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
+    <h2 id="cve-2026-105134">CVE-2026-105134 — Ahsay AhsayCBS Command Injection Vulnerability</h2>
+    <p>Ahsay AhsayCBS contains a command injection vulnerability that could allow a remote attacker to execute operating system commands via manipulation of the random parameter in the Replication Receiver component’s /rps/api/json/UpdateReceivers.do endpoint. This vulnerability can be chained with CVE-2026-105133.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
+      <li><strong>EPSS:</strong> 87.4% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-77, CWE-78</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-105134">CVE-2026-105134 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://www.ahsay.com/en/company/announcements/patch-cve-105133-105134-update" rel="noreferrer nofollow">ahsay.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105134" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-105133">CVE-2026-105133 — Ahsay AhsayCBS Improper Authentication Vulnerability</h2>
+    <p>Ahsay AhsayCBS contains an improper authentication vulnerability that could allow a remote attacker to bypass authentication via manipulation of the random parameter in the API component’s checkSysPwd function. This vulnerability can be chained with CVE-2026-105134.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
+      <li><strong>EPSS:</strong> 84.5% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-287</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-105133">CVE-2026-105133 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://www.ahsay.com/en/company/announcements/patch-cve-105133-105134-update" rel="noreferrer nofollow">ahsay.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105133" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-102764">CVE-2026-102764 — BeyondTrust Remote Support Authentication Bypass by Spoofing Vulnerability</h2>
+    <p>BeyondTrust Remote Support contains an authentication bypass by spoofing vulnerability that could allow a remote attacker to perform file operations on the appliance.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-16 · <strong>CISA due date:</strong> 2026-10-19</li>
+      <li><strong>EPSS:</strong> 60.7% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-290</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-102764">CVE-2026-102764 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://www.beyondtrust.com/trust-center/security-advisories/bt26-05" rel="noreferrer nofollow">beyondtrust.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-96951">CVE-2026-96951 — Microsoft Windows Command Injection Vulnerability</h2>
+    <p>Microsoft Windows Shell contains a command injection vulnerability that allows an unauthorized attacker to bypass a security feature over a network.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-13 · <strong>CISA due date:</strong> 2026-10-16</li>
+      <li><strong>EPSS:</strong> 13.1% <span class="meta">(p96)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-77</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-96951">CVE-2026-96951 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-96951" rel="noreferrer nofollow">msrc.microsoft.com</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-96951" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-76519">CVE-2026-76519 — Cisco Secure Email Gateway Relative Path Traversal Vulnerability</h2>
+    <p>Cisco Secure Email Gateway contains a relative path traversal vulnerability that could allow an unauthenticated, remote attacker to write arbitrary files on the underlying operating system.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
+      <li><strong>EPSS:</strong> 6.6% <span class="meta">(p94)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-23</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-76519">CVE-2026-76519 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noreferrer nofollow">sec.cloudapps.cisco.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76519" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-0322">CVE-2026-0322 — Palo Alto Networks PAN-OS Code Injection Vulnerability</h2>
+    <p>Palo Alto Networks PAN-OS contains a code injection vulnerability that could allow an authenticated attacker with network access to execute arbitrary code with root privileges on the firewall.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-14 · <strong>CISA due date:</strong> 2026-10-17</li>
+      <li><strong>EPSS:</strong> 2.4% <span class="meta">(p84)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-94</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-0322">CVE-2026-0322 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://security.paloaltonetworks.com/CVE-2026-0322" rel="noreferrer nofollow">security.paloaltonetworks.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0322" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2025-61624">CVE-2025-61624 — Fortinet Multiple Products Path Traversal Vulnerability</h2>
+    <p>FortiOS, FortiPAM, FortiProxy, and FortiSwitchManager contain a path traversal vulnerability that may allow an authenticated attacker with admin profile and at least read-write permissions to write or delete arbitrary files via specific CLI commands.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-10-16 · <strong>CISA due date:</strong> 2026-10-19</li>
+      <li><strong>EPSS:</strong> 1.3% <span class="meta">(p72)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-22</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2025-61624">CVE-2025-61624 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-122" rel="noreferrer nofollow">fortiguard.fortinet.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-61624" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
     <h2>How to find these on your network</h2>
-    <p>Every KEV entry is flagged automatically in ShadowSecurityScanner: findings are sorted KEV →
-    EPSS → severity, and a daily catalog update pulls new KEV entries without a reinstall. See
-    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.</p>
+    <p>When a scan finds a CVE that is on the KEV list, ShadowSecurityScanner marks the finding and puts it
+    first: findings are sorted KEV → public exploit → EPSS → severity, and a daily catalog update pulls new
+    KEV entries without a reinstall. See
+    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>,
+    and for missing updates on servers, the <a href="../../linux-vulnerability-scanner/">Linux</a> and
+    <a href="../../windows-vulnerability-scanner/">Windows</a> credentialed checks.</p>
     <div class="cta-band">
       <h2 style="margin-top:0">Scan for known-exploited vulnerabilities</h2>
       <p>Free desktop app, with CISA KEV and EPSS built in.</p>
@@ -337,6 +353,7 @@
       <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

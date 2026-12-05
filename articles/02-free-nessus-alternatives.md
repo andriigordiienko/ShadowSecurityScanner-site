@@ -20,7 +20,7 @@ port scanning, service and OS fingerprinting, and thousands of network and web c
 
 Its standout feature is **exploit-aware prioritisation**: every finding is scored with
 FIRST.org **EPSS** (30-day exploit probability) and flagged against the **CISA KEV**
-catalog, then sorted KEV → EPSS → severity. It also does scan diffing (new / regressed /
+catalog, then sorted KEV → public exploit → EPSS → severity. It also does scan diffing (new / regressed /
 resolved) and exports SARIF for CI. Best for: anyone who wants ranked results with
 near-zero setup and full data privacy.
 

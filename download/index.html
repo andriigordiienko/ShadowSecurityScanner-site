@@ -80,11 +80,11 @@
           <tr><th scope="col">Platform</th><th scope="col">File</th><th scope="col">Requirements</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Windows (x64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest/download/ShadowSecurityScanner-windows-amd64.exe">ShadowSecurityScanner-windows-amd64.exe</a></td><td>Windows 10 or 11; Microsoft Edge WebView2 runtime</td></tr>
-          <tr><th scope="row">Windows (ARM64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest/download/ShadowSecurityScanner-windows-arm64.exe">ShadowSecurityScanner-windows-arm64.exe</a></td><td>Windows 10 or 11 on ARM64; Microsoft Edge WebView2 runtime</td></tr>
-          <tr><th scope="row">macOS (Apple Silicon)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest/download/ShadowSecurityScanner-macos-arm64.dmg">ShadowSecurityScanner-macos-arm64.dmg</a></td><td>macOS 13.3 or later; no Intel build is published</td></tr>
-          <tr><th scope="row">Linux (x64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest/download/ShadowSecurityScanner-linux-amd64">ShadowSecurityScanner-linux-amd64</a></td><td>WebKitGTK runtime, installed from your distribution</td></tr>
-          <tr><th scope="row">Linux (ARM64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest/download/ShadowSecurityScanner-linux-arm64">ShadowSecurityScanner-linux-arm64</a></td><td>WebKitGTK runtime, installed from your distribution</td></tr>
+          <tr><th scope="row">Windows (x64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.14/ShadowSecurityScanner-windows-amd64.exe">ShadowSecurityScanner-windows-amd64.exe</a></td><td>Windows 10 or 11; Microsoft Edge WebView2 runtime</td></tr>
+          <tr><th scope="row">Windows (ARM64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.14/ShadowSecurityScanner-windows-arm64.exe">ShadowSecurityScanner-windows-arm64.exe</a></td><td>Windows 10 or 11 on ARM64; Microsoft Edge WebView2 runtime</td></tr>
+          <tr><th scope="row">macOS (Apple Silicon)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.14/ShadowSecurityScanner-macos-arm64.dmg">ShadowSecurityScanner-macos-arm64.dmg</a></td><td>macOS 13.3 or later; no Intel build is published</td></tr>
+          <tr><th scope="row">Linux (x64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.14/ShadowSecurityScanner-linux-amd64">ShadowSecurityScanner-linux-amd64</a></td><td>WebKitGTK runtime, installed from your distribution</td></tr>
+          <tr><th scope="row">Linux (ARM64)</th><td><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.14/ShadowSecurityScanner-linux-arm64">ShadowSecurityScanner-linux-arm64</a></td><td>WebKitGTK runtime, installed from your distribution</td></tr>
         </tbody>
       </table>
     </div>
@@ -101,20 +101,39 @@
       <li><strong>macOS (Apple Silicon):</strong> signed with an Apple Developer ID certificate and notarized by Apple.
       Gatekeeper accepts the release file without a workaround (checked December 5, 2026).</li>
       <li><strong>Windows:</strong> the builds are not code-signed. The Windows x64 and ARM64 builds we checked on December 5, 2026
-      have no digital signature, so Windows SmartScreen may warn you. Verify the checksum below before you run it.</li>
-      <li><strong>Linux:</strong> no code signing. Verify the checksum below.</li>
+      have no digital signature, so Windows SmartScreen may warn you. <a href="#verify">Verify the checksum</a> before you run it.</li>
+      <li><strong>Linux:</strong> no code signing. <a href="#verify">Verify the checksum</a> before you run it.</li>
     </ul>
 
-    <h2>Verify the checksum</h2>
-    <p>Releases that include a <code>SHA256SUMS</code> file list the SHA-256 hash of every file in the release.
-    It shows that your download is intact and matches the release; it does not prove who published the file.
-    Download it from the release page, then check your file:</p>
+    <h2 id="verify">Verify the checksum</h2>
+    <p>A SHA-256 hash shows that your download is intact and matches the file in the release. It does not prove who
+    published the file. These are the hashes GitHub computed for the files of the latest release:</p>
+<!--release-checksums-->
+    <div class="table-wrap" style="margin:16px 0 20px">
+      <table class="cmp checksums">
+        <caption class="sr-only">SHA-256 hashes of the v1.9.14 files</caption>
+        <thead>
+          <tr><th scope="col">File (v1.9.14)</th><th scope="col">SHA-256</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>ShadowSecurityScanner-windows-amd64.exe</code></th><td><code class="hash">2f4b98cadb8590065e5e10ed9fdc5dc20ee5293fe93629219dc5d9706e378bf7</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-windows-arm64.exe</code></th><td><code class="hash">244cf0d360991b5a19ea7c1884887c5bc0d46e98d1f94d0c456f33b47339a75a</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-macos-arm64.dmg</code></th><td><code class="hash">d5dd83209d1ac5159de7f89dfeb16aa756aa5df64ec7d331d0b1a9bfbf00fde1</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-linux-amd64</code></th><td><code class="hash">1397e6b7b6c06638b579f0474ed33059c52457699c88d355f9bb07e4bb514de5</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-linux-arm64</code></th><td><code class="hash">720fad3fc34dbcec9836dfc9b922e38a8ad951c5ec6644a0c09f0cc5312c4579</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<!--/release-checksums-->
+    <p>Compute the hash of the file you downloaded and compare it with the table:</p>
     <ul>
-      <li>Linux and macOS: <code>sha256sum -c SHA256SUMS --ignore-missing</code></li>
-      <li>Windows (PowerShell): <code>Get-FileHash .\ShadowSecurityScanner-windows-amd64.exe -Algorithm SHA256</code>,
-      then compare the result with the matching line in <code>SHA256SUMS</code></li>
+      <li>Windows (PowerShell): <code>Get-FileHash .\ShadowSecurityScanner-windows-amd64.exe -Algorithm SHA256</code></li>
+      <li>macOS: <code>shasum -a 256 ShadowSecurityScanner-macos-arm64.dmg</code></li>
+      <li>Linux: <code>sha256sum ShadowSecurityScanner-linux-amd64</code></li>
     </ul>
-    <p>Releases published before the file was added do not have one. If you need to check a file from such a release, ask in <a href="https://github.com/safetylab/ShadowSecurityScanner/issues">GitHub issues</a>.</p>
+    <p>Releases that include a <code>SHA256SUMS</code> file list the same hashes. With it in the same folder,
+    <code>sha256sum -c SHA256SUMS --ignore-missing</code> checks every file you downloaded at once. To check a file
+    from an older release, ask in <a href="https://github.com/safetylab/ShadowSecurityScanner/issues">GitHub issues</a>.</p>
 
     <h2>Before you scan</h2>
     <p>Scan only systems you own or are explicitly permitted to assess. For a walkthrough, read
@@ -152,6 +171,7 @@
       <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

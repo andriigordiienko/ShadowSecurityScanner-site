@@ -75,8 +75,8 @@ the point.
 Stitching EPSS and KEV onto scanner output by hand gets old fast. I ended up building it
 into an open-source scanner — [ShadowSecurityScanner](https://andriigordiienko.github.io/ShadowSecurityScanner-site/) —
 which folds EPSS and KEV onto every finding automatically and sorts by that
-KEV → EPSS → severity order, including in its SARIF/PDF exports. It's free, MIT-licensed,
-and runs as a single desktop app on Windows, macOS and Linux. But the *concept* is
+KEV → public exploit → EPSS → severity order, including in its SARIF/PDF exports. It's free, its core
+components are MIT-licensed, and it runs as a single desktop app on Windows, macOS and Linux. But the *concept* is
 tool-agnostic: however you scan, prioritising by exploitability instead of raw severity
 is one of the highest-leverage changes you can make to a remediation workflow.
 

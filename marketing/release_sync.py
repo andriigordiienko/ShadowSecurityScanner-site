@@ -3,6 +3,8 @@
 - index.html JSON-LD softwareVersion  → latest release
 - llms.txt "Latest release" line      → latest release + date
 - /changelog/                         → every release with its notes
+- /download/ checksums table         → SHA-256 of each file of the latest release
+- direct download links               → pinned to the latest release's tag
 - sitemap.xml                         → lastmod for / and /changelog/
 - outbox                              → one announcement per new release
 """
@@ -23,6 +25,15 @@ PLACEHOLDER = re.compile(r"^\s*Automated build of ", re.I)
 # The tag is written into pages as the version, so only a plain version number is
 # accepted. A release tagged any other way is left off the site.
 VERSION_TAG = re.compile(r"v\d+(\.\d+){1,3}")
+
+# /download/ lists the SHA-256 of each file of the latest release between these
+# markers, from the digest GitHub computes for every release asset
+# ("sha256:<hex>"). Names and digests are written into the page only when they
+# have the expected form.
+CHECKSUMS = re.compile(r"(<!--release-checksums-->).*?(<!--/release-checksums-->)", re.S)
+DIGEST = re.compile(r"sha256:([0-9a-f]{64})")
+ASSET_NAME = re.compile(r"[A-Za-z0-9._-]+")
+ASSET_ORDER = ("windows-amd64", "windows-arm64", "macos-arm64", "linux-amd64", "linux-arm64")
 
 
 def releases() -> list:
@@ -63,6 +74,29 @@ def update_version_spans(version: str) -> bool:
     return changed
 
 
+def pin_downloads(version: str) -> bool:
+    """Points every direct download link at the latest release by its tag.
+
+    A /releases/latest/download/ link serves a new release the moment it is
+    published, while the version and the checksums on the pages change only
+    when the site syncs: a visitor could check a new file against the old
+    hash. Pinned to the tag, the links, the version and the hashes change
+    together.
+    """
+    rx = re.compile(rf"(https://github\.com/{re.escape(PUBLIC_REPO)}/releases/)"
+                    r"(?:latest/download|download/v\d+(?:\.\d+){1,3})/")
+    changed = False
+    for p in sorted(ROOT.rglob("*.html")):
+        rel = p.relative_to(ROOT).parts
+        if rel[0].startswith(".") or rel[0] in ("marketing", "node_modules", "articles", "scripts"):
+            continue
+        s = p.read_text()
+        s2 = rx.sub(rf"\g<1>download/v{version}/", s)
+        if s2 != s:
+            changed |= write_if_changed(p, s2)
+    return changed
+
+
 def update_llms(version: str, date: str) -> bool:
     p = ROOT / "llms.txt"
     s = p.read_text()
@@ -73,6 +107,51 @@ def update_llms(version: str, date: str) -> bool:
         # Right after the License line in "Key facts".
         s2 = re.sub(r"^(- \*\*License:\*\*.*)$", rf"\1\n{line}", s, count=1, flags=re.M)
     return write_if_changed(p, s2)
+
+
+def asset_rank(name: str) -> tuple:
+    for i, k in enumerate(ASSET_ORDER):
+        if k in name:
+            return (i, name)
+    return (len(ASSET_ORDER), name)
+
+
+def update_checksums(latest: dict) -> bool:
+    p = ROOT / "download" / "index.html"
+    if not p.exists():
+        return False
+    s = p.read_text()
+    if not CHECKSUMS.search(s):
+        log("download page has no checksum markers; left as is")
+        return False
+    rows = []
+    for a in latest.get("assets") or []:
+        name, m = a.get("name", ""), DIGEST.fullmatch(a.get("digest") or "")
+        if m and ASSET_NAME.fullmatch(name):
+            rows.append((name, m.group(1)))
+    tag = esc(latest["tag_name"])
+    if rows:
+        trs = "\n".join(f'          <tr><th scope="row"><code>{esc(n)}</code></th><td><code class="hash">{h}</code></td></tr>'
+                        for n, h in sorted(rows, key=lambda r: asset_rank(r[0])))
+        block = f"""
+    <div class="table-wrap" style="margin:16px 0 20px">
+      <table class="cmp checksums">
+        <caption class="sr-only">SHA-256 hashes of the {tag} files</caption>
+        <thead>
+          <tr><th scope="col">File ({tag})</th><th scope="col">SHA-256</th></tr>
+        </thead>
+        <tbody>
+{trs}
+        </tbody>
+      </table>
+    </div>
+"""
+    else:
+        block = f"""
+    <p>GitHub lists no checksums for the files of {tag}. See the
+    <a href="{esc(latest.get('html_url') or '')}" rel="noopener">release page</a>.</p>
+"""
+    return write_if_changed(p, CHECKSUMS.sub(lambda m: m.group(1) + block + m.group(2), s, count=1))
 
 
 def render_changelog(rels: list) -> str:
@@ -166,6 +245,8 @@ def main() -> bool:
     changed |= update_index(version)
     changed |= update_version_spans(version)
     changed |= update_llms(version, date)
+    changed |= update_checksums(latest)
+    changed |= pin_downloads(version)
     changed |= write_if_changed(ROOT / "changelog" / "index.html", render_changelog(rels))
     if changed:
         sitemap_upsert([("", date, "weekly", "1.0"), ("changelog/", date, "weekly", "0.6")])

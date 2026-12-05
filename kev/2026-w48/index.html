@@ -42,6 +42,14 @@
         },
         {
           "@type": "Thing",
+          "name": "CVE-2026-120705"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-129243"
+        },
+        {
+          "@type": "Thing",
           "name": "CVE-2026-133469"
         },
         {
@@ -78,11 +86,11 @@
         },
         {
           "@type": "Thing",
-          "name": "CVE-2026-133303"
+          "name": "CVE-2026-103406"
         },
         {
           "@type": "Thing",
-          "name": "CVE-2026-103406"
+          "name": "CVE-2026-133303"
         },
         {
           "@type": "Thing",
@@ -99,14 +107,6 @@
         {
           "@type": "Thing",
           "name": "CVE-2026-133275"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-120705"
-        },
-        {
-          "@type": "Thing",
-          "name": "CVE-2026-129243"
         }
       ]
     },
@@ -156,62 +156,80 @@
     <div class="article-head">
       <span class="eyebrow">KEV weekly digest · week 48</span>
       <h1>Known exploited vulnerabilities: Nov 23–29, 2026</h1>
-      <p class="meta">18 new CISA KEV entries · EPSS as of 2026-11-30</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 18 new CISA KEV entries · EPSS as of 2026-12-05</p>
     </div>
-    <p>CISA added <strong>18</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 23–29, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 0 have a public exploit, and 4 have an EPSS score of 10% or more. The catalog now holds 1808 entries.</p>
+    <p>CISA added <strong>18</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 23–29, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 2 have a public exploit, and 6 have an EPSS score of 10% or more. The catalog now holds 1814 entries.</p>
     <h2>Fix-first order</h2>
     <p>Sorted the way <a href="../../guides/what-is-epss-and-kev/">exploit-aware triage</a> works:
     ransomware-linked first, then by EPSS exploit probability.</p>
     <div class="table-wrap" style="margin:0 0 20px">
-      <table class="cmp">
+      <table class="cmp kev-week">
         <thead>
-          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransomware</th><th scope="col">CISA due</th><th scope="col">Scanner</th></tr>
+          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransom&shy;ware</th><th scope="col">CISA due</th><th scope="col">Detection</th></tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133968">CVE-2026-133968</a></th>
             <td>Project MONAI MONAI Label</td>
-            <td>62.7% <span class="meta">(p99)</span></td>
+            <td>62.9% <span class="meta">(p99)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-26</td>
-            <td>Catalog</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-120705">CVE-2026-120705</a></th>
+            <td>OSGeo GeoServer</td>
+            <td>40.2% <span class="meta">(p99)</span></td>
+            <td>Metasploit</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-11-30</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-129243">CVE-2026-129243</a></th>
+            <td>OSGeo GeoServer</td>
+            <td>36.7% <span class="meta">(p99)</span></td>
+            <td>Metasploit</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-11-30</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133469">CVE-2026-133469</a></th>
             <td>Vates Xen Orchestra</td>
-            <td>33.3% <span class="meta">(p99)</span></td>
+            <td>33.3% <span class="meta">(p98)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td class="yes">Version rule</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-132165">CVE-2026-132165</a></th>
             <td>Drupal Core</td>
-            <td>14.0% <span class="meta">(p97)</span></td>
+            <td>15.0% <span class="meta">(p97)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-27</td>
-            <td>Catalog</td>
+            <td class="yes">Version rule</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133323">CVE-2026-133323</a></th>
             <td>Mitel MiCollab</td>
-            <td>12.4% <span class="meta">(p97)</span></td>
+            <td>12.4% <span class="meta">(p96)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-136716">CVE-2026-136716</a></th>
             <td>Drupal Core</td>
-            <td>5.5% <span class="meta">(p94)</span></td>
+            <td>5.6% <span class="meta">(p93)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-30</td>
-            <td>Catalog</td>
+            <td class="yes">Version rule</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2025-41450">CVE-2025-41450</a></th>
@@ -220,16 +238,16 @@
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-12-09</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-131914">CVE-2026-131914</a></th>
             <td>Idunno AntiCsrf</td>
-            <td>4.2% <span class="meta">(p92)</span></td>
+            <td>4.2% <span class="meta">(p91)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-27</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2023-25915">CVE-2023-25915</a></th>
@@ -238,7 +256,7 @@
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2023-25914">CVE-2023-25914</a></th>
@@ -247,7 +265,7 @@
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-134624">CVE-2026-134624</a></th>
@@ -256,129 +274,140 @@
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-26</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133303">CVE-2026-133303</a></th>
-            <td>Mitel MiCollab</td>
-            <td>1.6% <span class="meta">(p75)</span></td>
             <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-103406">CVE-2026-103406</a></th>
             <td>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router</td>
-            <td>1.5% <span class="meta">(p75)</span></td>
+            <td>1.8% <span class="meta">(p80)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133303">CVE-2026-133303</a></th>
+            <td>Mitel MiCollab</td>
+            <td>1.6% <span class="meta">(p76)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-11-28</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133311">CVE-2026-133311</a></th>
             <td>Mitel MiCollab</td>
-            <td>1.1% <span class="meta">(p66)</span></td>
+            <td>1.1% <span class="meta">(p67)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-12-09</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-132224">CVE-2026-132224</a></th>
             <td>Optimizely Web Experimentation</td>
-            <td>1.1% <span class="meta">(p64)</span></td>
+            <td>1.1% <span class="meta">(p67)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-27</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133324">CVE-2026-133324</a></th>
             <td>Mitel MiCollab</td>
-            <td>1.0% <span class="meta">(p61)</span></td>
+            <td>1.0% <span class="meta">(p63)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
+            <td>—</td>
           </tr>
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-133275">CVE-2026-133275</a></th>
             <td>Mitel MiCollab</td>
-            <td>0.9% <span class="meta">(p58)</span></td>
+            <td>0.9% <span class="meta">(p61)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-28</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-120705">CVE-2026-120705</a></th>
-            <td>OSGeo GeoServer</td>
             <td>—</td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-11-30</td>
-            <td>Catalog</td>
-          </tr>
-          <tr>
-            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-129243">CVE-2026-129243</a></th>
-            <td>OSGeo GeoServer</td>
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
-            <td style="white-space:nowrap">2026-11-30</td>
-            <td>Catalog</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="meta"><strong>Scanner</strong>: “Active check” means ShadowSecurityScanner ships a
-    network or web probe for this CVE; “Catalog” means it is tracked in the KEV-synced audit catalog
-    and flagged when version fingerprinting matches.</p>
+    <p class="meta"><strong>Detection</strong>, how ShadowSecurityScanner finds the CVE: a version rule means it
+    reports the CVE when it identifies the product at a version in an affected range; an active web check
+    sends requests that test for the flaw. 3 of 18 have a version rule and none an
+    active web check. The column covers the rules and checks in the scanner's catalog feed. Its built-in protocol
+    checks (SMB, RDP, TLS and others) and its credentialed checks for missing Linux and Windows updates are
+    not listed, so a dash does not mean the scanner cannot find the vulnerability. Any CVE can be checked in
+    the <a href="../../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
     <h2 id="cve-2026-133968">CVE-2026-133968 — Project MONAI MONAI Label Path Traversal Vulnerability</h2>
     <p>Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resulting in remote code execution.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-23 · <strong>CISA due date:</strong> 2026-11-26</li>
-      <li><strong>EPSS:</strong> 62.7% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 62.9% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-24</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133968">CVE-2026-133968 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94" rel="noreferrer nofollow">github.com</a> · <a href="https://github.com/Project-MONAI/MONAILabel/pull/1915" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133968" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-120705">CVE-2026-120705 — OSGeo GeoServer XML Injection Vulnerability</h2>
+    <p>OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-27 · <strong>CISA due date:</strong> 2026-11-30</li>
+      <li><strong>EPSS:</strong> 40.2% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-91, CWE-611, CWE-918</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-120705">CVE-2026-120705 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" rel="noreferrer nofollow">geoserver.org</a> · <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-129243">CVE-2026-129243 — OSGeo GeoServer Incorrect Authorization Vulnerability</h2>
+    <p>GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-27 · <strong>CISA due date:</strong> 2026-11-30</li>
+      <li><strong>EPSS:</strong> 36.7% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-863</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-129243">CVE-2026-129243 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" rel="noreferrer nofollow">geoserver.org</a> · <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-133469">CVE-2026-133469 — Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability</h2>
     <p>Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 33.3% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 33.3% <span class="meta">(p98)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-287, CWE-1287</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-133469">CVE-2026-133469 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/" rel="noreferrer nofollow">docs.vates.tech</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133469" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-132165">CVE-2026-132165 — Drupal Core Remote Code Execution Vulnerability</h2>
     <p>Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific conditions, the attacker can use install.php to attempt to reinstall Drupal on the site.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-24 · <strong>CISA due date:</strong> 2026-11-27</li>
-      <li><strong>EPSS:</strong> 14.0% <span class="meta">(p97)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 15.0% <span class="meta">(p97)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-636</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-132165">CVE-2026-132165 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.drupal.org/sa-core-2026-017" rel="noreferrer nofollow">drupal.org</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132165" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-133323">CVE-2026-133323 — Mitel MiCollab OS Command Injection Vulnerability</h2>
     <p>Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary system commands.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 12.4% <span class="meta">(p97)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 12.4% <span class="meta">(p96)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-78</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133323">CVE-2026-133323 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133323" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-136716">CVE-2026-136716 — Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability</h2>
     <p>Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-27 · <strong>CISA due date:</strong> 2026-11-30</li>
-      <li><strong>EPSS:</strong> 5.5% <span class="meta">(p94)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 5.6% <span class="meta">(p93)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-754</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-136716">CVE-2026-136716 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.drupal.org/sa-core-2026-019" rel="noreferrer nofollow">drupal.org</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2025-41450">CVE-2025-41450 — Danfoss AK-SM 800A Series Improper Authentication Vulnerability</h2>
@@ -388,15 +417,17 @@
       <li><strong>EPSS:</strong> 5.1% <span class="meta">(p93)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-305</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2025-41450">CVE-2025-41450 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01" rel="noreferrer nofollow">danfoss.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-41450" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-131914">CVE-2026-131914 — Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability</h2>
     <p>Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-24 · <strong>CISA due date:</strong> 2026-11-27</li>
-      <li><strong>EPSS:</strong> 4.2% <span class="meta">(p92)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 4.2% <span class="meta">(p91)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-502</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-131914">CVE-2026-131914 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131914" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2023-25915">CVE-2023-25915 — Danfoss AK-SM 800A Series Improper Input Validation Vulnerability</h2>
@@ -406,6 +437,7 @@
       <li><strong>EPSS:</strong> 2.9% <span class="meta">(p88)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-20</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2023-25915">CVE-2023-25915 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01" rel="noreferrer nofollow">danfoss.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-25915" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2023-25914">CVE-2023-25914 — Danfoss AK-SM 800A Series Path Traversal Vulnerability</h2>
@@ -415,6 +447,7 @@
       <li><strong>EPSS:</strong> 2.2% <span class="meta">(p83)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-22</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2023-25914">CVE-2023-25914 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01" rel="noreferrer nofollow">danfoss.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-25914" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-134624">CVE-2026-134624 — N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability</h2>
@@ -424,84 +457,76 @@
       <li><strong>EPSS:</strong> 1.9% <span class="meta">(p80)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-918</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-134624">CVE-2026-134624 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA" rel="noreferrer nofollow">me.n-able.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134624" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-133303">CVE-2026-133303 — Mitel MiCollab XML Injection Vulnerability</h2>
-    <p>Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 1.6% <span class="meta">(p75)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-91</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133303" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-103406">CVE-2026-103406 — Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability</h2>
     <p>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 1.5% <span class="meta">(p75)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 1.8% <span class="meta">(p80)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-78</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-103406">CVE-2026-103406 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved" rel="noreferrer nofollow">supportportal.juniper.net</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103406" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-133303">CVE-2026-133303 — Mitel MiCollab XML Injection Vulnerability</h2>
+    <p>Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-staged malicious content.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
+      <li><strong>EPSS:</strong> 1.6% <span class="meta">(p76)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-91</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133303">CVE-2026-133303 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133303" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-133311">CVE-2026-133311 — Mitel MiCollab Weak Authentication Vulnerability</h2>
     <p>Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using a specific system-generated random identifier or pre-staged content.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-12-09</li>
-      <li><strong>EPSS:</strong> 1.1% <span class="meta">(p66)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 1.1% <span class="meta">(p67)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-1390</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133311">CVE-2026-133311 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133311" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-132224">CVE-2026-132224 — Optimizely Web Experimentation External Control of Critical State Data Vulnerability</h2>
     <p>Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modify Project JavaScript. Successful exploitation can result in attacker-controlled JavaScript being distributed through Optimizely-hosted assets and executed in browsers visiting affected customer websites.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-24 · <strong>CISA due date:</strong> 2026-11-27</li>
-      <li><strong>EPSS:</strong> 1.1% <span class="meta">(p64)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 1.1% <span class="meta">(p67)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-642</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-132224">CVE-2026-132224 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf" rel="noreferrer nofollow">pages.optimizely.com</a> · <a href="https://status.optimizely.com/incidents/ftw0fh9wx43z" rel="noreferrer nofollow">status.optimizely.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132224" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-133324">CVE-2026-133324 — Mitel MiCollab Not Failing Securely Vulnerability</h2>
     <p>Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and perform unauthorized actions.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 1.0% <span class="meta">(p61)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 1.0% <span class="meta">(p63)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-636</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133324">CVE-2026-133324 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133324" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
     <h2 id="cve-2026-133275">CVE-2026-133275 — Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability</h2>
     <p>Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could allow an unauthenticated attacker to upload arbitrary files.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-25 · <strong>CISA due date:</strong> 2026-11-28</li>
-      <li><strong>EPSS:</strong> 0.9% <span class="meta">(p58)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 0.9% <span class="meta">(p61)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-434</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-133275">CVE-2026-133275 in the EPSS and KEV lookup</a></li>
       <li><strong>References:</strong> <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012" rel="noreferrer nofollow">mitel.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133275" rel="noreferrer nofollow">nvd.nist.gov</a></li>
     </ul>
-    <h2 id="cve-2026-120705">CVE-2026-120705 — OSGeo GeoServer XML Injection Vulnerability</h2>
-    <p>OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacker-specified HTTP or HTTPS URLs via a crafted ID parameter in the WFS 2.0 GetFeatureById stored query. This vulnerability can be chained with CVE-2026-129244, CVE-2026-129243, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-11-27 · <strong>CISA due date:</strong> 2026-11-30</li>
-      <li><strong>EPSS:</strong> — · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-91, CWE-611, CWE-918</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" rel="noreferrer nofollow">geoserver.org</a> · <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
-    <h2 id="cve-2026-129243">CVE-2026-129243 — OSGeo GeoServer Incorrect Authorization Vulnerability</h2>
-    <p>GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks via a request with a prefixed service parameter. This vulnerability can be chained with CVE-2026-129244, CVE-2026-120705, CVE-2026-129245, and CVE-2026-129242 to achieve unauthenticated remote code execution on an affected GeoServer instance.</p>
-    <ul>
-      <li><strong>Added to KEV:</strong> 2026-11-27 · <strong>CISA due date:</strong> 2026-11-30</li>
-      <li><strong>EPSS:</strong> — · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
-      <li><strong>Weakness:</strong> CWE-863</li>
-      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-      <li><strong>References:</strong> <a href="https://geoserver.org/vulnerability/2026/11/23/cve-update.html" rel="noreferrer nofollow">geoserver.org</a> · <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="noreferrer nofollow">nvd.nist.gov</a></li>
-    </ul>
     <h2>How to find these on your network</h2>
-    <p>Every KEV entry is flagged automatically in ShadowSecurityScanner: findings are sorted KEV →
-    EPSS → severity, and a daily catalog update pulls new KEV entries without a reinstall. See
-    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.</p>
+    <p>When a scan finds a CVE that is on the KEV list, ShadowSecurityScanner marks the finding and puts it
+    first: findings are sorted KEV → public exploit → EPSS → severity, and a daily catalog update pulls new
+    KEV entries without a reinstall. See
+    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>,
+    and for missing updates on servers, the <a href="../../linux-vulnerability-scanner/">Linux</a> and
+    <a href="../../windows-vulnerability-scanner/">Windows</a> credentialed checks.</p>
     <div class="cta-band">
       <h2 style="margin-top:0">Scan for known-exploited vulnerabilities</h2>
       <p>Free desktop app, with CISA KEV and EPSS built in.</p>
@@ -535,6 +560,7 @@
       <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
       <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>
