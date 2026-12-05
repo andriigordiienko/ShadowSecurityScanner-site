@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.13 (2026-12-04)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.14 (2026-12-05)." />
   <meta name="author" content="AndriiGordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.13 (2026-12-04)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free open-source vulnerability scanner. Latest: v1.9.14 (2026-12-05)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.13",
-      "datePublished": "2026-12-04",
+      "softwareVersion": "1.9.14",
+      "datePublished": "2026-12-05",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,38 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.13 · 2026-12-04 · 18 releases</p>
+      <p class="meta">Latest: v1.9.14 · 2026-12-05 · 19 releases</p>
     </div>
     <p>Every release of the free, open-source vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noreferrer">GitHub</a>.</p>
+    <section id="v1.9.14">
+      <h2>v1.9.14 <span class="meta">· 2026-12-05</span></h2>
+<h4>New</h4>
+<ul>
+  <li>A port that answered nothing shows its service name as a guess, "7777 (cbt?)", wherever it is named: Ports &amp; Services, its finding, the Vulnerabilities list, panel and CSV, the scan log and reports (<code>scans</code>)</li>
+  <li>Spring Boot is identified, and each endpoint its Actuator index lists is checked (<code>scans</code>)</li>
+  <li>Tomcat is identified by its error page when it hides its version (<code>scans</code>)</li>
+  <li>Monitoring services are identified with their release from /metrics (<code>scans</code>)</li>
+  <li>The Go a service was built with is identified, and its end of life reported unless a distribution built it (<code>scans</code>)</li>
+  <li>Targets name each host's open ports by what its scans found, and mark a name that is only the port table's guess (<code>targets</code>)</li>
+  <li>Nuclei findings carry their check's own description, remediation, CVEs, CWEs and CVSS score (<code>checks</code>)</li>
+  <li>Nuclei findings link to their check's advisories, vendor pages and NVD records (<code>scans</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A product a web check reads no longer replaces the server identified on the same port (<code>scans</code>)</li>
+  <li>Exporter and Kubernetes metrics checks no longer fire on Grafana's or Prometheus's own metrics (<code>scans</code>)</li>
+  <li>The Dgraph admin token disclosure is no longer reported on etcd and other Go services (<code>scans</code>)</li>
+  <li>A scan's new, exploited and present counts leave out the duplicates a confirmed check replaced (<code>scans</code>)</li>
+  <li>A check marked a false positive no longer hides the version finding for the same CVE (<code>scans</code>)</li>
+  <li>Open ports and identified services count and are grouped as inventory, whatever their service is called (<code>findings</code>)</li>
+  <li>A host's HTTP checks and CGI sweep take turns, so neither runs out of time on a slow web server (<code>scans</code>)</li>
+  <li>The CGI sweep gets time for every web port of a host, so several or slow ones are swept to the end (<code>scans</code>)</li>
+  <li>The HTTP checks get three times as long per pair of web ports, so a slow or distant server's checks finish (<code>scans</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.14" rel="noreferrer">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.13">
       <h2>v1.9.13 <span class="meta">· 2026-12-04</span></h2>
 <h4>New</h4>
