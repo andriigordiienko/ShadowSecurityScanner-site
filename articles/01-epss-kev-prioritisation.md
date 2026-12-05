@@ -53,13 +53,14 @@ that's not where the real risk lives:
 | Finding | CVSS | EPSS | KEV? | Fix-first rank |
 |---|---|---|---|---|
 | SMBv1 RCE (MS17-010) | 9.3 | 0.97 | Yes | **1** |
-| OpenSSH regreSSHion | 8.1 | 0.92 | Yes | **2** |
+| OpenSSH regreSSHion | 8.1 | 0.92 | No | **2** |
 | Obscure parser bug | 9.8 | 0.04 | No | 3 |
 | Weak TLS ciphers | 5.3 | 0.03 | No | 4 |
 
 The CVSS 9.8 parser bug drops below two lower-severity issues because almost nobody is
-exploiting it, while the KEV-flagged SMBv1 and OpenSSH bugs are being actively
-weaponised. That re-ordering *is* the point.
+exploiting it. The SMBv1 bug is in KEV, so CISA has evidence that it is exploited; the
+OpenSSH bug is not in KEV, but its high EPSS score puts it second. That re-ordering *is*
+the point.
 
 ## Operationalising it
 

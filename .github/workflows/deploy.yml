@@ -14,6 +14,9 @@ name: Deploy site
 # public release (version in the page data, llms.txt, /changelog/) and commits
 # what changed. It does not queue social posts: marketing.yml does that.
 #
+# Every build also rebuilds the data of the EPSS and KEV lookup page from the
+# feed, FIRST's daily EPSS scores and CISA's KEV catalog (marketing/cve_index.py).
+#
 # After the deploy it sends the pages that changed since the previous deploy
 # to IndexNow (Bing, Yandex and other engines): see marketing/indexnow.py.
 #
@@ -115,6 +118,14 @@ jobs:
           print(f"feed {manifest.get('latest_version')}: {len(packs)} packs")
           EOF
           ls -l _site/feed
+      # The data behind /epss-kev-lookup/: EPSS for every scored CVE (FIRST's
+      # daily file), CISA KEV, and the public exploits and scanner detection
+      # from the feed above, split into files the page fetches one at a time
+      # (marketing/cve_index.py). If it fails, the page says its data could not
+      # be loaded; the rest of the site still deploys.
+      - name: Build the EPSS and KEV lookup data
+        continue-on-error: true
+        run: python3 marketing/cve_index.py _site/feed _site/epss-kev-lookup
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
