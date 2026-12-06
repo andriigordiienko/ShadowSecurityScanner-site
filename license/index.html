@@ -67,7 +67,7 @@
     <div class="article-head">
       <span class="eyebrow">License</span>
       <h1>License</h1>
-      <p class="meta">Last updated December 5, 2026</p>
+      <p class="meta">Last updated December 6, 2026</p>
     </div>
 
     <h2>Open-source components (MIT)</h2>
@@ -88,6 +88,44 @@
     <h2>Data sources</h2>
     <p>The audit catalog is built from public sources, including FIRST.org EPSS scores and the CISA Known Exploited
     Vulnerabilities catalog. Each source keeps its own terms. The guides that use the data name their source.</p>
+
+    <h2 id="kev-dataset">KEV and EPSS dataset</h2>
+    <p>The files <a href="../kev/kev-epss.csv">kev-epss.csv</a> and <a href="../kev/kev-epss.json">kev-epss.json</a>,
+    described on the <a href="../kev/#dataset">KEV digest page</a>, combine data from several sources. Each column
+    keeps the terms of the source it comes from:</p>
+    <div class="table-wrap" style="margin:0 0 20px">
+      <table class="cmp">
+        <thead><tr><th scope="col">Columns</th><th scope="col">Source</th><th scope="col">Terms</th></tr></thead>
+        <tbody>
+          <tr><td><code>cve</code>, <code>vendor</code>, <code>product</code>, <code>name</code>, <code>date_added</code>,
+          <code>due_date</code>, <code>known_ransomware_use</code>, <code>cwes</code></td>
+          <td><a href="https://github.com/cisagov/kev-data" rel="noreferrer">CISA KEV catalog</a></td>
+          <td><a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer">CC0 1.0</a>, as CISA
+          states in its <a href="https://github.com/cisagov/kev-data/blob/develop/LICENSE" rel="noreferrer">license
+          file</a>. Using the data does not let you use the CISA logo or the DHS seal, or present it as endorsed by
+          CISA or DHS.</td></tr>
+          <tr><td><code>epss</code>, <code>epss_percentile</code>, <code>epss_date</code></td>
+          <td><a href="https://www.first.org/epss/" rel="noreferrer">FIRST EPSS</a></td>
+          <td>FIRST publishes the scores free of charge and names no license. Its
+          <a href="https://www.first.org/epss/faq" rel="noreferrer">FAQ</a> asks for attribution when EPSS data is
+          used in publications or products, so credit FIRST EPSS when you use these columns.</td></tr>
+          <tr><td><code>exploitdb_ids</code>, <code>metasploit_modules</code></td>
+          <td><a href="https://www.exploit-db.com/" rel="noreferrer">Exploit-DB</a> and the
+          <a href="https://github.com/rapid7/metasploit-framework" rel="noreferrer">Metasploit Framework</a></td>
+          <td>The files hold only Exploit-DB entry numbers and Metasploit module names, not exploit code. The exploits
+          themselves stay under the terms of those projects.</td></tr>
+          <tr><td><code>version_rule_products</code>, <code>active_checks</code>, and the selection and arrangement of
+          the dataset</td>
+          <td>ShadowSecurityScanner</td>
+          <td><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a>: use,
+          share and adapt them for any purpose, commercial work included, as long as you credit
+          ShadowSecurityScanner.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A credit line that covers all of it: <em>KEV and EPSS dataset by ShadowSecurityScanner
+    (https://shadowsecurityscanner.com/kev/), CC BY 4.0. KEV data: CISA. EPSS scores: FIRST.org.</em></p>
+    <p>The files come as they are, without warranty. Check a value against its source before you act on it.</p>
 
     <h2>Use</h2>
     <p>Use the scanner only on systems you own or are explicitly permitted to assess.</p>
