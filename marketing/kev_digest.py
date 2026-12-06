@@ -309,6 +309,11 @@ def render_index(weeks: dict) -> str:
     Metasploit references and the detection columns from ShadowSecurityScanner's catalog feed. Values are copied as
     the sources publish them, and each source keeps its own terms. Nothing in the files is written by us about any
     CVE. To check a few CVEs by hand, use the <a href="{up}epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
+    <p><strong>License.</strong> The detection columns and the way the dataset is put together are ours, under
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noreferrer">CC BY 4.0</a>: use them for
+    anything, commercial work included, and credit ShadowSecurityScanner with a link to this page. CISA's fields are
+    CC0, and FIRST asks that EPSS be credited. The <a href="{up}license/#kev-dataset">license page</a> lists the terms
+    column by column.</p>
 {cta(up, "Find KEV vulnerabilities on your network", "ShadowSecurityScanner marks the KEV entries among its findings and lists them first.")}
   </article>"""
     dataset = {
@@ -320,6 +325,9 @@ def render_index(weeks: dict) -> str:
         "keywords": ["CISA KEV", "known exploited vulnerabilities", "EPSS", "CVE", "Exploit-DB", "Metasploit"],
         "creator": {"@type": "Person", "name": "Andrii Gordiienko", "url": f"{SITE}/about/"},
         "isAccessibleForFree": True,
+        "license": {"@type": "CreativeWork", "url": f"{SITE}/license/#kev-dataset",
+                    "name": "CC BY 4.0 for the detection columns and the compilation; "
+                            "CISA KEV fields CC0 1.0; EPSS from FIRST, credit requested"},
         "isBasedOn": ["https://github.com/cisagov/kev-data", "https://www.first.org/epss/", "https://www.exploit-db.com/",
                       "https://github.com/rapid7/metasploit-framework"],
         "variableMeasured": [f for f, _ in DS_FIELDS],

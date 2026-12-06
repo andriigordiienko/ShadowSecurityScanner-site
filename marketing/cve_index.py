@@ -371,7 +371,11 @@ def write_dataset(out: Path, kev_full: dict, sig: dict, scores: dict, meta: dict
             "metasploit": {"via": "ShadowSecurityScanner catalog feed", "version": meta.get("metasploit", {}).get("version")},
             "detection": {"via": "ShadowSecurityScanner catalog feed", "version": meta.get("feed")},
         },
-        "terms": "Values are copied from the sources named here; each source keeps its own terms.",
+        "license": "https://shadowsecurityscanner.com/license/#kev-dataset",
+        "terms": ("Values are copied from the sources named here; each source keeps its own terms. The detection "
+                  "columns and the compilation are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): "
+                  "credit ShadowSecurityScanner, https://shadowsecurityscanner.com/kev/. CISA's KEV fields are "
+                  "CC0 1.0; FIRST asks that EPSS be credited."),
         "count": len(rows),
         "fields": dict(DS_FIELDS),
         "vulnerabilities": rows,
