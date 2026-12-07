@@ -57,7 +57,7 @@ jobs:
     outputs:
       indexnow_urls: ${{ steps.indexnow.outputs.urls }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main  # the marketing workflow pushes right before calling this
           fetch-depth: 0  # sitemap lastmod is read from git history
@@ -128,9 +128,13 @@ jobs:
       - name: Build the EPSS and KEV lookup data and the KEV dataset
         continue-on-error: true
         run: python3 marketing/cve_index.py _site/feed _site/epss-kev-lookup --dataset _site/kev
-      - uses: actions/upload-pages-artifact@v3
+      # v4 and later leave out files and directories that start with a dot unless
+      # asked: .well-known/security.txt is published, so include them (.git and
+      # .github are excluded regardless).
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
       # Last, and not allowed to fail the deploy: a push that loses a race with
       # another commit is picked up by the next scheduled run.
       - name: Commit the release sync
@@ -151,9 +155,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # After the pages are live: tell IndexNow which ones changed.
   indexnow:
@@ -161,7 +165,7 @@ jobs:
     if: needs.build.outputs.indexnow_urls != '' && needs.build.outputs.indexnow_urls != '[]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Ping IndexNow
         env:
           URLS: ${{ needs.build.outputs.indexnow_urls }}
@@ -178,7 +182,7 @@ jobs:
         run: |
           if [ -n "$HOST" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT"
           else echo "DEPLOY_HOST not set — skipping server deploy"; fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.cfg.outputs.enabled == 'true'
         with:
           name: github-pages
