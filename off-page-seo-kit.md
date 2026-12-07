@@ -146,9 +146,22 @@ Next, in priority order:
 - [ ] **YouTube demo** (2–3 min). Title + description with target keywords; embed on-site
       with `VideoObject` schema. YouTube is the #2 search engine and heavily cited by AI.
 - [x] **"Is Nessus free?"** (`/nessus-free/`, Essentials is 5 IPs, not 16) and **Nessus alternatives** (`/nessus-alternative/`).
-- [ ] **"EPSS vs CVSS"** standalone deep-dive (expand the existing guide).
+- [x] **"EPSS vs CVSS vs KEV"** standalone guide (`/guides/epss-vs-cvss-vs-kev/`), plus an "EPSS score meaning" section in the EPSS/KEV guide (December 7, 2026).
 - [x] **"Best free vulnerability scanners 2026"** roundup (`/free-vulnerability-scanner/`), plus
       `/shadow-it-scanner/` and the 30-tool pentest guide (December 2026).
+- [x] **Query-gap pages from the December 7, 2026 autocomplete review** (Google suggestions for ~100 seed
+      queries): `/macos-vulnerability-scanner/`, `/network-scanner/` (Angry IP / Advanced IP Scanner
+      alternative), `/home-network-vulnerability-scanner/` + `/guides/how-to-check-if-your-home-network-is-secure/`,
+      `/openvas-for-windows/`, `/openvas-vs-wazuh/`, `/nessus-vs-nmap/`, `/qualys-alternative/`,
+      `/rapid7-alternative/`, `/guides/vulnerability-scanning-vs-penetration-testing/`,
+      `/guides/credentialed-vs-non-credentialed-scan/`, `/vulnerability-scan-report-example/` (+ CSV template).
+      Retitled: `/windows-vulnerability-scanner/` ("free … for Windows 11, 10 & Server", MBSA replacement),
+      `/shadow-it-scanner/` ("find unknown and rogue devices"), `/download/` ("Shadow Security Scanner free
+      download"), the pentest-tools guide ("penetration testing tools"). KEV digest titles name the week's
+      vendors, weeks link to each other, and the RSS (Atom) feed is linked in the page text.
+- [ ] **Russian-language pages** (optional): autocomplete shows "shadow security scanner скачать",
+      "бесплатный сканер уязвимостей сети", "как проверить локальную сеть на уязвимости".
+- [ ] **A real sample report**: export a PDF from a lab scan and link it from `/vulnerability-scan-report-example/`.
 
 ---
 

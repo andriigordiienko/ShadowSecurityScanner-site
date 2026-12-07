@@ -36,7 +36,7 @@
         "@id": "https://shadowsecurityscanner.com/#org"
       },
       "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-07",
       "image": "https://shadowsecurityscanner.com/assets/og-image.png",
       "mainEntityOfPage": "https://shadowsecurityscanner.com/nessus-free/"
     },
@@ -57,6 +57,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Up to 5. Nessus Essentials Plus allows up to 20, and Nessus Professional and Expert have no IP limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Nessus Essentials limit 16 IPs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not any more. Tenable's release notes say Nessus 10.11.0, released November 20, 2025, reduced Essentials from 16 scannable targets to 5, disabled reports and exports, moved it to a monthly term and delayed plugin updates by 30 days."
           }
         },
         {
@@ -88,7 +96,7 @@
           "name": "Is there a free trial of Nessus Professional?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Tenable offers a 7-day trial of Nessus Professional or Nessus Expert."
+            "text": "Yes. Tenable offers free trials of Nessus Professional and Nessus Expert. Its pages do not state how long they last, except that Nessus Professional customers can try Nessus Expert free for 7 days."
           }
         }
       ]
@@ -140,6 +148,11 @@
     the free version again, but your earlier scan data is not kept. Essentials has no reports or data exports, and its
     plugin updates arrive 30 days after the paid editions get them. Every other edition is paid.</p>
 
+    <p><strong>Was it 16 IPs?</strong> Yes, until November 2025. Many guides still quote 16, but Tenable's release notes for
+    Nessus 10.11.0 (November 20, 2025) say the release reduced Essentials from 16 scannable targets to 5, disabled
+    reporting and exporting, moved it to a monthly term, delayed plugin updates by 30 days and stopped keeping data at the
+    end of the term. The same release introduced Nessus Essentials Plus.</p>
+
     <h2 id="editions">Nessus editions and prices</h2>
     <div class="table-wrap" style="margin:16px 0 24px">
       <table class="cmp">
@@ -155,7 +168,8 @@
       </table>
     </div>
     <p>Prices are Tenable's online store prices in US dollars on December 5, 2026. Tenable also sells two-year and
-    three-year Professional and Expert licenses, and offers a 7-day trial of either. Every edition needs an activation
+    three-year Professional and Expert licenses, and offers free trials of both; its pages give a length only for Professional
+    customers trying Expert, 7 days. Every edition needs an activation
     code, and a code cannot be shared between scanners.</p>
 
     <h2>What the limits mean in practice</h2>
@@ -205,6 +219,8 @@
       <li><a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">Tenable: Nessus Essentials</a>
       (limits, Essentials Plus, edition comparison).</li>
       <li><a href="https://www.tenable.com/buy" target="_blank" rel="noopener">Tenable store</a> (Professional and Expert prices).</li>
+      <li><a href="https://docs.tenable.com/release-notes/Content/nessus/2025.htm#TenableNessus1011020251120" target="_blank" rel="noopener">Tenable Nessus 2025 release notes: 10.11.0</a>
+      (Essentials cut from 16 targets to 5, November 20, 2025; checked December 7, 2026).</li>
       <li><a href="https://docs.tenable.com/nessus/Content/ScanReportFormats.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: scan exports and reports</a>.</li>
       <li><a href="https://docs.tenable.com/nessus/Content/ScanAndPolicyTemplates.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: scan templates</a>
       (compliance templates).</li>
@@ -221,6 +237,10 @@
         <p>Up to 5. Nessus Essentials Plus allows up to 20, and Nessus Professional and Expert have no IP limit.</p>
       </details>
       <details>
+        <summary>Is the Nessus Essentials limit 16 IPs?</summary>
+        <p>Not any more. Tenable&#x27;s release notes say Nessus 10.11.0, released November 20, 2025, reduced Essentials from 16 scannable targets to 5, disabled reports and exports, moved it to a monthly term and delayed plugin updates by 30 days.</p>
+      </details>
+      <details>
         <summary>Can I use Nessus Essentials at work?</summary>
         <p>No. Tenable says Nessus Essentials and Essentials Plus are for personal, educational and non-commercial purposes only. Commercial use needs Nessus Professional or Expert.</p>
       </details>
@@ -234,7 +254,7 @@
       </details>
       <details>
         <summary>Is there a free trial of Nessus Professional?</summary>
-        <p>Yes. Tenable offers a 7-day trial of Nessus Professional or Nessus Expert.</p>
+        <p>Yes. Tenable offers free trials of Nessus Professional and Nessus Expert. Its pages do not state how long they last, except that Nessus Professional customers can try Nessus Expert free for 7 days.</p>
       </details>
     </div>
 
@@ -279,6 +299,9 @@
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
       <a href="../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../network-scanner/">Network scanner</a>
+      <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

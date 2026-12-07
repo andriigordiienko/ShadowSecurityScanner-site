@@ -36,6 +36,85 @@ def feed_link() -> str:
             f'title="CISA KEV weekly digest" href="{SITE}/kev/feed.xml" />')
 
 
+# Titles stay under ~60 characters so search results do not cut them off, and
+# descriptions under ~158.
+TITLE_MAX, DESC_MAX = 60, 158
+
+
+def vendors_by_weight(rows: list) -> list:
+    """The week's vendors, most entries first, then in fix-first order.
+
+    People look an exploited vulnerability up by its vendor, so the title and
+    description name them."""
+    count, first = {}, {}
+    for i, r in enumerate(rows):
+        v = r["vendor"].strip()
+        count[v] = count.get(v, 0) + 1
+        first.setdefault(v, i)
+    return sorted(count, key=lambda v: (-count[v], first[v]))
+
+
+def fit_names(names: list, room: int) -> str:
+    """The names that fit in room characters, in order, joined with commas; a
+    name too long for the space left is skipped so a shorter one can follow."""
+    out = ""
+    for name in names:
+        nxt = f"{out}, {name}" if out else name
+        if len(nxt) <= room:
+            out = nxt
+    return out
+
+
+def week_title(span: str, n: int, vendors: list) -> str:
+    head, tail = f"CISA KEV {span}: ", f" ({n} CVE{'' if n == 1 else 's'})"
+    names = fit_names(vendors, TITLE_MAX - len(head) - len(tail))
+    return f"{head}{names}{tail}" if names else f"CISA KEV {span}: {n} exploited CVE{'' if n == 1 else 's'}"
+
+
+def week_description(span: str, n: int, vendors: list) -> str:
+    head = f"{n} vulnerabilit{'y' if n == 1 else 'ies'} CISA added to KEV, {span}"
+    tail = ", with EPSS, public exploits, ransomware use and due dates."
+    names = fit_names(vendors, DESC_MAX - len(head) - len(tail) - len(" (and more)") - 2)
+    if not names:
+        return head + tail
+    more = " and more" if len(names.split(", ")) < len(vendors) else ""
+    return f"{head}: {names}{more}{tail}"
+
+
+def pager(slug: str, weeks: dict) -> str:
+    """Links from a week to the weeks before and after it and to the index.
+
+    Kept between markers so a later week can add the "next" link to the page
+    of the week before it without rendering that page again."""
+    order = sorted(weeks)
+    i = order.index(slug) if slug in order else -1
+    parts = []
+    if i > 0:
+        p = order[i - 1]
+        parts.append(f'<a href="../{p}/" rel="prev">← Previous week: {esc(weeks[p]["span"])}</a>')
+    parts.append('<a href="../">All weekly digests</a>')
+    if 0 <= i < len(order) - 1:
+        n = order[i + 1]
+        parts.append(f'<a href="../{n}/" rel="next">Next week: {esc(weeks[n]["span"])} →</a>')
+    return f'<!--kev-pager--><p class="meta">{" · ".join(parts)}</p><!--/kev-pager-->'
+
+
+PAGER = re.compile(r"<!--kev-pager-->.*?<!--/kev-pager-->", re.S)
+
+
+def update_pagers(weeks: dict) -> bool:
+    """Rewrites the pager of every week page on record; only real changes are written."""
+    changed = False
+    for slug in weeks:
+        p = ROOT / "kev" / slug / "index.html"
+        if not p.exists():
+            continue
+        text = p.read_text()
+        new = PAGER.sub(lambda m: pager(slug, weeks), text, count=1)
+        changed |= write_if_changed(p, new)
+    return changed
+
+
 def render_feed(weeks: dict) -> str:
     """Atom feed of the weekly digests, newest first, from the weeks on record.
 
@@ -48,7 +127,7 @@ def render_feed(weeks: dict) -> str:
         stamp = f"{(end + dt.timedelta(days=1)).isoformat()}T00:00:00Z"
         newest = newest or stamp
         url = f"{SITE}/kev/{slug}/"
-        title = f"KEV weekly digest: {w['span']} ({w['count']} CVEs)"
+        title = w.get("title") or f"KEV weekly digest: {w['span']} ({w['count']} CVEs)"
         summary = (f"{w['count']} new CISA KEV entries"
                    + (f"; top EPSS: {w['top']}" if w.get("top") else "") + ".")
         entries.append(f"""  <entry>
@@ -160,7 +239,7 @@ def links(notes: str) -> list:
     return [u.rstrip(".;,") for u in re.findall(r"https?://\S+", notes or "")]
 
 
-def render(slug: str, start: dt.date, end: dt.date, rows: list, catalog_total: int) -> tuple:
+def render(slug: str, start: dt.date, end: dt.date, rows: list, catalog_total: int, weeks: dict) -> tuple:
     up = "../../"
     week_no = int(slug.split("-w")[1])
     span = fmt_range(start, end)
@@ -239,14 +318,14 @@ def render(slug: str, start: dt.date, end: dt.date, rows: list, catalog_total: i
     and for missing updates on servers, the <a href="{up}linux-vulnerability-scanner/">Linux</a> and
     <a href="{up}windows-vulnerability-scanner/">Windows</a> credentialed checks.</p>
 {cta(up, "Scan for known-exploited vulnerabilities", "Free desktop app, with CISA KEV and EPSS built in.")}
+    {pager(slug, weeks)}
     <p class="meta">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noreferrer">CISA KEV</a>,
     <a href="https://www.first.org/epss/" rel="noreferrer">FIRST.org EPSS</a>, Exploit-DB, Metasploit. ·
-    <a href="../">All weekly digests</a></p>
+    Get every digest in your feed reader: <a href="../feed.xml" type="application/atom+xml">RSS (Atom) feed</a></p>
   </article>"""
-    # Kept under ~60 characters so search results do not cut it off.
-    title = f"KEV weekly digest: {span} ({n} CVEs)"
-    desc = (f"{n} vulnerabilities CISA added to KEV in week {week_no} of {start.isocalendar()[0]}, "
-            f"with EPSS scores, public exploits, ransomware use and due dates.")
+    vendors = vendors_by_weight(rows)
+    title = week_title(span, n, vendors)
+    desc = week_description(span, n, vendors)
     html_ = page(
         path=f"kev/{slug}/", title=title, description=desc, body=body,
         breadcrumbs=[("KEV digest", "kev/"), (f"Week {week_no}", f"kev/{slug}/")],
@@ -269,7 +348,7 @@ def render_index(weeks: dict) -> str:
     cards = "\n".join(f"""      <a class="card" href="{slug}/">
         <div class="card-ic">🔥</div>
         <h3>{esc(w['span'])}</h3>
-        <p>{w['count']} new KEV entries{f" · top EPSS: {esc(w['top'])}" if w.get('top') else ''}</p>
+        <p>{w['count']} new KEV entries{f": {esc(', '.join(w['vendors'][:4]))}" if w.get('vendors') else ''}{f" · top EPSS: {esc(w['top'])}" if w.get('top') else ''}</p>
       </a>""" for slug, w in sorted(weeks.items(), reverse=True))
     body = f"""  <section class="section">
     <div class="section-head">
@@ -278,6 +357,9 @@ def render_index(weeks: dict) -> str:
       <p>Every week: the vulnerabilities CISA confirmed as exploited in the wild, ranked by EPSS
       exploit probability, with public exploits, ransomware use and patch deadlines. To check any CVE, use the
       <a href="{up}epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
+      <p>Subscribe to the <a href="feed.xml" type="application/atom+xml">RSS (Atom) feed</a> to get each
+      week's digest in your feed reader, or download the whole <a href="#dataset">KEV catalog with EPSS</a>
+      as CSV or JSON.</p>
     </div>
     <div class="guide-cards">
 {cards}
@@ -375,12 +457,15 @@ def main(spec: str | None = None) -> bool:
         })
     rows.sort(key=lambda r: (not r["ransomware"], -(r["epss"] or 0), r["cve"]))
 
-    html_, title, desc = render(slug, start, end, rows, kev["count"])
-    changed = write_if_changed(ROOT / "kev" / slug / "index.html", html_)
     top = rows[0]
-    weeks[slug] = {"span": fmt_range(start, end), "count": len(rows),
-                   "top": f"{top['cve']} ({top['product']})"}
+    span = fmt_range(start, end)
+    vendors = vendors_by_weight(rows)
+    weeks[slug] = {"span": span, "count": len(rows), "top": f"{top['cve']} ({top['product']})",
+                   "vendors": vendors, "title": week_title(span, len(rows), vendors)}
+    html_, title, desc = render(slug, start, end, rows, kev["count"], weeks)
+    changed = write_if_changed(ROOT / "kev" / slug / "index.html", html_)
     save_json(WEEKS_PATH, weeks)
+    changed |= update_pagers(weeks)  # the week before this one gains its "next" link
     changed |= write_if_changed(ROOT / "kev" / "index.html", render_index(weeks))
     changed |= write_if_changed(ROOT / "kev" / "feed.xml", render_feed(weeks))
     if changed:

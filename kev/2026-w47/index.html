@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>KEV weekly digest: Nov 16–22, 2026 (9 CVEs)</title>
-  <meta name="description" content="9 vulnerabilities CISA added to KEV in week 47 of 2026, with EPSS scores, public exploits, ransomware use and due dates." />
+  <title>CISA KEV Nov 16–22, 2026: Apache, Synology, BerriAI (9 CVEs)</title>
+  <meta name="description" content="9 vulnerabilities CISA added to KEV, Nov 16–22, 2026: Apache, Synology, BerriAI, Cisco and more, with EPSS, public exploits, ransomware use and due dates." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/kev/2026-w47/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="KEV weekly digest: Nov 16–22, 2026 (9 CVEs)" />
-  <meta property="og:description" content="9 vulnerabilities CISA added to KEV in week 47 of 2026, with EPSS scores, public exploits, ransomware use and due dates." />
+  <meta property="og:title" content="CISA KEV Nov 16–22, 2026: Apache, Synology, BerriAI (9 CVEs)" />
+  <meta property="og:description" content="9 vulnerabilities CISA added to KEV, Nov 16–22, 2026: Apache, Synology, BerriAI, Cisco and more, with EPSS, public exploits, ransomware use and due dates." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/kev/2026-w47/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -25,8 +25,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "KEV weekly digest: Nov 16–22, 2026 (9 CVEs)",
-      "description": "9 vulnerabilities CISA added to KEV in week 47 of 2026, with EPSS scores, public exploits, ransomware use and due dates.",
+      "headline": "CISA KEV Nov 16–22, 2026: Apache, Synology, BerriAI (9 CVEs)",
+      "description": "9 vulnerabilities CISA added to KEV, Nov 16–22, 2026: Apache, Synology, BerriAI, Cisco and more, with EPSS, public exploits, ransomware use and due dates.",
       "datePublished": "2026-11-23",
       "author": {
         "@type": "Person",
@@ -120,7 +120,7 @@
     <div class="article-head">
       <span class="eyebrow">KEV weekly digest · week 47</span>
       <h1>Known exploited vulnerabilities: Nov 16–22, 2026</h1>
-      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 9 new CISA KEV entries · EPSS as of 2026-12-05</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 9 new CISA KEV entries · EPSS as of 2026-12-07</p>
     </div>
     <p>CISA added <strong>9</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 16–22, 2026: each one is confirmed to be exploited in the wild. 1 is linked to ransomware campaigns, 1 has a public exploit, and 5 have an EPSS score of 10% or more. The catalog now holds 1814 entries.</p>
     <h2>Fix-first order</h2>
@@ -144,7 +144,7 @@
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-40217">CVE-2026-40217</a></th>
             <td>BerriAI LiteLLM</td>
-            <td>83.1% <span class="meta">(p100)</span></td>
+            <td>84.0% <span class="meta">(p100)</span></td>
             <td>—</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-12-02</td>
@@ -153,7 +153,7 @@
           <tr>
             <th scope="row" style="white-space:nowrap"><a href="#cve-2026-90436">CVE-2026-90436</a></th>
             <td>Apache Axis</td>
-            <td>66.6% <span class="meta">(p99)</span></td>
+            <td>70.7% <span class="meta">(p99)</span></td>
             <td>Metasploit</td>
             <td>—</td>
             <td style="white-space:nowrap">2026-11-21</td>
@@ -237,7 +237,7 @@
     <p>BerriAI LiteLLM contains an unprotected alternate channel vulnerability that could allow remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-18 · <strong>CISA due date:</strong> 2026-12-02</li>
-      <li><strong>EPSS:</strong> 83.1% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 84.0% <span class="meta">(p100)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-420</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
       <li><strong>Detected by the scanner:</strong> Version rule · <a href="../../epss-kev-lookup/#cve=CVE-2026-40217">CVE-2026-40217 in the EPSS and KEV lookup</a></li>
@@ -247,7 +247,7 @@
     <p>Apache Axis contains an unsafe reflection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary code via a crafted SOAP fault message that causes Axis to load and instantiate an attacker-specified class when a suitable class is available on the application classpath. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.</p>
     <ul>
       <li><strong>Added to KEV:</strong> 2026-11-18 · <strong>CISA due date:</strong> 2026-11-21</li>
-      <li><strong>EPSS:</strong> 66.6% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>EPSS:</strong> 70.7% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> Metasploit · <strong>Ransomware use:</strong> not known</li>
       <li><strong>Weakness:</strong> CWE-470</li>
       <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
       <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-90436">CVE-2026-90436 in the EPSS and KEV lookup</a></li>
@@ -325,9 +325,10 @@
       <p>Free desktop app, with CISA KEV and EPSS built in.</p>
       <a class="btn btn-primary btn-lg" href="../../download/">Download ShadowSecurityScanner</a>
     </div>
+    <!--kev-pager--><p class="meta"><a href="../2026-w46/" rel="prev">← Previous week: Nov 9–15, 2026</a> · <a href="../">All weekly digests</a> · <a href="../2026-w48/" rel="next">Next week: Nov 23–29, 2026 →</a></p><!--/kev-pager-->
     <p class="meta">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noreferrer">CISA KEV</a>,
     <a href="https://www.first.org/epss/" rel="noreferrer">FIRST.org EPSS</a>, Exploit-DB, Metasploit. ·
-    <a href="../">All weekly digests</a></p>
+    Get every digest in your feed reader: <a href="../feed.xml" type="application/atom+xml">RSS (Atom) feed</a></p>
   </article>
 
   <footer class="site-footer">
@@ -354,6 +355,9 @@
       <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
       <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../../network-scanner/">Network scanner</a>
+      <a href="../../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

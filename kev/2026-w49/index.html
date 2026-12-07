@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>CISA KEV Nov 30 – Dec 6, 2026: Ping Identity, TYPO3 (6 CVEs)</title>
+  <meta name="description" content="6 vulnerabilities CISA added to KEV, Nov 30 – Dec 6, 2026: Ping Identity, Rejetto, TYPO3 and more, with EPSS, public exploits, ransomware use and due dates." />
+  <meta name="author" content="Andrii Gordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/kev/2026-w49/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CISA KEV Nov 30 – Dec 6, 2026: Ping Identity, TYPO3 (6 CVEs)" />
+  <meta property="og:description" content="6 vulnerabilities CISA added to KEV, Nov 30 – Dec 6, 2026: Ping Identity, Rejetto, TYPO3 and more, with EPSS, public exploits, ransomware use and due dates." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/kev/2026-w49/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CISA KEV Nov 30 – Dec 6, 2026: Ping Identity, TYPO3 (6 CVEs)",
+      "description": "6 vulnerabilities CISA added to KEV, Nov 30 – Dec 6, 2026: Ping Identity, Rejetto, TYPO3 and more, with EPSS, public exploits, ransomware use and due dates.",
+      "datePublished": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
+      },
+      "image": "https://shadowsecurityscanner.com/assets/og-image.png",
+      "mainEntityOfPage": "https://shadowsecurityscanner.com/kev/2026-w49/",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-61500"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-80325"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-139934"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-80326"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-87887"
+        },
+        {
+          "@type": "Thing",
+          "name": "CVE-2026-125160"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "KEV digest",
+          "item": "https://shadowsecurityscanner.com/kev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Week 49",
+          "item": "https://shadowsecurityscanner.com/kev/2026-w49/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="CISA KEV weekly digest" href="https://shadowsecurityscanner.com/kev/feed.xml" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="ShadowSecurityScanner home">
+      <img src="../../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../../kev/">KEV digest</a>
+      <a class="btn btn-primary" href="../../download/">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../kev/">KEV digest</a><span>/</span>Week 49</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">KEV weekly digest · week 49</span>
+      <h1>Known exploited vulnerabilities: Nov 30 – Dec 6, 2026</h1>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · 6 new CISA KEV entries · EPSS as of 2026-12-07</p>
+    </div>
+    <p>CISA added <strong>6</strong> vulnerabilities to the Known Exploited Vulnerabilities catalog between Nov 30 – Dec 6, 2026: each one is confirmed to be exploited in the wild. 0 are linked to ransomware campaigns, 0 have a public exploit, and 1 has an EPSS score of 10% or more. The catalog now holds 1814 entries.</p>
+    <h2>Fix-first order</h2>
+    <p>Sorted the way <a href="../../guides/what-is-epss-and-kev/">exploit-aware triage</a> works:
+    ransomware-linked first, then by EPSS exploit probability.</p>
+    <div class="table-wrap" style="margin:0 0 20px">
+      <table class="cmp kev-week">
+        <thead>
+          <tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">EPSS</th><th scope="col">Public exploit</th><th scope="col">Ransom&shy;ware</th><th scope="col">CISA due</th><th scope="col">Detection</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-61500">CVE-2026-61500</a></th>
+            <td>Rejetto HTTP File Server (HFS)</td>
+            <td>55.3% <span class="meta">(p99)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-03</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-80325">CVE-2026-80325</a></th>
+            <td>Ping Identity PingIDM</td>
+            <td>3.1% <span class="meta">(p88)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-07</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-139934">CVE-2026-139934</a></th>
+            <td>Microsoft Azure API Management (APIM)</td>
+            <td>2.8% <span class="meta">(p87)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-07</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-80326">CVE-2026-80326</a></th>
+            <td>Ping Identity PingIDM</td>
+            <td>2.5% <span class="meta">(p85)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-07</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-87887">CVE-2026-87887</a></th>
+            <td>Acronis Backup</td>
+            <td>1.8% <span class="meta">(p80)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-17</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row" style="white-space:nowrap"><a href="#cve-2026-125160">CVE-2026-125160</a></th>
+            <td>TYPO3 CMS</td>
+            <td>0.9% <span class="meta">(p62)</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td style="white-space:nowrap">2026-12-14</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta"><strong>Detection</strong>, how ShadowSecurityScanner finds the CVE: a version rule means it
+    reports the CVE when it identifies the product at a version in an affected range; an active web check
+    sends requests that test for the flaw. 0 of 6 have a version rule and none an
+    active web check. The column covers the rules and checks in the scanner's catalog feed. Its built-in protocol
+    checks (SMB, RDP, TLS and others) and its credentialed checks for missing Linux and Windows updates are
+    not listed, so a dash does not mean the scanner cannot find the vulnerability. Any CVE can be checked in
+    the <a href="../../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
+    <h2 id="cve-2026-61500">CVE-2026-61500 — Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</h2>
+    <p>Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-30 · <strong>CISA due date:</strong> 2026-12-03</li>
+      <li><strong>EPSS:</strong> 55.3% <span class="meta">(p99)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-338</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-61500">CVE-2026-61500 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" rel="noreferrer nofollow">github.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-80325">CVE-2026-80325 — Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</h2>
+    <p>Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-12-04 · <strong>CISA due date:</strong> 2026-12-07</li>
+      <li><strong>EPSS:</strong> 3.1% <span class="meta">(p88)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-732</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-80325">CVE-2026-80325 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" rel="noreferrer nofollow">support.pingidentity.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-139934">CVE-2026-139934 — Microsoft Azure API Management Incorrect Authorization Vulnerability</h2>
+    <p>Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-12-04 · <strong>CISA due date:</strong> 2026-12-07</li>
+      <li><strong>EPSS:</strong> 2.8% <span class="meta">(p87)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-863</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-139934">CVE-2026-139934 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" rel="noreferrer nofollow">msrc.microsoft.com</a> · <a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478" rel="noreferrer nofollow">techcommunity.microsoft.com</a> · <a href="https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security#viewing-impacted-resources-for-security-advisories-on-the-service-health-portal" rel="noreferrer nofollow">learn.microsoft.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-80326">CVE-2026-80326 — Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</h2>
+    <p>Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-12-04 · <strong>CISA due date:</strong> 2026-12-07</li>
+      <li><strong>EPSS:</strong> 2.5% <span class="meta">(p85)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-281</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-80326">CVE-2026-80326 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" rel="noreferrer nofollow">support.pingidentity.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-87887">CVE-2026-87887 — Acronis Acronis Backup Incorrect Authorization Vulnerability</h2>
+    <p>Acronis Backup plugin for cPanel &amp; WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-12-03 · <strong>CISA due date:</strong> 2026-12-17</li>
+      <li><strong>EPSS:</strong> 1.8% <span class="meta">(p80)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-863</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-87887">CVE-2026-87887 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://security-advisory.acronis.com/advisories/SEC-12645" rel="noreferrer nofollow">security-advisory.acronis.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2 id="cve-2026-125160">CVE-2026-125160 — TYPO3 CMS Information Disclosure Vulnerability</h2>
+    <p>TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.</p>
+    <ul>
+      <li><strong>Added to KEV:</strong> 2026-11-30 · <strong>CISA due date:</strong> 2026-12-14</li>
+      <li><strong>EPSS:</strong> 0.9% <span class="meta">(p62)</span> · <strong>Public exploit:</strong> none known · <strong>Ransomware use:</strong> not known</li>
+      <li><strong>Weakness:</strong> CWE-209</li>
+      <li><strong>Required action:</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
+      <li><strong>Detected by the scanner:</strong> — · <a href="../../epss-kev-lookup/#cve=CVE-2026-125160">CVE-2026-125160 in the EPSS and KEV lookup</a></li>
+      <li><strong>References:</strong> <a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029" rel="noreferrer nofollow">news.typo3.com</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noreferrer nofollow">cisa.gov</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" rel="noreferrer nofollow">nvd.nist.gov</a></li>
+    </ul>
+    <h2>How to find these on your network</h2>
+    <p>When a scan finds a CVE that is on the KEV list, ShadowSecurityScanner marks the finding and puts it
+    first: findings are sorted KEV → public exploit → EPSS → severity, and a daily catalog update pulls new
+    KEV entries without a reinstall. See
+    <a href="../../guides/how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>,
+    and for missing updates on servers, the <a href="../../linux-vulnerability-scanner/">Linux</a> and
+    <a href="../../windows-vulnerability-scanner/">Windows</a> credentialed checks.</p>
+    <div class="cta-band">
+      <h2 style="margin-top:0">Scan for known-exploited vulnerabilities</h2>
+      <p>Free desktop app, with CISA KEV and EPSS built in.</p>
+      <a class="btn btn-primary btn-lg" href="../../download/">Download ShadowSecurityScanner</a>
+    </div>
+    <!--kev-pager--><p class="meta"><a href="../2026-w48/" rel="prev">← Previous week: Nov 23–29, 2026</a> · <a href="../">All weekly digests</a></p><!--/kev-pager-->
+    <p class="meta">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noreferrer">CISA KEV</a>,
+    <a href="https://www.first.org/epss/" rel="noreferrer">FIRST.org EPSS</a>, Exploit-DB, Metasploit. ·
+    Get every digest in your feed reader: <a href="../feed.xml" type="application/atom+xml">RSS (Atom) feed</a></p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../../">Home</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../kev/">KEV digest</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="../../about/">About</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../license/">License</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../../nessus-alternative/">Nessus alternatives</a>
+      <a href="../../nessus-free/">Is Nessus free?</a>
+      <a href="../../compare/">Nessus vs OpenVAS</a>
+      <a href="../../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../../network-scanner/">Network scanner</a>
+      <a href="../../home-network-vulnerability-scanner/">Home network scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>

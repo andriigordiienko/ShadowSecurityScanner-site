@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>EPSS vs CVSS vs KEV: Differences, Score Ranges and Examples</title>
+  <meta name="description" content="EPSS vs CVSS vs KEV: CVSS rates severity from 0 to 10, EPSS gives a 30-day exploitation probability from 0 to 1, KEV lists exploited CVEs. Real examples." />
+  <meta name="author" content="Andrii Gordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="EPSS vs CVSS vs KEV: Differences, Score Ranges and Examples" />
+  <meta property="og:description" content="EPSS vs CVSS vs KEV: CVSS rates severity from 0 to 10, EPSS gives a 30-day exploitation probability from 0 to 1, KEV lists exploited CVEs. Real examples." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "EPSS vs CVSS vs KEV: what each one tells you",
+      "description": "EPSS vs CVSS vs KEV: CVSS rates severity from 0 to 10, EPSS gives a 30-day exploitation probability from 0 to 1, KEV lists exploited CVEs. Real examples.",
+      "author": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
+      },
+      "publisher": {
+        "@id": "https://shadowsecurityscanner.com/#org"
+      },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "image": "https://shadowsecurityscanner.com/assets/og-image.png",
+      "mainEntityOfPage": "https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between EPSS and CVSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CVSS rates how severe a vulnerability is on a 0 to 10 scale; EPSS estimates the probability, from 0 to 1, that exploitation activity will be observed in the next 30 days. FIRST says they measure different things, so a critical CVSS score with a low EPSS score is not a contradiction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the EPSS score or the CVSS score to prioritize?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use both, after KEV. Rank known exploited vulnerabilities first, then use EPSS to order the rest by likelihood and CVSS to break ties and judge impact. FIRST advises against multiplying the two into one number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between CISA KEV and EPSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KEV records CVEs with reliable evidence of exploitation in the wild; EPSS is a daily forecast of exploitation activity over the next 30 days. When a CVE is in KEV, FIRST says to follow KEV regardless of its EPSS score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the EPSS score range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EPSS scores run from 0 to 1, often shown as 0% to 100%, and each comes with a percentile. On December 7, 2026 the published scores ranged from 0.00046 to 0.99999, and half of all scored CVEs were at or below 0.006."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does an EPSS score mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the estimated probability that exploitation activity for the CVE will be observed in the next 30 days. A score of 0.05 means about a 5% chance, which FIRST notes already ranks in the top 10% of published vulnerabilities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BOD 22-01 still apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CISA revoked BOD 22-01 on June 10, 2026 and replaced it with BOD 26-04, which sets federal remediation deadlines from asset exposure, KEV status, automatability and technical impact. The KEV catalog and its inclusion criteria remain unchanged."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://shadowsecurityscanner.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EPSS vs CVSS vs KEV",
+          "item": "https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="ShadowSecurityScanner home">
+      <img src="../../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../../guides/">Guides</a>
+      <a class="btn btn-primary" href="../../download/">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span>EPSS vs CVSS vs KEV</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">Guide</span>
+      <h1>EPSS vs CVSS vs KEV: what each one tells you</h1>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Checked against FIRST&#x27;s EPSS and CVSS documentation, CISA&#x27;s KEV catalog and BOD 26-04 on December 7, 2026</p>
+    </div>
+<p><strong>They answer three different questions.</strong> CVSS rates how severe a vulnerability is, on a scale from 0 to 10. EPSS estimates the probability that exploitation activity will be seen in the next 30 days, on a scale from 0 to 1. The CISA KEV catalog lists vulnerabilities with reliable evidence of exploitation in the wild. A critical CVSS score does not mean attackers use a flaw, and a low EPSS score does not clear a CVE that is in KEV. A practical order: KEV first, then public exploit code, then EPSS, with CVSS as the tie-breaker.</p>
+
+<h2 id="comparison">EPSS vs CVSS vs KEV at a glance</h2>
+<div class="table-wrap" style="margin:16px 0 24px">
+  <table class="cmp">
+    <thead><tr><th scope="col">&nbsp;</th><th scope="col">CVSS</th><th scope="col">EPSS</th><th scope="col">CISA KEV</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Who publishes it</th><td>FIRST owns the standard; scores come from the CVE Numbering Authority (often the vendor) and NVD</td><td>FIRST's EPSS Special Interest Group; scores generated by Empirical Security</td><td>CISA, the US Cybersecurity and Infrastructure Security Agency</td></tr>
+      <tr><th scope="row">What it measures</th><td>Severity, assuming the reasonable worst case</td><td>Probability of observed exploitation activity in the next 30 days</td><td>Reliable evidence of exploitation, plus a clear fix</td></tr>
+      <tr><th scope="row">Scale</th><td>0.0 to 10.0, with optional ratings from None to Critical</td><td>0 to 1 (0% to 100%), plus a percentile</td><td>Listed or not; date added, due date, known ransomware use</td></tr>
+      <tr><th scope="row">Updates</th><td>Base score designed to stay constant; scorers can revise it</td><td>Every CVE rescored daily</td><td>Entries added as CISA identifies exploited CVEs</td></tr>
+      <tr><th scope="row">Coverage on December 7, 2026</th><td>Per CVE record; a CVE can carry several scores, or none yet</td><td>All published CVEs: 420,485 scored</td><td>1,814 CVEs</td></tr>
+      <tr><th scope="row">Use it for</th><td>Impact and tie-breaking</td><td>Ranking the large majority of CVEs not in KEV</td><td>Deciding what to fix first</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cvss">CVSS: how severe the flaw is</h2>
+<p>The Common Vulnerability Scoring System is owned and maintained by FIRST. Version 4.0 was published on November 1, 2023; the examples below carry CVSS v3.1 scores. Both versions use the same 0 to 10 scale and the same optional ratings:</p>
+<div class="table-wrap" style="margin:16px 0 24px">
+  <table class="cmp">
+    <thead><tr><th scope="col">Rating</th><th scope="col">CVSS score</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">None</th><td>0.0</td></tr>
+      <tr><th scope="row">Low</th><td>0.1 to 3.9</td></tr>
+      <tr><th scope="row">Medium</th><td>4.0 to 6.9</td></tr>
+      <tr><th scope="row">High</th><td>7.0 to 8.9</td></tr>
+      <tr><th scope="row">Critical</th><td>9.0 to 10.0</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The number most people quote is the Base score: the flaw's intrinsic characteristics, assuming the reasonable worst-case impact. FIRST's CVSS v4.0 User Guide says Base scores "are designed to measure the severity of a vulnerability and should not be used alone to assess risk". CVSS v4.0 has Threat and Environmental metrics for that context, but public databases such as NVD typically publish only the Base score. A CVE can also carry two scores, NVD's and the CNA's, which do not always agree (see the MongoDB example below).</p>
+
+<h2 id="epss">EPSS: how likely exploitation is in the next 30 days</h2>
+<p>FIRST defines the Exploit Prediction Scoring System score as "the estimated likelihood that exploitation activity for a given vulnerability will be observed across EPSS data partners in the next 30 days". The partners' sources include honeypots, IDS and IPS sensors and endpoint telemetry, which record exploitation activity, "not necessarily successful exploitation".</p>
+<ul>
+  <li><strong>Score range:</strong> 0 to 1, often shown as 0% to 100%. On December 7, 2026 the published scores ran from 0.00046 to 0.99999, and half of all scored CVEs were at or below 0.006 (our calculation from FIRST's daily file).</li>
+  <li><strong>Percentile:</strong> the share of scored CVEs with the same or a lower score. In the same file, a score of 0.037 marked the 90th percentile, 0.081 the 95th and 0.53 the 99th.</li>
+  <li><strong>Updates:</strong> daily. The current model, EPSS v5 (v2026.06.15), has produced the scores since June 15, 2026.</li>
+  <li><strong>Limits:</strong> FIRST says EPSS "does not measure how much damage successful exploitation would cause, or whether it affects your environment".</li>
+</ul>
+<p>Most scores are small because most CVEs are never exploited: FIRST tracks exploitation activity for 1.5% to 3% of published vulnerabilities in any 30-day period, so a 5% probability already ranks in the top 10%. For reading a single score, see <a href="../../guides/what-is-epss-and-kev/#epss-score-meaning">what an EPSS score means</a>.</p>
+
+<h2 id="kev">CISA KEV: evidence that attackers use it</h2>
+<p>CISA describes the Known Exploited Vulnerabilities catalog as "the authoritative source of vulnerabilities that have been exploited in the wild". A CVE is added when it has a CVE ID, there is reliable evidence of active exploitation, and there is a clear remediation action such as a vendor update. Attempted exploitation counts, including attacks on honeypots; scanning, security research and proof-of-concept code do not.</p>
+<p>The catalog version of December 4, 2026 listed 1,814 CVEs, about 0.4% of the CVEs that EPSS scores.</p>
+<p><strong>The federal rules changed in 2026.</strong> On June 10, 2026 CISA revoked BOD 22-01, the 2021 directive that created the catalog, and replaced it with BOD 26-04. For US federal civilian agencies, the deadline now depends on four questions: is the asset publicly exposed, is the CVE in KEV, can an adversary automate the exploit, and does exploitation give partial or total control. The answers range from three days plus a forensic triage to "fix on system upgrade". Since then, every new catalog entry has had a due date 3 or 14 days after its date added (our count). Other organizations are not bound by the directive, but CISA strongly recommends that they address KEV vulnerabilities immediately too.</p>
+
+<h2 id="examples">Three real CVEs, three different answers</h2>
+<p>Values as of December 7, 2026: EPSS scores from FIRST, CVSS 3.1 base scores from NVD, KEV status from CISA's catalog.</p>
+<div class="table-wrap" style="margin:16px 0 24px">
+  <table class="cmp">
+    <thead><tr><th scope="col">CVE</th><th scope="col">CVSS 3.1</th><th scope="col">EPSS</th><th scope="col">Percentile</th><th scope="col">CISA KEV</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CVE-2021-44228, Apache Log4j2 remote code execution ("Log4Shell")</th><td>10.0 Critical</td><td>0.99999</td><td>1.00000</td><td class="yes">Yes, added December 10, 2021; known ransomware use</td></tr>
+      <tr><th scope="row">CVE-2022-41091, Windows Mark of the Web security feature bypass</th><td>5.4 Medium (Microsoft's score; NVD lists none of its own)</td><td>0.02254</td><td>0.83578</td><td class="yes">Yes, added November 8, 2022; known ransomware use</td></tr>
+      <tr><th scope="row">CVE-2024-1351, MongoDB Server TLS peer certificate validation</th><td>9.8 Critical (NVD); 8.8 High (MongoDB)</td><td>0.00500</td><td>0.44449</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><strong>Log4Shell: all three agree.</strong> Maximum severity, a top EPSS score and a KEV entry. Nothing argues for waiting.</li>
+  <li><strong>CVE-2022-41091: KEV outranks a low EPSS.</strong> Sorted by CVSS it would sit mid-report, and an EPSS of 0.023 looks small. But CISA has evidence of exploitation, including by ransomware campaigns. FIRST's answer to "my vulnerability is on CISA KEV but has a low EPSS score" is short: "Follow KEV."</li>
+  <li><strong>CVE-2024-1351: critical on paper, quiet in the data.</strong> NVD scores it 9.8; MongoDB, the CNA, scores it 8.8 because it rates the attack vector as adjacent rather than network. Its EPSS is below the median and it is not in KEV. Check how exposed the server is, then fix it in the regular patch cycle, after the two above.</li>
+</ul>
+<p>Sorted by CVSS alone, the order is Log4Shell, CVE-2024-1351, CVE-2022-41091. Sorted KEV first, the 5.4 moves ahead of the 9.8.</p>
+<p>The opposite mismatch exists too. POODLE (CVE-2014-3566), an SSL 3.0 padding-oracle flaw, has a CVSS 3.1 base score of 3.4 (Low) in NVD, yet its EPSS score on December 7, 2026 was 0.99999, and it is not in KEV. EPSS models activity seen by sensors, attempts included; KEV needs reliable evidence of exploitation and does not count scanning.</p>
+
+<h2 id="combine">How to combine EPSS, CVSS and KEV</h2>
+<ol>
+  <li><strong>KEV first.</strong> FIRST's own rule of thumb: when a vulnerability appears on CISA KEV, "treat it as actively exploited and prioritize accordingly, regardless of EPSS score". On December 7, 2026, 435 of the 1,814 KEV entries (24%) had an EPSS score below 0.10, so a 0.10 EPSS cut-off on its own would miss about a quarter of them.</li>
+  <li><strong>Then public exploit code.</strong> FIRST says "the presence of public exploit code is one of the strongest signals in the model".</li>
+  <li><strong>Then EPSS</strong> for everything else, which is most of the list. FIRST publishes no universal threshold and calls setting one "a very localized effort". As a starting point, it puts the 90th percentile (a score of about 0.04) at roughly the same workload as acting on every CVSS Critical.</li>
+  <li><strong>Then CVSS</strong> to break ties and to judge impact.</li>
+</ol>
+<p>Two rules from FIRST apply at every step. Do not multiply EPSS by CVSS: FIRST says the product is a number "with no interpretable meaning". And localize the score: check whether the vulnerable software is present, whether an attacker can reach it and what a compromise would cost, because EPSS "does not know what is in your environment".</p>
+
+<h2 id="ssvc">Where SSVC and BOD 26-04 fit</h2>
+<p>Stakeholder-Specific Vulnerability Categorization (SSVC) is a decision-tree method that Carnegie Mellon University's Software Engineering Institute created with CISA in 2019. Instead of a score, it ends in an action: Track, Track*, Attend or Act. CISA's tree weighs five inputs: exploitation status, technical impact, automatability, mission prevalence and public well-being impact.</p>
+<p>CISA adds three of these decision points (exploitation, automatable, technical impact) to CVE records through its Vulnrichment program, and NVD's data includes them: "active, yes, total" for Log4Shell, "active, no, partial" for CVE-2022-41091 and "none, no, total" for CVE-2024-1351. BOD 26-04 turns automatability and technical impact, plus KEV status and asset exposure, into federal deadlines: three days and a forensic triage for Log4Shell, 14 days for CVE-2022-41091, and for CVE-2024-1351 either 14 days on a publicly exposed asset or the next system upgrade otherwise.</p>
+<p>The directive does not use EPSS, and it uses CVSS only indirectly: CISA says technical impact "is similar to" the CVSS base score's concept of severity.</p>
+
+<h2 id="shadowsecurityscanner">How ShadowSecurityScanner uses all three</h2>
+<p>ShadowSecurityScanner, a free desktop scanner made by the publisher of this site, attaches the FIRST EPSS probability and a CISA KEV flag to every finding and sorts findings in the order above: KEV, then public exploit (Exploit-DB or Metasploit), then EPSS, then severity (CVSS). The data arrives in a signed catalog feed that refreshes daily by default and is enriched with CVSS and CWE from NVD, so new KEV entries reach the app without a reinstall. Reports name the date of the EPSS data they used. More in <a href="../../epss-vulnerability-prioritization/">how the ranking works</a>.</p>
+<p>EPSS and KEV describe how likely exploitation is, not how exposed your network is, so check each finding in your own environment. To rank a CVE list from another tool, paste it into the free <a href="../../epss-kev-lookup/">EPSS and KEV lookup</a>, which runs in your browser; the <a href="../../kev/">weekly KEV digest</a> lists what CISA added.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST: Exploit Prediction Scoring System (EPSS)</a> (what EPSS is, maintainers).</li>
+      <li><a href="https://www.first.org/epss/faq" target="_blank" rel="noopener">FIRST: EPSS frequently asked questions</a> (score, percentile, thresholds, CVSS and KEV).</li>
+      <li><a href="https://www.first.org/epss/using-epss" target="_blank" rel="noopener">FIRST: Using EPSS</a> (definition, thresholds, combining with KEV, misuses).</li>
+      <li><a href="https://www.first.org/epss/how-it-works" target="_blank" rel="noopener">FIRST: How EPSS works</a> (data sources, public exploit code as a signal).</li>
+      <li><a href="https://www.first.org/epss/data" target="_blank" rel="noopener">FIRST: Get the EPSS data</a> (daily CSV, percentile definition, model versions).</li>
+      <li><a href="https://api.first.org/data/v1/epss?cve=CVE-2021-44228,CVE-2022-41091,CVE-2024-1351,CVE-2014-3566" target="_blank" rel="noopener">FIRST EPSS API: scores for the four example CVEs</a> (values of December 7, 2026).</li>
+      <li><a href="https://www.first.org/cvss/v4.0/specification-document" target="_blank" rel="noopener">FIRST: CVSS v4.0 Specification Document</a> (metric groups, rating scale, published November 1, 2023).</li>
+      <li><a href="https://www.first.org/cvss/v4.0/user-guide" target="_blank" rel="noopener">FIRST: CVSS v4.0 User Guide</a> (Base score measures severity, not risk).</li>
+      <li><a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener">FIRST: CVSS v3.1 Specification Document</a> (qualitative severity rating scale).</li>
+      <li><a href="https://www.first.org/cvss/v4.0/faq" target="_blank" rel="noopener">FIRST: CVSS v4.0 FAQ</a> (EPSS and SSVC are not replacements for CVSS).</li>
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA: Known Exploited Vulnerabilities Catalog</a>.</li>
+      <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities" target="_blank" rel="noopener">CISA: Reducing the Significant Risk of Known Exploited Vulnerabilities</a> (KEV criteria and recommendation for all organizations).</li>
+      <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" target="_blank" rel="noopener">CISA: KEV catalog JSON feed</a> (catalog version 2026.12.04, 1,814 entries).</li>
+      <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" target="_blank" rel="noopener">CISA: BOD 26-04, Prioritizing Security Updates Based on Risk</a> (June 10, 2026; remediation timelines).</li>
+      <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" target="_blank" rel="noopener">CISA: BOD 26-04 implementation guidance</a> (KEV due dates, CVSS).</li>
+      <li><a href="https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities-revoked" target="_blank" rel="noopener">CISA: BOD 22-01 (revoked)</a>.</li>
+      <li><a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" target="_blank" rel="noopener">CISA: Stakeholder-Specific Vulnerability Categorization (SSVC)</a>.</li>
+      <li><a href="https://github.com/cisagov/vulnrichment" target="_blank" rel="noopener">CISA Vulnrichment repository</a> (SSVC decision points in CVE records).</li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" target="_blank" rel="noopener">NVD: CVE-2021-44228</a>.</li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-41091" target="_blank" rel="noopener">NVD: CVE-2022-41091</a>.</li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-1351" target="_blank" rel="noopener">NVD: CVE-2024-1351</a>.</li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3566" target="_blank" rel="noopener">NVD: CVE-2014-3566</a>.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the difference between EPSS and CVSS?</summary>
+        <p>CVSS rates how severe a vulnerability is on a 0 to 10 scale; EPSS estimates the probability, from 0 to 1, that exploitation activity will be observed in the next 30 days. FIRST says they measure different things, so a critical CVSS score with a low EPSS score is not a contradiction.</p>
+      </details>
+      <details>
+        <summary>Should I use the EPSS score or the CVSS score to prioritize?</summary>
+        <p>Use both, after KEV. Rank known exploited vulnerabilities first, then use EPSS to order the rest by likelihood and CVSS to break ties and judge impact. FIRST advises against multiplying the two into one number.</p>
+      </details>
+      <details>
+        <summary>What is the difference between CISA KEV and EPSS?</summary>
+        <p>KEV records CVEs with reliable evidence of exploitation in the wild; EPSS is a daily forecast of exploitation activity over the next 30 days. When a CVE is in KEV, FIRST says to follow KEV regardless of its EPSS score.</p>
+      </details>
+      <details>
+        <summary>What is the EPSS score range?</summary>
+        <p>EPSS scores run from 0 to 1, often shown as 0% to 100%, and each comes with a percentile. On December 7, 2026 the published scores ranged from 0.00046 to 0.99999, and half of all scored CVEs were at or below 0.006.</p>
+      </details>
+      <details>
+        <summary>What does an EPSS score mean?</summary>
+        <p>It is the estimated probability that exploitation activity for the CVE will be observed in the next 30 days. A score of 0.05 means about a 5% chance, which FIRST notes already ranks in the top 10% of published vulnerabilities.</p>
+      </details>
+      <details>
+        <summary>Does BOD 22-01 still apply?</summary>
+        <p>No. CISA revoked BOD 22-01 on June 10, 2026 and replaced it with BOD 26-04, which sets federal remediation deadlines from asset exposure, KEV status, automatability and technical impact. The KEV catalog and its inclusion criteria remain unchanged.</p>
+      </details>
+    </div>
+
+    <div class="cta-band">
+      <h2 style="margin-top:0">Rank your scan findings by KEV and EPSS</h2>
+      <p>Free desktop scanner for Windows, macOS and Linux. Every finding carries its EPSS score and CISA KEV flag.</p>
+      <a class="btn btn-primary btn-lg" href="../../download/">Download ShadowSecurityScanner</a>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="../../guides/what-is-epss-and-kev/">What are EPSS and CISA KEV?</a></li>
+      <li><a href="../../epss-vulnerability-prioritization/">EPSS vulnerability prioritization in ShadowSecurityScanner</a></li>
+      <li><a href="../../epss-kev-lookup/">Free EPSS and CISA KEV lookup</a></li>
+      <li><a href="../../kev/">CISA KEV weekly digest</a></li>
+      <li><a href="../../guides/vulnerability-scanning-vs-penetration-testing/">Vulnerability scanning vs penetration testing</a></li>
+      <li><a href="../../guides/credentialed-vs-non-credentialed-scan/">Credentialed vs non-credentialed scans</a></li>
+    </ul>
+
+    <p class="coverage-note" style="margin-top:28px">EPSS scores (model v2026.06.15), CVSS base scores and KEV status were checked on December 7, 2026 against FIRST, NVD and CISA (KEV catalog version 2026.12.04). EPSS scores change daily and the KEV catalog grows, so check current values before you act. CVSS is owned by FIRST and used by permission; EPSS data is published by FIRST. Log4j is a trademark of The Apache Software Foundation, MongoDB is a trademark of MongoDB, Inc., and Windows is a trademark of the Microsoft group of companies. Other product names belong to their respective owners.</p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../../">Home</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../kev/">KEV digest</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="../../about/">About</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../license/">License</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../../nessus-alternative/">Nessus alternatives</a>
+      <a href="../../nessus-free/">Is Nessus free?</a>
+      <a href="../../compare/">Nessus vs OpenVAS</a>
+      <a href="../../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../../network-scanner/">Network scanner</a>
+      <a href="../../home-network-vulnerability-scanner/">Home network scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>
