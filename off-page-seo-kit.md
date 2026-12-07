@@ -161,7 +161,8 @@ Next, in priority order:
       vendors, weeks link to each other, and the RSS (Atom) feed is linked in the page text.
 - [ ] **Russian-language pages** (optional): autocomplete shows "shadow security scanner скачать",
       "бесплатный сканер уязвимостей сети", "как проверить локальную сеть на уязвимости".
-- [ ] **A real sample report**: export a PDF from a lab scan and link it from `/vulnerability-scan-report-example/`.
+- [x] **A real sample report**: `assets/sample-vulnerability-scan-report.pdf`, from a lab scan of the scanner's `backend/lab` containers
+      (Ubuntu 22.04 over SSH, Metabase, ownCloud, Drupal, Jellyfin) on December 7, 2026; linked from `/vulnerability-scan-report-example/`.
 
 ---
 
