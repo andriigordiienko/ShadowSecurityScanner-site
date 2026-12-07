@@ -2,46 +2,149 @@
   "2026-w40": {
     "count": 6,
     "span": "Sep 28 – Oct 4, 2026",
-    "top": "CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)"
+    "title": "CISA KEV Sep 28 – Oct 4, 2026: Zammad GmbH, Cisco (6 CVEs)",
+    "top": "CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)",
+    "vendors": [
+      "Zammad GmbH",
+      "Cisco",
+      "Fortinet",
+      "Apple",
+      "Citrix"
+    ]
   },
   "2026-w41": {
     "count": 5,
     "span": "Oct 5–11, 2026",
-    "top": "CVE-2015-5477 (ISC BIND)"
+    "title": "CISA KEV Oct 5–11, 2026: ISC, ProFTPD, Apache (5 CVEs)",
+    "top": "CVE-2015-5477 (ISC BIND)",
+    "vendors": [
+      "ISC",
+      "ProFTPD",
+      "Apache",
+      "ONLYOFFICE",
+      "Strapi"
+    ]
   },
   "2026-w42": {
     "count": 9,
     "span": "Oct 12–18, 2026",
-    "top": "CVE-2026-104935 (Ivanti Connect Secure)"
+    "title": "CISA KEV Oct 12–18, 2026: Ahsay, Ivanti, Atlassian (9 CVEs)",
+    "top": "CVE-2026-104935 (Ivanti Connect Secure)",
+    "vendors": [
+      "Ahsay",
+      "Ivanti",
+      "Atlassian",
+      "BeyondTrust",
+      "Microsoft",
+      "Cisco",
+      "Palo Alto Networks",
+      "Fortinet"
+    ]
   },
   "2026-w43": {
     "count": 8,
     "span": "Oct 19–25, 2026",
-    "top": "CVE-2026-110447 (Collabora Online – Built-in CODE Server)"
+    "title": "CISA KEV Oct 19–25, 2026: Plex, Collabora, Arista (8 CVEs)",
+    "top": "CVE-2026-110447 (Collabora Online – Built-in CODE Server)",
+    "vendors": [
+      "Plex",
+      "Collabora",
+      "Arista",
+      "EG Secure Solutions",
+      "Siemens"
+    ]
   },
   "2026-w44": {
     "count": 10,
     "span": "Oct 26 – Nov 1, 2026",
-    "top": "CVE-2026-109618 (PHP Group PHP)"
+    "title": "CISA KEV Oct 26 – Nov 1, 2026: PHP Group, Ivanti (10 CVEs)",
+    "top": "CVE-2026-109618 (PHP Group PHP)",
+    "vendors": [
+      "PHP Group",
+      "Ivanti",
+      "Google",
+      "GitLab",
+      "Adobe",
+      "Linux",
+      "Cisco",
+      "Broadcom"
+    ]
   },
   "2026-w45": {
     "count": 3,
     "span": "Nov 2–8, 2026",
-    "top": "CVE-2026-119977 (WordPress Core)"
+    "title": "CISA KEV Nov 2–8, 2026: WordPress, SonicWall, Apple (3 CVEs)",
+    "top": "CVE-2026-119977 (WordPress Core)",
+    "vendors": [
+      "WordPress",
+      "SonicWall",
+      "Apple"
+    ]
   },
   "2026-w46": {
     "count": 12,
     "span": "Nov 9–15, 2026",
-    "top": "CVE-2026-123158 (OpenBSD OpenSSH)"
+    "title": "CISA KEV Nov 9–15, 2026: Barracuda Networks, Cisco (12 CVEs)",
+    "top": "CVE-2026-123158 (OpenBSD OpenSSH)",
+    "vendors": [
+      "Barracuda Networks",
+      "OpenBSD",
+      "SignalWire",
+      "Microsoft",
+      "GPUStack",
+      "UnrealIRCd",
+      "Google",
+      "Check Point",
+      "Cisco",
+      "Openwave Messaging Limited",
+      "IBM"
+    ]
   },
   "2026-w47": {
     "count": 9,
     "span": "Nov 16–22, 2026",
-    "top": "CVE-2024-10441 (Synology DiskStation Manager (DSM))"
+    "title": "CISA KEV Nov 16–22, 2026: Apache, Synology, BerriAI (9 CVEs)",
+    "top": "CVE-2024-10441 (Synology DiskStation Manager (DSM))",
+    "vendors": [
+      "Apache",
+      "Synology",
+      "BerriAI",
+      "Vanderbilt University",
+      "Perforce",
+      "Broadcom",
+      "Cisco",
+      "SAP"
+    ]
   },
   "2026-w48": {
     "count": 18,
     "span": "Nov 23–29, 2026",
-    "top": "CVE-2026-133968 (Project MONAI MONAI Label)"
+    "title": "CISA KEV Nov 23–29, 2026: Mitel, Danfoss, OSGeo (18 CVEs)",
+    "top": "CVE-2026-133968 (Project MONAI MONAI Label)",
+    "vendors": [
+      "Mitel",
+      "Danfoss",
+      "OSGeo",
+      "Drupal",
+      "Project MONAI",
+      "Vates",
+      "Idunno",
+      "N-able",
+      "Hewlett Packard Enterprise (HPE)",
+      "Optimizely"
+    ]
+  },
+  "2026-w49": {
+    "count": 6,
+    "span": "Nov 30 – Dec 6, 2026",
+    "title": "CISA KEV Nov 30 – Dec 6, 2026: Ping Identity, TYPO3 (6 CVEs)",
+    "top": "CVE-2026-61500 (Rejetto HTTP File Server (HFS))",
+    "vendors": [
+      "Ping Identity",
+      "Rejetto",
+      "Microsoft",
+      "Acronis",
+      "TYPO3"
+    ]
   }
 }

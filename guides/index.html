@@ -82,6 +82,34 @@
         <p>A step-by-step walkthrough, from authorization and target selection to scanning, triage and reporting.</p>
       </a>
     </div>
+    <h2>Scanning basics</h2>
+    <div class="guide-cards">
+      <a class="card" href="vulnerability-scanning-vs-penetration-testing/">
+        <div class="card-ic">🧭</div>
+        <h3>Vulnerability scanning vs penetration testing</h3>
+        <p>What each one finds, how often you need it, who does it and what you get at the end.</p>
+      </a>
+      <a class="card" href="credentialed-vs-non-credentialed-scan/">
+        <div class="card-ic">🔑</div>
+        <h3>Credentialed vs non-credentialed scans</h3>
+        <p>What a scan sees from the network and what a login adds, with the accounts it needs and how to protect them.</p>
+      </a>
+      <a class="card" href="epss-vs-cvss-vs-kev/">
+        <div class="card-ic">📊</div>
+        <h3>EPSS vs CVSS vs KEV</h3>
+        <p>Severity, exploit probability and confirmed exploitation: what each score answers and how to combine them.</p>
+      </a>
+      <a class="card" href="../vulnerability-scan-report-example/">
+        <div class="card-ic">📄</div>
+        <h3>Vulnerability scan report example</h3>
+        <p>An annotated report, section by section, and a free CSV template for your own findings.</p>
+      </a>
+      <a class="card" href="how-to-check-if-your-home-network-is-secure/">
+        <div class="card-ic">🏠</div>
+        <h3>Is your home network secure?</h3>
+        <p>A checklist for your router, Wi-Fi, connected devices and open ports, with what good looks like.</p>
+      </a>
+    </div>
     <h2>Tools and comparisons</h2>
     <div class="guide-cards">
       <a class="card" href="../epss-kev-lookup/">
@@ -124,6 +152,31 @@
         <h3>OpenVAS alternative</h3>
         <p>When Greenbone's server stack is more than you need, and what runs natively on Windows and macOS instead.</p>
       </a>
+      <a class="card" href="../openvas-for-windows/">
+        <div class="card-ic">🪟</div>
+        <h3>OpenVAS for Windows</h3>
+        <p>Why there is no native OpenVAS for Windows, the ways to run it from a Windows PC, and a native option.</p>
+      </a>
+      <a class="card" href="../openvas-vs-wazuh/">
+        <div class="card-ic">🛰️</div>
+        <h3>OpenVAS vs Wazuh</h3>
+        <p>A network scanner against an agent-based platform: what each sees, how each is deployed, and using both.</p>
+      </a>
+      <a class="card" href="../nessus-vs-nmap/">
+        <div class="card-ic">🗺️</div>
+        <h3>Nessus vs Nmap</h3>
+        <p>A vulnerability scanner against a port scanner: what Nmap's scripts can and cannot tell you.</p>
+      </a>
+      <a class="card" href="../qualys-alternative/">
+        <div class="card-ic">☁️</div>
+        <h3>Qualys alternatives</h3>
+        <p>What Qualys VMDR and its free Community Edition offer, and the alternatives, free and paid.</p>
+      </a>
+      <a class="card" href="../rapid7-alternative/">
+        <div class="card-ic">🔄</div>
+        <h3>Rapid7 alternatives</h3>
+        <p>InsightVM and Nexpose today, and the alternatives compared on license, free option and deployment.</p>
+      </a>
     </div>
     <h2>Use cases</h2>
     <div class="guide-cards">
@@ -139,8 +192,23 @@
       </a>
       <a class="card" href="../shadow-it-scanner/">
         <div class="card-ic">👻</div>
-        <h3>Shadow IT scanner</h3>
-        <p>Find unmanaged devices and unknown services on your network, then check them for known-exploited vulnerabilities.</p>
+        <h3>Find unknown devices</h3>
+        <p>Identify unknown and rogue devices and shadow IT on your network, then check them for known-exploited vulnerabilities.</p>
+      </a>
+      <a class="card" href="../macos-vulnerability-scanner/">
+        <div class="card-ic">🍏</div>
+        <h3>Vulnerability scanner for Mac</h3>
+        <p>Scan your network from a Mac with a signed, notarized Apple Silicon app, and what other Mac tools do.</p>
+      </a>
+      <a class="card" href="../network-scanner/">
+        <div class="card-ic">📡</div>
+        <h3>Free network scanner</h3>
+        <p>Find devices, open ports and the vulnerabilities behind them, and when a simple IP scanner is enough.</p>
+      </a>
+      <a class="card" href="../home-network-vulnerability-scanner/">
+        <div class="card-ic">🏡</div>
+        <h3>Home network scanner</h3>
+        <p>Check your router, cameras, NAS and smart devices for open services and known vulnerabilities.</p>
       </a>
       <a class="card" href="../epss-vulnerability-prioritization/">
         <div class="card-ic">🎯</div>
@@ -153,7 +221,7 @@
       <a class="card" href="../kev/">
         <div class="card-ic">📅</div>
         <h3>CISA KEV weekly digest</h3>
-        <p>Every week's newly exploited vulnerabilities, ranked by EPSS, with public exploits and patch deadlines. Also as an Atom feed.</p>
+        <p>Every week's newly exploited vulnerabilities, ranked by EPSS, with public exploits and patch deadlines. Also as an RSS (Atom) feed.</p>
       </a>
       <a class="card" href="../changelog/">
         <div class="card-ic">📝</div>
@@ -194,6 +262,9 @@
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
       <a href="../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../network-scanner/">Network scanner</a>
+      <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

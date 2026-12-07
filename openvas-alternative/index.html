@@ -36,7 +36,7 @@
         "@id": "https://shadowsecurityscanner.com/#org"
       },
       "datePublished": "2026-07-03",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-07",
       "image": "https://shadowsecurityscanner.com/assets/og-image.png",
       "mainEntityOfPage": "https://shadowsecurityscanner.com/openvas-alternative/"
     },
@@ -64,7 +64,7 @@
           "name": "What is the difference between the Greenbone Community Feed and the Enterprise Feed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Greenbone, the Enterprise Feed includes every test in the Community Feed and adds coverage for enterprise software, compliance checks such as CIS benchmarks, Greenbone's in-house tests and EPSS-based prioritization."
+            "text": "According to Greenbone, the Enterprise Feed includes every test in the Community Feed and adds coverage for enterprise software, compliance checks such as CIS benchmarks and EPSS-based prioritization."
           }
         },
         {
@@ -81,6 +81,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. The app is free to download and use. It is not released under an open-source license; its core components are MIT-licensed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run OpenVAS on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not natively. Greenbone's free OPENVAS FREE appliance lists macOS, but on a Mac only its VirtualBox option applies, and VirtualBox on Apple Silicon runs only Arm-based guest systems. Greenbone's container images include arm64 builds, but its container guide covers Linux hosts only."
           }
         }
       ]
@@ -143,7 +151,7 @@
       appliance for VMware Workstation Pro or VirtualBox that needs 2 virtual CPUs, 5 GB of RAM and a 500 GB virtual
       disk.</li>
       <li><strong>Maintenance:</strong> an always-on server stack to patch, update and monitor.</li>
-      <li><strong>Paid extras:</strong> CIS benchmark checks, Greenbone's in-house tests and EPSS-based prioritization
+      <li><strong>Paid extras:</strong> coverage of enterprise software and network gear, CIS benchmark checks and EPSS-based prioritization
       are in the Enterprise Feed, not the free Community Feed.</li>
       <li><strong>Reporting for CI:</strong> SARIF, the format GitHub code scanning reads, is not among the documented
       report formats.</li>
@@ -178,6 +186,17 @@
     first, then public exploit, EPSS and severity. Scan diffing highlights new, regressed and resolved findings between
     runs, and a passive mode keeps to banners, headers, TLS and versions when you scan production networks.</p>
 
+<h2 id="windows-macos">Can you run OpenVAS on Windows or macOS?</h2>
+<p>Not natively. Greenbone documents the Community Edition only on Linux: a source build, containers on Debian, Ubuntu,
+Fedora or CentOS Stream, and Kali Linux packages. On Windows and macOS, Greenbone's free route is OPENVAS FREE, a virtual
+appliance for VMware Workstation Pro 17.0 or later or VirtualBox 7.0 or later that you request with a form. Greenbone's
+documentation covers neither Docker Desktop nor WSL 2, so both are unofficial routes. On
+Apple Silicon Macs, VirtualBox runs only Arm-based guest systems, while Greenbone's container images are published for
+arm64 as well as amd64. Hyper-V is documented only for Greenbone's paid appliances, such as OPENVAS BASIC.</p>
+<p>Each route, with its requirements and catches, is on <a href="../openvas-for-windows/">OpenVAS for Windows: how
+to run it</a>. To skip the VM, Docker and Linux entirely, ShadowSecurityScanner runs natively on Windows (x64 and
+ARM64), on macOS 13.3 or later with Apple Silicon, and on Linux.</p>
+
     <h2>When OpenVAS is still the right call</h2>
     <p>Choose OpenVAS when you want open-source code, an always-on scanning server that several people share, and you
     are comfortable running the stack, or when you plan to buy Greenbone's Enterprise Feed for CIS benchmark audits.
@@ -192,8 +211,11 @@
       <li><a href="https://www.greenbone.net/en/openvas-free/" target="_blank" rel="noopener">OPENVAS FREE</a>,
       <a href="https://www.greenbone.net/en/feed-comparison/" target="_blank" rel="noopener">feed comparison</a>,
       <a href="https://www.greenbone.net/en/openvas-basic-order/" target="_blank" rel="noopener">OPENVAS BASIC</a>.</li>
-      <li><a href="https://docs.greenbone.net/GSM-Manual/gos-24.10/en/reports.html" target="_blank" rel="noopener">Greenbone reports manual</a>
+      <li><a href="https://docs.greenbone.net/GSM-Manual/gos-25.0/en/reports.html" target="_blank" rel="noopener">Greenbone reports manual</a>
       (report formats, delta reports).</li>
+      <li><a href="https://greenbone.github.io/docs/latest/_static/compose.yaml" target="_blank" rel="noopener">Greenbone: compose file</a> (images; their manifests in Greenbone's registry list amd64 and arm64 builds).</li>
+      <li><a href="https://docs.greenbone.net/GSM-Manual/gos-25.0/en/setting-up-the-appliance.html" target="_blank" rel="noopener">Greenbone OS 25.0 manual: setting up</a> (Hyper-V for paid appliances).</li>
+      <li><a href="https://www.virtualbox.org/manual/topics/installation.html" target="_blank" rel="noopener">Oracle VirtualBox manual: installing VirtualBox</a> (Arm hosts run only Arm guests).</li>
     </ul>
 
     <h2 id="faq">FAQ</h2>
@@ -208,7 +230,7 @@
       </details>
       <details>
         <summary>What is the difference between the Greenbone Community Feed and the Enterprise Feed?</summary>
-        <p>According to Greenbone, the Enterprise Feed includes every test in the Community Feed and adds coverage for enterprise software, compliance checks such as CIS benchmarks, Greenbone&#x27;s in-house tests and EPSS-based prioritization.</p>
+        <p>According to Greenbone, the Enterprise Feed includes every test in the Community Feed and adds coverage for enterprise software, compliance checks such as CIS benchmarks and EPSS-based prioritization.</p>
       </details>
       <details>
         <summary>Is OpenVAS free?</summary>
@@ -217,6 +239,10 @@
       <details>
         <summary>Is ShadowSecurityScanner free?</summary>
         <p>Yes. The app is free to download and use. It is not released under an open-source license; its core components are MIT-licensed.</p>
+      </details>
+      <details>
+        <summary>Can I run OpenVAS on a Mac?</summary>
+        <p>Not natively. Greenbone&#x27;s free OPENVAS FREE appliance lists macOS, but on a Mac only its VirtualBox option applies, and VirtualBox on Apple Silicon runs only Arm-based guest systems. Greenbone&#x27;s container images include arm64 builds, but its container guide covers Linux hosts only.</p>
       </details>
     </div>
 
@@ -231,7 +257,10 @@
       <li><a href="../compare/">Nessus vs OpenVAS: head-to-head</a></li>
       <li><a href="../nessus-alternative/">Free Nessus alternatives</a></li>
       <li><a href="../open-source-vulnerability-scanner/">Open-source vulnerability scanners</a></li>
+      <li><a href="../openvas-for-windows/">OpenVAS for Windows: ways to run it and a native option</a></li>
+      <li><a href="../openvas-vs-wazuh/">OpenVAS vs Wazuh</a></li>
       <li><a href="../windows-vulnerability-scanner/">Windows vulnerability scanner</a></li>
+      <li><a href="../macos-vulnerability-scanner/">Vulnerability scanner for Mac</a></li>
       <li><a href="../guides/how-to-run-a-network-vulnerability-scan/">How to run a network vulnerability scan</a></li>
     </ul>
 
@@ -262,6 +291,9 @@
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
       <a href="../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../network-scanner/">Network scanner</a>
+      <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

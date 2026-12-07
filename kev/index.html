@@ -132,52 +132,60 @@
       <p>Every week: the vulnerabilities CISA confirmed as exploited in the wild, ranked by EPSS
       exploit probability, with public exploits, ransomware use and patch deadlines. To check any CVE, use the
       <a href="../epss-kev-lookup/">EPSS and KEV lookup</a>.</p>
+      <p>Subscribe to the <a href="feed.xml" type="application/atom+xml">RSS (Atom) feed</a> to get each
+      week's digest in your feed reader, or download the whole <a href="#dataset">KEV catalog with EPSS</a>
+      as CSV or JSON.</p>
     </div>
     <div class="guide-cards">
+      <a class="card" href="2026-w49/">
+        <div class="card-ic">🔥</div>
+        <h3>Nov 30 – Dec 6, 2026</h3>
+        <p>6 new KEV entries: Ping Identity, Rejetto, Microsoft, Acronis · top EPSS: CVE-2026-61500 (Rejetto HTTP File Server (HFS))</p>
+      </a>
       <a class="card" href="2026-w48/">
         <div class="card-ic">🔥</div>
         <h3>Nov 23–29, 2026</h3>
-        <p>18 new KEV entries · top EPSS: CVE-2026-133968 (Project MONAI MONAI Label)</p>
+        <p>18 new KEV entries: Mitel, Danfoss, OSGeo, Drupal · top EPSS: CVE-2026-133968 (Project MONAI MONAI Label)</p>
       </a>
       <a class="card" href="2026-w47/">
         <div class="card-ic">🔥</div>
         <h3>Nov 16–22, 2026</h3>
-        <p>9 new KEV entries · top EPSS: CVE-2024-10441 (Synology DiskStation Manager (DSM))</p>
+        <p>9 new KEV entries: Apache, Synology, BerriAI, Vanderbilt University · top EPSS: CVE-2024-10441 (Synology DiskStation Manager (DSM))</p>
       </a>
       <a class="card" href="2026-w46/">
         <div class="card-ic">🔥</div>
         <h3>Nov 9–15, 2026</h3>
-        <p>12 new KEV entries · top EPSS: CVE-2026-123158 (OpenBSD OpenSSH)</p>
+        <p>12 new KEV entries: Barracuda Networks, OpenBSD, SignalWire, Microsoft · top EPSS: CVE-2026-123158 (OpenBSD OpenSSH)</p>
       </a>
       <a class="card" href="2026-w45/">
         <div class="card-ic">🔥</div>
         <h3>Nov 2–8, 2026</h3>
-        <p>3 new KEV entries · top EPSS: CVE-2026-119977 (WordPress Core)</p>
+        <p>3 new KEV entries: WordPress, SonicWall, Apple · top EPSS: CVE-2026-119977 (WordPress Core)</p>
       </a>
       <a class="card" href="2026-w44/">
         <div class="card-ic">🔥</div>
         <h3>Oct 26 – Nov 1, 2026</h3>
-        <p>10 new KEV entries · top EPSS: CVE-2026-109618 (PHP Group PHP)</p>
+        <p>10 new KEV entries: PHP Group, Ivanti, Google, GitLab · top EPSS: CVE-2026-109618 (PHP Group PHP)</p>
       </a>
       <a class="card" href="2026-w43/">
         <div class="card-ic">🔥</div>
         <h3>Oct 19–25, 2026</h3>
-        <p>8 new KEV entries · top EPSS: CVE-2026-110447 (Collabora Online – Built-in CODE Server)</p>
+        <p>8 new KEV entries: Plex, Collabora, Arista, EG Secure Solutions · top EPSS: CVE-2026-110447 (Collabora Online – Built-in CODE Server)</p>
       </a>
       <a class="card" href="2026-w42/">
         <div class="card-ic">🔥</div>
         <h3>Oct 12–18, 2026</h3>
-        <p>9 new KEV entries · top EPSS: CVE-2026-104935 (Ivanti Connect Secure)</p>
+        <p>9 new KEV entries: Ahsay, Ivanti, Atlassian, BeyondTrust · top EPSS: CVE-2026-104935 (Ivanti Connect Secure)</p>
       </a>
       <a class="card" href="2026-w41/">
         <div class="card-ic">🔥</div>
         <h3>Oct 5–11, 2026</h3>
-        <p>5 new KEV entries · top EPSS: CVE-2015-5477 (ISC BIND)</p>
+        <p>5 new KEV entries: ISC, ProFTPD, Apache, ONLYOFFICE · top EPSS: CVE-2015-5477 (ISC BIND)</p>
       </a>
       <a class="card" href="2026-w40/">
         <div class="card-ic">🔥</div>
         <h3>Sep 28 – Oct 4, 2026</h3>
-        <p>6 new KEV entries · top EPSS: CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)</p>
+        <p>6 new KEV entries: Zammad GmbH, Cisco, Fortinet, Apple · top EPSS: CVE-2026-76504 (Cisco Catalyst SD-WAN Manager)</p>
       </a>
     </div>
   </section>
@@ -199,7 +207,7 @@
           <tr><td><code>product</code></td><td>CISA&#x27;s product</td></tr>
           <tr><td><code>name</code></td><td>CISA&#x27;s vulnerabilityName</td></tr>
           <tr><td><code>date_added</code></td><td>Date CISA added the CVE to the catalog</td></tr>
-          <tr><td><code>due_date</code></td><td>CISA&#x27;s due date under BOD 22-01</td></tr>
+          <tr><td><code>due_date</code></td><td>CISA&#x27;s due date for US federal agencies (under BOD 26-04 since June 10, 2026; BOD 22-01 before)</td></tr>
           <tr><td><code>known_ransomware_use</code></td><td>CISA&#x27;s knownRansomwareCampaignUse: Known or Unknown</td></tr>
           <tr><td><code>cwes</code></td><td>CISA&#x27;s CWE IDs</td></tr>
           <tr><td><code>epss</code></td><td>FIRST EPSS probability of exploitation in the next 30 days, 0 to 1</td></tr>
@@ -257,6 +265,9 @@
       <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
       <a href="../windows-vulnerability-scanner/">Windows scanner</a>
       <a href="../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../network-scanner/">Network scanner</a>
+      <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
     <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>

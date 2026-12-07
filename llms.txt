@@ -23,7 +23,7 @@
 ## What makes it distinctive
 
 - **Exploit-aware prioritization:** Every finding carries an EPSS exploit-probability score and a CISA KEV "known-exploited" flag, sorted by KEV status, then public exploit, EPSS and severity, so users fix what attackers actually exploit first rather than ranking purely by CVSS.
-- **Credentialed patch audit:** With SSH credentials it runs one read-only command and reports the security advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux; on Windows servers with Microsoft's OpenSSH it reads the build and revision and lists missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.
+- **Credentialed patch audit:** With SSH credentials it runs one read-only command and reports the security advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux; on Windows 10, 11 and Windows Server hosts with Microsoft's OpenSSH Server it reads the build and revision and lists missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.
 - **Service & OS fingerprinting:** Across HTTP, TLS, SSH, FTP, SMTP, POP3, IMAP, DNS, SMB/NetBIOS, NFS, LDAP, SNMP, NNTP, Telnet and Finger — including unauthenticated Windows version detection via the SMB2 NTLM challenge.
 - **Active web probes:** CGI / web-application checks (legacy SSS corpus plus Nuclei templates), de-duplicated by path with soft-404 calibration to reduce false positives.
 - **Passive mode:** skips active probing (injection, traversal, default-password logins) and keeps to banners, headers, TLS and versions, for production networks.
@@ -66,7 +66,20 @@ For authorized security testing only — users should scan only systems they own
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
 - [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
 - [EPSS vulnerability prioritization](https://shadowsecurityscanner.com/epss-vulnerability-prioritization/) — how the scanner ranks findings.
-- [Windows vulnerability scanner](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows builds and missing-update checks.
+- [Free vulnerability scanner for Windows](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows 10/11 builds (x64, ARM64); SMB, RDP and WinRM checks; missing Microsoft security updates over SSH; a replacement for Microsoft Baseline Security Analyzer.
 - [Linux vulnerability scanner](https://shadowsecurityscanner.com/linux-vulnerability-scanner/) — missing security updates on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux over SSH, with no agent or root, and how other Linux scanners compare.
-- [Shadow IT scanner](https://shadowsecurityscanner.com/shadow-it-scanner/) — finding unmanaged devices and services.
+- [Find unknown and rogue devices](https://shadowsecurityscanner.com/shadow-it-scanner/) — identifying an unknown device, detecting rogue devices and finding shadow IT on a network.
+- [Free vulnerability scanner for Mac](https://shadowsecurityscanner.com/macos-vulnerability-scanner/) — scanning a network from macOS on Apple Silicon (signed, notarized); what it does not do on the Mac itself; other Mac tools.
+- [Free network scanner](https://shadowsecurityscanner.com/network-scanner/) — finding devices, open ports and vulnerabilities; compared with Angry IP Scanner, Advanced IP Scanner, Fing and Nmap.
+- [Free home network vulnerability scanner](https://shadowsecurityscanner.com/home-network-vulnerability-scanner/) — routers, cameras, NAS, TV boxes and smart devices on your own network.
+- [How to check if your home network is secure](https://shadowsecurityscanner.com/guides/how-to-check-if-your-home-network-is-secure/) — a checklist for the router, Wi-Fi, connected devices and open ports.
+- [OpenVAS for Windows](https://shadowsecurityscanner.com/openvas-for-windows/) — why there is no native Windows build and the ways to run it from Windows or macOS.
+- [OpenVAS vs Wazuh](https://shadowsecurityscanner.com/openvas-vs-wazuh/) — network scanning against agent-based vulnerability detection.
+- [Nessus vs Nmap](https://shadowsecurityscanner.com/nessus-vs-nmap/) — a vulnerability scanner against a port scanner.
+- [Free Qualys alternatives](https://shadowsecurityscanner.com/qualys-alternative/) — Qualys VMDR and Community Edition, and the alternatives.
+- [Rapid7 alternatives](https://shadowsecurityscanner.com/rapid7-alternative/) — InsightVM and Nexpose, and the alternatives.
+- [Vulnerability scanning vs penetration testing](https://shadowsecurityscanner.com/guides/vulnerability-scanning-vs-penetration-testing/) — what each finds, how often, who does it.
+- [Credentialed vs non-credentialed scans](https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/) — what a login adds to a vulnerability scan.
+- [EPSS vs CVSS vs KEV](https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/) — severity, exploit probability and confirmed exploitation compared.
+- [Vulnerability scan report example](https://shadowsecurityscanner.com/vulnerability-scan-report-example/) — an annotated report and a free CSV template (https://shadowsecurityscanner.com/assets/vulnerability-scan-report-template.csv).
 - [About](https://shadowsecurityscanner.com/about/), [Privacy](https://shadowsecurityscanner.com/privacy/), [License](https://shadowsecurityscanner.com/license/), [Contact](https://shadowsecurityscanner.com/contact/) — who publishes the project, what the app connects to, which parts are MIT-licensed, and how to reach the maintainer.

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>Nessus vs Nmap: Port Scanner vs Vulnerability Scanner</title>
+  <meta name="description" content="Nessus vs Nmap: Nmap finds hosts, open ports and versions; Nessus checks them for vulnerabilities. How they differ, Nmap&#x27;s vulners script, and using both." />
+  <meta name="author" content="Andrii Gordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/nessus-vs-nmap/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Nessus vs Nmap: Port Scanner vs Vulnerability Scanner" />
+  <meta property="og:description" content="Nessus vs Nmap: Nmap finds hosts, open ports and versions; Nessus checks them for vulnerabilities. How they differ, Nmap&#x27;s vulners script, and using both." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/nessus-vs-nmap/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Nessus vs Nmap: port scanner vs vulnerability scanner",
+      "description": "Nessus vs Nmap: Nmap finds hosts, open ports and versions; Nessus checks them for vulnerabilities. How they differ, Nmap's vulners script, and using both.",
+      "author": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
+      },
+      "publisher": {
+        "@id": "https://shadowsecurityscanner.com/#org"
+      },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "image": "https://shadowsecurityscanner.com/assets/og-image.png",
+      "mainEntityOfPage": "https://shadowsecurityscanner.com/nessus-vs-nmap/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Nmap a vulnerability scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. Nmap is a network exploration and port scanning tool; its vuln script category (106 scripts on December 7, 2026) and the vulners script add checks for specific known vulnerabilities and CVE lookups by version. It does not audit patches with host credentials or produce vulnerability reports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Nmap and Nessus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nmap finds hosts, open ports, services and versions. Nessus does its own discovery, then runs Tenable's vulnerability plugins and, with credentials, checks hosts from the inside; Professional and Expert add compliance audits. Nmap is free; Nessus Professional costs $4,790 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Nessus use Nmap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nessus has built-in SYN, TCP and UDP port scanners, with the SYN scanner on by default, and can list open ports with netstat over SSH or WMI when it has credentials."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run a vulnerability scan with Nmap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Combine version detection with a vulnerability script, for example nmap -sV --script vulners 192.168.1.10 to look up CVEs for detected versions, or nmap -sV --script \"vuln and safe\" 192.168.1.10 to run only vuln scripts that are also marked safe. Scan only systems you are authorized to test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Nmap vulners script do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It takes the software versions Nmap detected with -sV, queries the vulners.com API with the product name and version or CPE, and lists known CVEs with CVSS scores and links. The results are version matches, so confirm them before acting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Nessus free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. Nessus Essentials is free for up to 5 IP addresses and non-commercial use, on a 30-day license with no reports or exports. Tenable reduced it from 16 to 5 targets in Nessus 10.11.0 in November 2025."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nessus vs Nmap",
+          "item": "https://shadowsecurityscanner.com/nessus-vs-nmap/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="ShadowSecurityScanner home">
+      <img src="../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../compare/">Compare</a>
+      <a class="btn btn-primary" href="../download/">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Nessus vs Nmap</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">Nessus vs Nmap</span>
+      <h1>Nessus vs Nmap: port scanner vs vulnerability scanner</h1>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against nmap.org and Tenable&#x27;s website and Nessus 10.12 documentation on December 7, 2026</p>
+    </div>
+<p><strong>Nmap is a port scanner; Nessus is a vulnerability scanner.</strong> Nmap finds which hosts are up, which ports are open and which services and versions listen on them. Nessus does its own discovery and then runs plugins, Tenable's library of vulnerability checks, and can log in to hosts with credentials for deeper checks. Nmap can detect some vulnerabilities through its scripting engine, including the <code>vuln</code> script category and the <code>vulners</code> script, but it is not built for full vulnerability assessment. Nmap is free under the Nmap Public Source License; Nessus Professional costs $4,790 a year, and the free Nessus Essentials covers 5 IP addresses for non-commercial use.</p>
+<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. Nmap and Nessus are described from nmap.org and from Tenable's website and documentation, checked on December 7, 2026; the <a href="#sources">sources</a> are listed at the end.</p></div>
+<div class="callout"><p><strong>⚠️ Authorization:</strong> scan only networks and devices you own or are explicitly authorized to assess.</p></div>
+<h2 id="difference">Port scanner vs vulnerability scanner</h2>
+<p>A <strong>port scanner</strong> answers "what is on the network": live hosts, open TCP and UDP ports, and the service and version behind each one. Nmap's manual describes it as "an open source tool for network exploration and security auditing". A <strong>vulnerability scanner</strong> answers "what is wrong with it": it compares what it finds with known vulnerabilities and misconfigurations, runs checks against each service and, with credentials, inspects the host from the inside. A network vulnerability scanner runs its own port scan first: Nessus has built-in port scanners and does not need Nmap.</p>
+<h2 id="comparison">Nmap vs Nessus at a glance</h2>
+<div class="table-wrap" style="margin:16px 0 24px">
+<table class="cmp">
+<thead><tr><th scope="col">&nbsp;</th><th scope="col">Nmap</th><th scope="col">Nessus</th></tr></thead>
+<tbody>
+<tr><th scope="row">Main job</th><td>Host discovery, port scanning, service and OS detection</td><td>Vulnerability assessment</td></tr>
+<tr><th scope="row">License</th><td>Nmap Public Source License, based on GPLv2 with extra terms</td><td>Proprietary</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>Essentials free (5 IPs, non-commercial, 30-day license); Essentials Plus $199 a year; Professional $4,790 a year; Expert $6,790 a year</td></tr>
+<tr><th scope="row">Runs on</th><td>Windows, macOS, Linux; the source also compiles on BSD, Solaris and other Unix systems</td><td>Windows 10 and 11, Windows Server 2012 to 2025, macOS 14, 15 and 26, many Linux distributions</td></tr>
+<tr><th scope="row">Default port scan</th><td>1,000 most common ports per protocol; SYN scan, or TCP connect scan without raw-packet privileges</td><td>About 4,790 common ports; SYN scanner on by default; netstat over SSH or WMI when it has credentials</td></tr>
+<tr><th scope="row">Vulnerability checks</th><td>106 NSE scripts in the vuln category; the vulners script looks up CVEs by version</td><td>Plugins written in NASL; Tenable's Nessus page cites more than 319,000</td></tr>
+<tr><th scope="row">Credentialed checks</th><td>No host patch audit</td><td>Windows, SSH, SNMPv3, databases, network devices and more</td></tr>
+<tr><th scope="row">Compliance audits</th><td>None</td><td>Pre-built configuration and compliance policies in Professional and Expert; not in Essentials</td></tr>
+<tr><th scope="row">Output</th><td>Normal, XML and grepable output files</td><td>PDF, HTML and CSV reports; .nessus and Nessus DB exports; none in Essentials</td></tr>
+<tr><th scope="row">Interface</th><td>Command line; optional Zenmap GUI</td><td>Web interface in a browser</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="is-nmap-a-vulnerability-scanner">Is Nmap a vulnerability scanner?</h2>
+<p><strong>Partly.</strong> Nmap's core is discovery: by default it scans the 1,000 most common ports for each protocol, and its version detection uses about 6,500 pattern matches for more than 650 protocols. Vulnerability detection comes from the Nmap Scripting Engine (NSE). Nmap's documentation sorts scripts into categories such as <code>auth</code>, <code>brute</code>, <code>safe</code>, <code>intrusive</code>, <code>dos</code> and <code>vuln</code>, and describes vuln scripts as ones that "check for specific known vulnerabilities and generally only report results if they are found".</p>
+<p>On December 7, 2026, Nmap's script documentation listed <strong>106 scripts in the vuln category</strong>, such as <code>smb-vuln-ms17-010</code>, <code>ssl-heartbleed</code> and <code>http-vuln-cve2017-5638</code>. Each targets specific known issues, so coverage depends on which scripts exist. Some are risky: 58 of the 106 are also in the <code>intrusive</code> category, and 8, including <code>smb-vuln-ms08-067</code>, are in the <code>dos</code> category, which Nmap says "may cause a denial of service". Nmap's page for <code>smb-vuln-ms08-067</code> warns that a vulnerable system is more likely to crash than to survive the check.</p>
+<p>What Nmap does not give you is a full assessment: no patch audit with host credentials, no compliance audits and no vulnerability reports beyond its own output files. For that you need a vulnerability scanner such as Nessus, OpenVAS or ShadowSecurityScanner.</p>
+<h2 id="nmap-vulnerability-scan">How to run an Nmap vulnerability scan</h2>
+<p>Two common forms, both with version detection (<code>-sV</code>), which the vulners script needs:</p>
+<pre><code>nmap -sV --script vulners 192.168.1.0/24
+nmap -sV --script "vuln and safe" 192.168.1.10</code></pre>
+<p>The first looks up known CVEs for every detected version. The second runs only the vuln scripts that are also in the safe category; NSE accepts Boolean expressions with <code>and</code>, <code>or</code> and <code>not</code>. A plain <code>--script vuln</code> selects the intrusive and dos-category scripts too, so use it only where a crashed service is acceptable. Nmap's default SYN scan needs raw-packet privileges (root on Unix); without them Nmap falls back to a TCP connect scan.</p>
+<h3>The Nmap vulners script</h3>
+<p>The <code>vulners</code> script arrived in Nmap 7.80 in August 2019 and belongs to the vuln, safe and external categories. It works only on ports where Nmap identified a software version: it takes the CPEs from <code>-sV</code>, sends a request to the vulners.com API, and prints the known vulnerabilities with CVSS scores and links, marking entries that have public exploits. If nothing matches the CPE, it tries the software name alone. Its documentation says each request contains just the software name and version, or the CPE. The <code>vulners.mincvss</code> argument hides lower scores, for example <code>--script-args vulners.mincvss=7</code>.</p>
+<p>Two limits follow. Results are version matches, not tested findings: a Linux distribution that backports a fix without changing the version string still matches the old CVEs, and a hidden version yields nothing. And as an external-category script it sends data to a third party, so check that this is acceptable before you scan a client's network.</p>
+<h2 id="nessus">What Nessus adds</h2>
+<ul>
+<li><strong>Plugins:</strong> Tenable writes its checks in NASL, the Nessus Attack Scripting Language; each plugin holds vulnerability information, remediation steps and the test itself. Tenable's Nessus page cites more than 319,000 plugins and more than 100 new ones a week.</li>
+<li><strong>Credentialed scans:</strong> with Windows, SSH, SNMPv3, database and other credentials, Tenable says Nessus can "perform a wider variety of checks that result in more accurate scan results".</li>
+<li><strong>Its own port scanners:</strong> a SYN scanner on by default, optional TCP and UDP scanners, and netstat over SSH or WMI when credentials are set. The default range is about 4,790 common ports.</li>
+<li><strong>Compliance and reports:</strong> Nessus Professional includes pre-built configuration and compliance audit policies and creates PDF, HTML and CSV reports.</li>
+<li><strong>Editions:</strong> Nessus Essentials is free for 5 IP addresses, non-commercial use and a 30-day license, with no reports or exports and plugin updates 30 days late. Tenable cut its limit from 16 to 5 targets in Nessus 10.11.0, released on November 20, 2025. Essentials Plus costs $199 a year for 20 IPs; Professional costs $4,790 and Expert $6,790 a year on Tenable's store. See <a href="../nessus-free/">Is Nessus free?</a></li>
+</ul>
+<h2 id="together">Using Nmap and Nessus together</h2>
+<ol>
+<li><strong>Map the network with Nmap.</strong> A ping scan lists live hosts without scanning ports: <code>nmap -sn 192.168.1.0/24</code>. Add <code>-oX hosts.xml</code> to keep the result.</li>
+<li><strong>Hand the live hosts to Nessus.</strong> Nessus can upload a plain-text targets file with one target per line. Nmap's grepable output, deprecated but still available, makes one quickly: <code>nmap -sn 192.168.1.0/24 -oG - | awk '/Up$/{print $2}' &gt; targets.txt</code>.</li>
+<li><strong>Run the Nessus scan with credentials</strong> on the hosts that matter, and keep its reports.</li>
+<li><strong>Use Nmap between scans</strong> for quick checks: whether a new port opened, whether a service version changed, or a single vuln script against one host after a fix.</li>
+</ol>
+<h2 id="shadowsecurityscanner">Where ShadowSecurityScanner fits</h2>
+<p>ShadowSecurityScanner does both jobs in one desktop app for Windows, macOS (Apple Silicon) and Linux. Its host discovery is privilege-free (no raw ICMP socket, no administrator or root rights); on the local network it also reads the machine's ARP table and asks devices over mDNS, SSDP/UPnP, WS-Discovery and NetBIOS what they are. Its port sweep is a TCP connect scan with banner grabbing over about 1,400 well-known ports, or ports 1 to 65535 in a Full Scan, and it routes detectors by a service's banner rather than its port number. Then, like Nessus, it fingerprints services, guesses the operating system from service banners, matches versions against known CVEs, runs active network and web checks and, with SSH credentials, audits missing patches on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux and on Windows 10, 11 and Windows Server hosts that run Microsoft's OpenSSH Server.</p>
+<p>Every finding carries its <a href="../guides/what-is-epss-and-kev/">EPSS exploit probability and CISA KEV flag</a>, and the fix-first order is KEV, then public exploit, then EPSS, then CVSS severity. Reports export as PDF, HTML, Markdown, SARIF, XML and CSV, and denial-of-service tests are deliberately left out. Keep Nmap for quick command-line probes and custom NSE scripts. ShadowSecurityScanner is free to use but not open source; its core components are MIT-licensed.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://nmap.org/book/man.html" target="_blank" rel="noopener">Nmap reference guide</a> (what Nmap is).</li>
+      <li><a href="https://nmap.org/book/man-port-scanning-techniques.html" target="_blank" rel="noopener">Nmap: port scanning techniques</a> (SYN scan default, connect scan without privileges).</li>
+      <li><a href="https://nmap.org/book/man-port-specification.html" target="_blank" rel="noopener">Nmap: port specification</a> (1,000 most common ports by default).</li>
+      <li><a href="https://nmap.org/book/man-version-detection.html" target="_blank" rel="noopener">Nmap: version detection</a> (about 6,500 pattern matches for more than 650 protocols).</li>
+      <li><a href="https://nmap.org/book/man-host-discovery.html" target="_blank" rel="noopener">Nmap: host discovery</a> (-sn ping scan).</li>
+      <li><a href="https://nmap.org/book/man-output.html" target="_blank" rel="noopener">Nmap: output formats</a> (normal, XML and grepable (deprecated) output).</li>
+      <li><a href="https://nmap.org/book/output-formats-grepable-output.html" target="_blank" rel="noopener">Nmap: grepable output</a> (Status: Up field).</li>
+      <li><a href="https://nmap.org/book/nse-usage.html" target="_blank" rel="noopener">Nmap: NSE usage and script categories</a> (14 categories, vuln, dos, external, Boolean script selection).</li>
+      <li><a href="https://nmap.org/nsedoc/categories/vuln.html" target="_blank" rel="noopener">NSEDoc: vuln category</a> (106 scripts on December 7, 2026).</li>
+      <li><a href="https://nmap.org/nsedoc/categories/intrusive.html" target="_blank" rel="noopener">NSEDoc: intrusive category</a> (overlap with vuln).</li>
+      <li><a href="https://nmap.org/nsedoc/categories/dos.html" target="_blank" rel="noopener">NSEDoc: dos category</a> (overlap with vuln).</li>
+      <li><a href="https://nmap.org/nsedoc/scripts/smb-vuln-ms08-067.html" target="_blank" rel="noopener">NSEDoc: smb-vuln-ms08-067</a> (crash warning).</li>
+      <li><a href="https://nmap.org/nsedoc/scripts/vulners.html" target="_blank" rel="noopener">NSEDoc: vulners script</a> (how it works, data sent, mincvss argument).</li>
+      <li><a href="https://github.com/nmap/nmap/blob/master/scripts/vulners.nse" target="_blank" rel="noopener">vulners.nse source</a> (exploit marking, API endpoint).</li>
+      <li><a href="https://nmap.org/changelog.html" target="_blank" rel="noopener">Nmap changelog</a> (vulners added in Nmap 7.80 (2019-08-10)).</li>
+      <li><a href="https://nmap.org/npsl/" target="_blank" rel="noopener">Nmap Public Source License</a> (license terms).</li>
+      <li><a href="https://nmap.org/book/man-legal.html" target="_blank" rel="noopener">Nmap legal notices</a> (license, trademark).</li>
+      <li><a href="https://nmap.org/download.html" target="_blank" rel="noopener">Nmap download page</a> (platforms, Zenmap).</li>
+      <li><a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">Tenable: Nessus Essentials</a> (5 IPs, non-commercial, 30-day license, Essentials Plus).</li>
+      <li><a href="https://www.tenable.com/buy" target="_blank" rel="noopener">Tenable: store</a> (Professional and Expert prices).</li>
+      <li><a href="https://www.tenable.com/products/nessus" target="_blank" rel="noopener">Tenable: Nessus</a> (plugin count, weekly plugins).</li>
+      <li><a href="https://www.tenable.com/plugins" target="_blank" rel="noopener">Tenable: plugins</a> (plugins written in NASL).</li>
+      <li><a href="https://docs.tenable.com/release-notes/Content/nessus/2025.htm#TenableNessus1011020251120" target="_blank" rel="noopener">Tenable Nessus 2025 release notes</a> (10.11.0: Essentials reduced from 16 to 5 targets).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/DiscoverySettings.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: discovery settings</a> (port scanners, default port range, netstat).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/Credentials.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: credentials</a> (credential types).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/BasicSettings.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: basic settings</a> (upload targets file).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/ScanReportFormats.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: scan exports and reports</a> (report and export formats; none in Essentials).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/ConfigureNessus.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: configure Tenable Nessus</a> (accessed in a browser).</li>
+      <li><a href="https://docs.tenable.com/general-requirements/Content/nessus/scanner-software-requirements.htm" target="_blank" rel="noopener">Tenable: Nessus software requirements</a> (supported operating systems).</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is Nmap a vulnerability scanner?</summary>
+        <p>Partly. Nmap is a network exploration and port scanning tool; its vuln script category (106 scripts on December 7, 2026) and the vulners script add checks for specific known vulnerabilities and CVE lookups by version. It does not audit patches with host credentials or produce vulnerability reports.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Nmap and Nessus?</summary>
+        <p>Nmap finds hosts, open ports, services and versions. Nessus does its own discovery, then runs Tenable&#x27;s vulnerability plugins and, with credentials, checks hosts from the inside; Professional and Expert add compliance audits. Nmap is free; Nessus Professional costs $4,790 a year.</p>
+      </details>
+      <details>
+        <summary>Does Nessus use Nmap?</summary>
+        <p>No. Nessus has built-in SYN, TCP and UDP port scanners, with the SYN scanner on by default, and can list open ports with netstat over SSH or WMI when it has credentials.</p>
+      </details>
+      <details>
+        <summary>How do I run a vulnerability scan with Nmap?</summary>
+        <p>Combine version detection with a vulnerability script, for example nmap -sV --script vulners 192.168.1.10 to look up CVEs for detected versions, or nmap -sV --script &quot;vuln and safe&quot; 192.168.1.10 to run only vuln scripts that are also marked safe. Scan only systems you are authorized to test.</p>
+      </details>
+      <details>
+        <summary>What does the Nmap vulners script do?</summary>
+        <p>It takes the software versions Nmap detected with -sV, queries the vulners.com API with the product name and version or CPE, and lists known CVEs with CVSS scores and links. The results are version matches, so confirm them before acting.</p>
+      </details>
+      <details>
+        <summary>Is Nessus free?</summary>
+        <p>Partly. Nessus Essentials is free for up to 5 IP addresses and non-commercial use, on a 30-day license with no reports or exports. Tenable reduced it from 16 to 5 targets in Nessus 10.11.0 in November 2025.</p>
+      </details>
+    </div>
+
+    <div class="cta-band">
+      <h2 style="margin-top:0">Port scan and vulnerability scan in one app</h2>
+      <p>Download ShadowSecurityScanner for Windows, macOS or Linux. Free desktop app with EPSS and CISA KEV ranking and no cloud account.</p>
+      <a class="btn btn-primary btn-lg" href="../download/">Download ShadowSecurityScanner</a>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="../nessus-free/">Is Nessus free? Editions, limits and prices</a></li>
+      <li><a href="../nessus-alternative/">Free Nessus alternatives: 9 scanners compared</a></li>
+      <li><a href="../network-scanner/">Free network scanner: devices, open ports and vulnerabilities</a></li>
+      <li><a href="../compare/">Nessus vs OpenVAS: head-to-head</a></li>
+      <li><a href="../guides/how-to-run-a-network-vulnerability-scan/">How to run a network vulnerability scan</a></li>
+      <li><a href="../guides/credentialed-vs-non-credentialed-scan/">Credentialed vs non-credentialed scans</a></li>
+    </ul>
+
+    <p class="coverage-note" style="margin-top:28px">Facts were checked on December 7, 2026 against nmap.org and Tenable&#x27;s website and Nessus 10.12 documentation; script counts, prices and limits change, so confirm them before you decide. Nmap is a registered trademark of the Nmap Project. Tenable and Tenable Nessus are registered trademarks of Tenable, Inc. Other product names belong to their respective owners.</p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../">Home</a>
+      <a href="../guides/">Guides</a>
+      <a href="../kev/">KEV digest</a>
+      <a href="../changelog/">Changelog</a>
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../license/">License</a>
+      <a href="../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../nessus-alternative/">Nessus alternatives</a>
+      <a href="../nessus-free/">Is Nessus free?</a>
+      <a href="../compare/">Nessus vs OpenVAS</a>
+      <a href="../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../network-scanner/">Network scanner</a>
+      <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>

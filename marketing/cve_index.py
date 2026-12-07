@@ -56,7 +56,7 @@ DS_FIELDS = [  # (column, what it holds): the JSON's "fields" and the CSV's head
     ("product", "CISA's product"),
     ("name", "CISA's vulnerabilityName"),
     ("date_added", "Date CISA added the CVE to the catalog"),
-    ("due_date", "CISA's due date under BOD 22-01"),
+    ("due_date", "CISA's due date for US federal agencies (under BOD 26-04 since June 10, 2026; BOD 22-01 before)"),
     ("known_ransomware_use", "CISA's knownRansomwareCampaignUse: Known or Unknown"),
     ("cwes", "CISA's CWE IDs"),
     ("epss", "FIRST EPSS probability of exploitation in the next 30 days, 0 to 1"),

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
+  <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
+  <title>Credentialed vs Non-Credentialed Scan: What Each One Finds</title>
+  <meta name="description" content="Credentialed vs non-credentialed scan: what each one sees, false positives, PCI DSS 11.3.1.2 and CIS 7.5 rules, Nessus on Windows and safe scan accounts." />
+  <meta name="author" content="Andrii Gordiienko" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0e16" />
+  <link rel="canonical" href="https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Credentialed vs Non-Credentialed Scan: What Each One Finds" />
+  <meta property="og:description" content="Credentialed vs non-credentialed scan: what each one sees, false positives, PCI DSS 11.3.1.2 and CIS 7.5 rules, Nessus on Windows and safe scan accounts." />
+  <meta property="og:url" content="https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/" />
+  <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Credentialed vs non-credentialed scans",
+      "description": "Credentialed vs non-credentialed scan: what each one sees, false positives, PCI DSS 11.3.1.2 and CIS 7.5 rules, Nessus on Windows and safe scan accounts.",
+      "author": {
+        "@type": "Person",
+        "name": "Andrii Gordiienko",
+        "url": "https://shadowsecurityscanner.com/about/"
+      },
+      "publisher": {
+        "@id": "https://shadowsecurityscanner.com/#org"
+      },
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "image": "https://shadowsecurityscanner.com/assets/og-image.png",
+      "mainEntityOfPage": "https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a credentialed scan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A credentialed, or authenticated, vulnerability scan signs in to each target with an account you provide. It can then read installed software, patch levels and settings instead of inferring them from what the host shows on the network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between credentialed and non-credentialed scans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A non-credentialed scan sees only what the network exposes, as an outside attacker would. A credentialed scan also signs in and reads the host's packages, patches and configuration, so it finds vulnerabilities an unauthenticated scan cannot and avoids version-based false positives."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does PCI DSS require authenticated vulnerability scans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for internal scans. PCI DSS v4.0.1 requirement 11.3.1.2 makes authenticated internal scanning mandatory after March 31, 2025, except on systems that cannot accept credentials, which must be documented."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What account does Nessus need for a credentialed scan on Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tenable's documentation says Nessus needs a local administrator account, with SMB and WMI access, the Remote Registry service and the administrative shares available. Without administrator rights it can at best check the registry for patches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a credentialed scan safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The main risk is the credential itself: PCI DSS says scan credentials should be considered highly privileged. Use a dedicated account with the least privilege the checks need, restrict where it can sign in from and keep it only in the scanner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I run both credentialed and non-credentialed scans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CIS Controls v8.1 safeguard 7.5 calls for both on internal assets: the unauthenticated scan shows what an attacker sees from the network, and the authenticated scan shows what is missing on the host."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up a credentialed vulnerability scan safely",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Confirm authorization and scope",
+          "text": "Get written permission for every host you will sign in to, and list them."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Create a dedicated scan account on each host",
+          "text": "Use it for scanning only. On Linux, an ordinary account without sudo is enough to read package versions; on Windows, give it what your scanner's documentation requires and no more."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Open the access path the scanner uses",
+          "text": "For SSH-based checks, run an SSH server and allow port 22 from the scanner. Microsoft's OpenSSH Server is an optional feature on Windows 10 (build 1809 or later), Windows 11 and Windows Server 2019 or later, and it is installed by default from Windows Server 2025. Nessus-style Windows checks need SMB, WMI, the Remote Registry service and the administrative shares instead."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Lock the account down",
+          "text": "Use the strongest sign-in method your scanner supports, restrict logins to the scanner's address, and store the credential only in the scanner."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Run the scan and confirm the logins worked",
+          "text": "Look for hosts that were checked from outside only or that report credential failures, and fix those before you trust the results."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Fix, rescan and review the account",
+          "text": "Work through the findings in priority order, rescan to confirm the fixes, and rotate or disable the credential when it is no longer needed."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shadowsecurityscanner.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://shadowsecurityscanner.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Credentialed vs non-credentialed",
+          "item": "https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="ShadowSecurityScanner home">
+      <img src="../../assets/logo.svg" alt="" width="34" height="34" />
+      <span>Shadow<strong>Security</strong>Scanner</span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="../../guides/">Guides</a>
+      <a class="btn btn-primary" href="../../download/">Download</a>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span>Credentialed vs non-credentialed</nav>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="eyebrow">Guide</span>
+      <h1>Credentialed vs non-credentialed scans</h1>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Checked against PCI DSS v4.0.1, CIS Controls v8.1 and Tenable&#x27;s documentation on December 7, 2026</p>
+    </div>
+<p><strong>A credentialed scan signs in to each host; a non-credentialed scan only probes it over the network.</strong> A credentialed scan, also called an authenticated scan, reads what is installed: packages, patch levels and local settings. A non-credentialed (unauthenticated) scan sees what an outsider sees: open ports, service banners and responses. You need both. PCI DSS v4.0.1 requirement 11.3.1.2, mandatory after March 31, 2025, calls for authenticated internal scans, and CIS Controls v8.1 safeguard 7.5 says to "conduct both authenticated and unauthenticated scans".</p>
+<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. Nessus is described from Tenable's documentation, checked on December 7, 2026.</p></div>
+<div class="callout"><p><strong>⚠️ Authorization:</strong> scan and sign in only to systems you own or are explicitly authorized to assess.</p></div>
+
+<h2 id="what-each-sees">What each scan sees</h2>
+<p>Scanners typically run their network checks either way; a login adds a view from inside the host.</p>
+<div class="table-wrap" style="margin:16px 0 24px">
+  <table class="cmp">
+    <thead><tr><th scope="col">&nbsp;</th><th scope="col">Non-credentialed (unauthenticated)</th><th scope="col">Credentialed (authenticated)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Open ports, services, TLS and SSH settings</th><td>Yes</td><td>Yes, from the same network checks</td></tr>
+      <tr><th scope="row">Missing OS and package updates</th><td>Inferred from version banners, where a service shows one</td><td>Read from the package database or the Windows registry and compared with vendor advisories</td></tr>
+      <tr><th scope="row">Fixes backported by Linux distributions</th><td>Often reported as vulnerable</td><td>Recognized when packages are compared with the distribution's advisories</td></tr>
+      <tr><th scope="row">Software with no network service</th><td>Not visible</td><td>Visible, depending on the scanner and the account's rights</td></tr>
+      <tr><th scope="row">Local configuration and permissions</th><td>Not visible</td><td>Visible with enough privileges</td></tr>
+      <tr><th scope="row">The outsider's view</th><td>Yes, that is its purpose</td><td>Shows more than an outsider can see</td></tr>
+      <tr><th scope="row">Typical errors</th><td>False negatives from hidden versions; false positives from backports</td><td>Missing results when a login fails or lacks privileges</td></tr>
+      <tr><th scope="row">Setup</th><td>A list of targets</td><td>An account on every host and, on some platforms, service and firewall changes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="accuracy">False positives and false negatives</h2>
+<p>A non-credentialed scan has to infer a lot from what a service says about itself, and Tenable's documentation notes that banner information "may be inconclusive or incorrect". The errors run both ways:</p>
+<ul>
+  <li><strong>False positives from backported fixes.</strong> Distributions such as Red Hat Enterprise Linux usually fix a flaw in the version they already ship instead of moving to a new upstream version. Red Hat warns that tools which decide "based solely on the version number" report false positives because they miss these backported fixes. A login lets the scanner compare the installed packages with the distribution's own advisories.</li>
+  <li><strong>False negatives from hidden versions.</strong> A service that hides its version, or software with no network service at all, gives an unauthenticated scan nothing to match. A missing finding is then a gap in the view, not proof of a clean host.</li>
+  <li><strong>False negatives from failed logins.</strong> A credentialed scan whose login failed can look like a host with nothing missing. Check every report for login failures: Nessus flags them with plugin 21745, and ShadowSecurityScanner reports such hosts as "checked from outside only".</li>
+</ul>
+<p>PCI DSS states the reason for requirement 11.3.1.2 plainly: authenticated scanning "can detect vulnerabilities that unauthenticated scans cannot detect".</p>
+
+<h2 id="standards">What PCI DSS, CIS and NIST say about authenticated scanning</h2>
+<ul>
+  <li><strong>PCI DSS v4.0.1, requirement 11.3.1.2:</strong> internal vulnerability scans are performed via authenticated scanning. Systems that cannot accept credentials must be documented, scans must use "sufficient privileges", and scan accounts that can be used for interactive login must be managed under requirement 8.2.2. It was a best practice until March 31, 2025 and is required after that date. It does not apply to components that cannot accept credentials; PCI DSS names "some network and security appliances, mainframes, and containers" as examples.</li>
+  <li><strong>CIS Controls v8.1, safeguard 7.5:</strong> scan internal enterprise assets "on a quarterly, or more frequent, basis" and "conduct both authenticated and unauthenticated scans". Safeguard 7.6 covers externally exposed assets, monthly or more often, and does not mention authentication.</li>
+  <li><strong>NIST SP 800-53 Rev. 5, control RA-5(5):</strong> implement privileged access for selected vulnerability scanning activities, because it "facilitates more thorough vulnerability scanning".</li>
+</ul>
+
+<h2 id="pci-internal">PCI internal vulnerability scan requirements</h2>
+<p>Requirement 11.3.1.2 is one of four internal-scan requirements in PCI DSS v4.0.1:</p>
+<ul>
+  <li><strong>11.3.1:</strong> scan at least once every three months; resolve vulnerabilities that are high-risk or critical under the entity's own risk rankings (requirement 6.3.1); rescan to confirm; keep the scan tool up to date; use qualified personnel with organizational independence.</li>
+  <li><strong>11.3.1.1:</strong> address all other vulnerabilities based on the entity's targeted risk analysis, and rescan as needed.</li>
+  <li><strong>11.3.1.2:</strong> use authenticated scanning, as above.</li>
+  <li><strong>11.3.1.3:</strong> scan after any significant change and resolve high-risk and critical findings.</li>
+</ul>
+<p>Internal scans do not need a QSA or ASV: PCI DSS says qualified internal staff who are reasonably independent of the systems being scanned can run them. External scans (11.3.2) must come from an Approved Scanning Vendor; see <a href="../../guides/vulnerability-scanning-vs-penetration-testing/#pci">scanning vs penetration testing</a> for the rest of requirement 11.</p>
+
+<h2 id="nessus-windows">How Nessus runs credentialed scans on Windows</h2>
+<p>For comparison, this is how Tenable documents credentialed checks for Nessus on Windows:</p>
+<ul>
+  <li>It connects over SMB and uses Windows Management Instrumentation (WMI).</li>
+  <li>It needs a local administrator account. Without administrator rights, Tenable says, "at best" it can read the registry for patches; with them it checks the versions of DLL files on the host, which Tenable calls "considerably more accurate".</li>
+  <li>The Remote Registry service must be enabled (it is disabled by default), and the administrative shares IPC$, ADMIN$ and C$ must be available; Windows 10 disables ADMIN$ by default.</li>
+  <li>The host firewall must allow WMI and File and Printer Sharing on TCP ports 139 and 445.</li>
+  <li>For local accounts, Tenable recommends setting the LocalAccountTokenFilterPolicy registry value to 1 rather than turning User Account Control off. Domain controllers can only be scanned with a Domain Administrator account.</li>
+</ul>
+<p>Each of these opens more of the host to the scan account, which is why the account needs the protections below. On Linux, Tenable notes that some checks, such as patch levels, work without root, while full configuration audits need it.</p>
+
+<h2 id="accounts">The scan account: least privilege and protection</h2>
+<p>PCI DSS's guidance for 11.3.1.2 says the credentials used for these scans "should be considered highly privileged" and should be protected under its access-control requirements. In practice:</p>
+<ul>
+  <li><strong>Use a dedicated account</strong> that exists only for scanning, never a person's own administrator account. Tenable's Linux guide also asks for an account dedicated to the scanner.</li>
+  <li><strong>Grant only the privileges the checks need.</strong> Reading Linux package versions needs no root; configuration audits do. Decide per check.</li>
+  <li><strong>Prefer key-based SSH where your scanner supports it.</strong> Tenable recommends SSH keys over passwords for Nessus and says the private key should stay on the scanner; with keys, the account can have no usable password at all. ShadowSecurityScanner does not support SSH keys yet: it signs in with a password or a keyboard-interactive login, so give its account a long, unique password used nowhere else.</li>
+  <li><strong>Limit where the account can sign in from.</strong> OpenSSH's AllowUsers setting accepts user@host patterns, including CIDR ranges, so the scan account can be tied to the scanner's address. Once AllowUsers is set, only the users it lists can log in, so list your other accounts too. On Windows Server 2025, Microsoft documents the OpenSSH Users group for allowing or restricting who can use OpenSSH.</li>
+  <li><strong>Keep the credential only in the scanner</strong> and limit who can run scans with it. If the account can log in interactively, PCI DSS requires managing it under requirement 8.2.2.</li>
+  <li><strong>Check every scan for failed logins</strong>, and rotate or disable the credential when it is no longer needed.</li>
+</ul>
+
+<h2 id="how-to">How to set up a credentialed scan safely</h2>
+<ol>
+  <li><strong>Confirm authorization and scope.</strong> Get written permission for every host you will sign in to, and list them.</li>
+  <li><strong>Create a dedicated scan account on each host.</strong> Use it for scanning only. On Linux, an ordinary account without sudo is enough to read package versions; on Windows, give it what your scanner's documentation requires and no more.</li>
+  <li><strong>Open the access path the scanner uses.</strong> For SSH-based checks, run an SSH server and allow port 22 from the scanner. Microsoft's OpenSSH Server is an optional feature on Windows 10 (build 1809 or later), Windows 11 and Windows Server 2019 or later, and it is installed by default from Windows Server 2025. Nessus-style Windows checks need SMB, WMI, the Remote Registry service and the administrative shares instead.</li>
+  <li><strong>Lock the account down.</strong> Use the strongest sign-in method your scanner supports, restrict logins to the scanner's address, and store the credential only in the scanner.</li>
+  <li><strong>Run the scan and confirm the logins worked.</strong> Look for hosts that were checked from outside only or that report credential failures, and fix those before you trust the results.</li>
+  <li><strong>Fix, rescan and review the account.</strong> Work through the findings in priority order, rescan to confirm the fixes, and rotate or disable the credential when it is no longer needed.</li>
+</ol>
+
+<h2 id="shadowsecurityscanner">How ShadowSecurityScanner does it</h2>
+<p>ShadowSecurityScanner runs its network checks on every host and adds a credentialed patch audit when you give the scan an SSH login. The patch audit signs in over SSH only, and the machine running the scan needs no administrator rights for any part of the scan.</p>
+<ul>
+  <li><strong>Linux:</strong> one read-only command, with no agent and no root, then a comparison with the distribution's security advisories. It reports the advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. More on the <a href="../../linux-vulnerability-scanner/">Linux vulnerability scanner</a> page.</li>
+  <li><strong>Windows:</strong> on any Windows host running Microsoft's OpenSSH Server (Windows 10 21H2 and 22H2, Windows 11 22H2 through 26H1, and Windows Server 2012 R2, 2016, 2019, 2022 and 2025), it reads the build, revision and product name with one read-only <code>reg query</code>, compares the revision with Microsoft's security updates for that servicing line and reports one finding per missing update, with the CVEs it fixes. More on the <a href="../../windows-vulnerability-scanner/">Windows vulnerability scanner</a> page.</li>
+  <li><strong>Without a login:</strong> it still reads the Windows version from the SMB2 NTLM challenge, checks whether SMB accepts anonymous sessions or does not require signing, and fingerprints the services it finds.</li>
+  <li><strong>When a login fails:</strong> the host is reported as "checked from outside only", so a failed login does not look like a clean host.</li>
+</ul>
+<p>It never logs in over SMB, WMI or WinRM; on Windows it uses Microsoft's OpenSSH Server instead. There is no credentialed patch audit for macOS hosts. Database, SNMP and application logins are supported for the checks that need them. Missing updates appear in the report's patch status section and are ranked by CISA KEV and EPSS like every other finding.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.pcisecuritystandards.org/document_library/?category=pcidss&amp;document=pci_dss" target="_blank" rel="noopener">PCI SSC document library: PCI DSS v4.0.1</a> (June 2024; requirements 11.3.1 to 11.3.1.3 with their guidance and applicability notes).</li>
+      <li><a href="https://www.pcisecuritystandards.org/nacm_thursday_7_a-risk-based-approach-to-vulnerability-management-in-pci-dss_lholloway_jbloomfield_final/" target="_blank" rel="noopener">PCI SSC: Vulnerability Management for PCI DSS, A Risk-Based Approach</a> (2025 Community Meeting presentation; authenticated internal scans).</li>
+      <li><a href="https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1" target="_blank" rel="noopener">PCI SSC: Just Published: PCI DSS v4.0.1</a> (the March 31, 2025 effective date is unchanged).</li>
+      <li><a href="https://www.cisecurity.org/controls/cis-controls-navigator" target="_blank" rel="noopener">CIS Critical Security Controls Navigator, v8.1</a> (safeguards 7.5 and 7.6).</li>
+      <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">NIST SP 800-53 Rev. 5: Security and Privacy Controls</a> (RA-5(5) Privileged Access, release 5.2.0).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/NessusCredentialedChecks.htm" target="_blank" rel="noopener">Tenable: Nessus credentialed checks</a> (access level, banner limits, plugin 21745).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/CredentialedChecksOnWindows.htm" target="_blank" rel="noopener">Tenable: Credentialed checks on Windows</a> (SMB, WMI, Remote Registry, administrative shares, UAC).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/CredentialedChecksOnLinux.htm" target="_blank" rel="noopener">Tenable: Credentialed checks on Linux</a> (privileges, SSH keys, dedicated account).</li>
+      <li><a href="https://access.redhat.com/security/updates/backporting" target="_blank" rel="noopener">Red Hat: Backporting security fixes</a> (version-based false positives).</li>
+      <li><a href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse" target="_blank" rel="noopener">Microsoft Learn: Get started with OpenSSH for Windows</a> (supported versions, installation, OpenSSH Users group).</li>
+      <li><a href="https://man.openbsd.org/sshd_config" target="_blank" rel="noopener">OpenBSD manual: sshd_config(5)</a> (AllowUsers).</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>What is a credentialed scan?</summary>
+        <p>A credentialed, or authenticated, vulnerability scan signs in to each target with an account you provide. It can then read installed software, patch levels and settings instead of inferring them from what the host shows on the network.</p>
+      </details>
+      <details>
+        <summary>What is the difference between credentialed and non-credentialed scans?</summary>
+        <p>A non-credentialed scan sees only what the network exposes, as an outside attacker would. A credentialed scan also signs in and reads the host&#x27;s packages, patches and configuration, so it finds vulnerabilities an unauthenticated scan cannot and avoids version-based false positives.</p>
+      </details>
+      <details>
+        <summary>Does PCI DSS require authenticated vulnerability scans?</summary>
+        <p>Yes, for internal scans. PCI DSS v4.0.1 requirement 11.3.1.2 makes authenticated internal scanning mandatory after March 31, 2025, except on systems that cannot accept credentials, which must be documented.</p>
+      </details>
+      <details>
+        <summary>What account does Nessus need for a credentialed scan on Windows?</summary>
+        <p>Tenable&#x27;s documentation says Nessus needs a local administrator account, with SMB and WMI access, the Remote Registry service and the administrative shares available. Without administrator rights it can at best check the registry for patches.</p>
+      </details>
+      <details>
+        <summary>Is a credentialed scan safe?</summary>
+        <p>The main risk is the credential itself: PCI DSS says scan credentials should be considered highly privileged. Use a dedicated account with the least privilege the checks need, restrict where it can sign in from and keep it only in the scanner.</p>
+      </details>
+      <details>
+        <summary>Should I run both credentialed and non-credentialed scans?</summary>
+        <p>Yes. CIS Controls v8.1 safeguard 7.5 calls for both on internal assets: the unauthenticated scan shows what an attacker sees from the network, and the authenticated scan shows what is missing on the host.</p>
+      </details>
+    </div>
+
+    <div class="cta-band">
+      <h2 style="margin-top:0">Add an SSH login to your next scan</h2>
+      <p>Free desktop scanner for Windows, macOS and Linux. Finds missing updates on Linux and Windows hosts, with no agent to install.</p>
+      <a class="btn btn-primary btn-lg" href="../../download/">Download ShadowSecurityScanner</a>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="../../linux-vulnerability-scanner/">Linux vulnerability scanner: missing updates over SSH</a></li>
+      <li><a href="../../windows-vulnerability-scanner/">Windows vulnerability scanner</a></li>
+      <li><a href="../../guides/vulnerability-scanning-vs-penetration-testing/">Vulnerability scanning vs penetration testing</a></li>
+      <li><a href="../../guides/how-to-run-a-network-vulnerability-scan/">How to run a network vulnerability scan</a></li>
+      <li><a href="../../vulnerability-scan-report-example/">Vulnerability scan report example</a></li>
+      <li><a href="../../nessus-free/">Is Nessus free?</a></li>
+    </ul>
+
+    <p class="coverage-note" style="margin-top:28px">Standards and vendor documentation were checked on December 7, 2026: PCI DSS v4.0.1 (June 2024), CIS Controls v8.1, NIST SP 800-53 Rev. 5 (release 5.2.0), Tenable&#x27;s Nessus documentation and Microsoft&#x27;s OpenSSH documentation. Vendor procedures change, so check the current documentation before you configure scan accounts. PCI DSS is a trademark of PCI Security Standards Council, LLC; CIS Controls is a trademark of the Center for Internet Security; Nessus is a trademark of Tenable, Inc.; Windows is a trademark of the Microsoft group of companies; Red Hat and Red Hat Enterprise Linux are trademarks of Red Hat, Inc. Other product names belong to their respective owners.</p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="foot-brand"><img src="../../assets/logo.svg" alt="" width="28" height="28" /><span>ShadowSecurityScanner</span></div>
+    <nav class="foot-nav">
+      <a href="../../">Home</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../kev/">KEV digest</a>
+      <a href="../../changelog/">Changelog</a>
+      <a href="../../about/">About</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../license/">License</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://mastodon.social/@shadowsecurityscanner" target="_blank" rel="me noopener">Mastodon</a>
+      <a href="https://bsky.app/profile/securityscanner.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Comparisons">
+      <a href="../../nessus-alternative/">Nessus alternatives</a>
+      <a href="../../nessus-free/">Is Nessus free?</a>
+      <a href="../../compare/">Nessus vs OpenVAS</a>
+      <a href="../../openvas-alternative/">OpenVAS alternative</a>
+      <a href="../../open-source-vulnerability-scanner/">Open-source scanners</a>
+      <a href="../../free-vulnerability-scanner/">Free vulnerability scanners</a>
+      <a href="../../windows-vulnerability-scanner/">Windows scanner</a>
+      <a href="../../linux-vulnerability-scanner/">Linux scanner</a>
+      <a href="../../macos-vulnerability-scanner/">Mac scanner</a>
+      <a href="../../network-scanner/">Network scanner</a>
+      <a href="../../home-network-vulnerability-scanner/">Home network scanner</a>
+    </nav>
+    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+  </footer>
+</body>
+</html>

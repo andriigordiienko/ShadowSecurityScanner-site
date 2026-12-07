@@ -272,6 +272,9 @@ COMPARE_LINKS = [
     ("Free vulnerability scanners", "free-vulnerability-scanner/"),
     ("Windows scanner", "windows-vulnerability-scanner/"),
     ("Linux scanner", "linux-vulnerability-scanner/"),
+    ("Mac scanner", "macos-vulnerability-scanner/"),
+    ("Network scanner", "network-scanner/"),
+    ("Home network scanner", "home-network-vulnerability-scanner/"),
 ]
 
 
