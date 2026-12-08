@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.14 (2026-12-05)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.15 (2026-12-08)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.14 (2026-12-05)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.15 (2026-12-08)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.14",
-      "datePublished": "2026-12-05",
+      "softwareVersion": "1.9.15",
+      "datePublished": "2026-12-08",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,44 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.14 · 2026-12-05 · 19 releases</p>
+      <p class="meta">Latest: v1.9.15 · 2026-12-08 · 20 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.15">
+      <h2>v1.9.15 <span class="meta">· 2026-12-08</span></h2>
+<h4>New</h4>
+<ul>
+  <li>A service a check spoke to is named with its product, versionless or not (<code>scans</code>)</li>
+  <li>LDAP and MQTT are asked inside TLS, and OpenLDAP is named (<code>scans</code>)</li>
+  <li>SIP and DNS servers answering over TCP name their TCP port too (<code>scans</code>)</li>
+  <li>A MySQL server that refuses the scanner, and Asterisk's manager interface, are named (<code>scans</code>)</li>
+  <li>The web server behind an application is read from the page it refuses a bad request with (<code>scans</code>)</li>
+  <li>A printer's IPP port is named "ipp" (<code>scans</code>)</li>
+  <li>The SNMP agent a sysObjectID names is identified (<code>scans</code>)</li>
+  <li>A scan fills in the host's OS (<code>targets</code>)</li>
+  <li>An NTP server's version and stratum are read, and a UDP port shows its probe's answer (<code>scans</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A failed credentialed check is reported on an SSH port only, so a silent port no longer reads "ssh" (<code>scans</code>)</li>
+  <li>A port is named by the check that identified what runs on it, not by the alphabetically largest name (<code>scans</code>)</li>
+  <li>A TLS port no web server answers on is no longer named "https" (<code>scans</code>)</li>
+  <li>An EPMD whose node list comes after its port is no longer missed (<code>scans</code>)</li>
+  <li>A full stop after a product's name is no longer read as its version (<code>scans</code>)</li>
+  <li>A finding with one ransomware CVE says "1 is flagged", not "1 are" (<code>scans</code>)</li>
+  <li>Missing updates count as vulnerable versions, not "Other", and a credentialed check's own reports as inventory (<code>dashboard</code>, <code>ui</code>)</li>
+  <li>A template's card in the New Scan wizard counts its plugins and names the first three, not all of them, and each built-in template has its own icon (<code>scans</code>)</li>
+  <li>A host that stops answering mid-sweep no longer holds its port scan to the end of its time; a link that drops for a few seconds is not taken for the host gone (<code>scans</code>)</li>
+  <li>A Bitcoin node's user agent and an ADB device's banner are read when written after their header (<code>scans</code>)</li>
+  <li>A NATS server that requires authentication is not reported open when its INFO comes in pieces (<code>scans</code>)</li>
+  <li>RabbitMQ's and beanstalkd's versions are read when their answer comes in pieces (<code>scans</code>)</li>
+  <li>An rpcbind listing over TCP is read whole (<code>scans</code>)</li>
+  <li>A pack's recv_until and a script's recv until read on to the delimiter (<code>sdk</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.15" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.14">
       <h2>v1.9.14 <span class="meta">· 2026-12-05</span></h2>
 <h4>New</h4>
