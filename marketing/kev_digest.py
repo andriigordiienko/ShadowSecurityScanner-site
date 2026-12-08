@@ -333,6 +333,9 @@ def render(slug: str, start: dt.date, end: dt.date, rows: list, catalog_total: i
         jsonld=[{
             "@type": "TechArticle", "headline": title[:110], "description": desc,
             "datePublished": (end + dt.timedelta(days=1)).isoformat(),
+            # Today, when the page is (re)rendered; marketing/lastmod.py moves it back
+            # to the last real content change at deploy.
+            "dateModified": dt.date.today().isoformat(),
             "author": {"@type": "Person", "name": "Andrii Gordiienko", "url": f"{SITE}/about/"},
             "image": f"{SITE}/assets/og-image.png",
             "mainEntityOfPage": f"{SITE}/kev/{slug}/",

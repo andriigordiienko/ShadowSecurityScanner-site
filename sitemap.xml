@@ -253,6 +253,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shadowsecurityscanner.com/web-vulnerability-scanner/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shadowsecurityscanner.com/cve-scanner/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shadowsecurityscanner.com/vulnerability-scan-report-example/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -273,6 +285,12 @@
   <url>
     <loc>https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shadowsecurityscanner.com/guides/vapt-tools/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
