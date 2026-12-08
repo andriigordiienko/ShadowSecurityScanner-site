@@ -149,6 +149,10 @@ Next, in priority order:
 - [x] **"EPSS vs CVSS vs KEV"** standalone guide (`/guides/epss-vs-cvss-vs-kev/`), plus an "EPSS score meaning" section in the EPSS/KEV guide (December 7, 2026).
 - [x] **"Best free vulnerability scanners 2026"** roundup (`/free-vulnerability-scanner/`), plus
       `/shadow-it-scanner/` and the 30-tool pentest guide (December 2026).
+- [x] **Pages for GSC query clusters with no matching page (December 8, 2026; Sep 7–Dec 6 data)**:
+      `/guides/vapt-tools/` ("open source vapt tools", ~190 impressions, position ~32),
+      `/web-vulnerability-scanner/` (web/website scanner queries, ~260 impressions, position ~21),
+      `/cve-scanner/` ("open source cve scanner", ~130 impressions, position ~43).
 - [x] **Query-gap pages from the December 7, 2026 autocomplete review** (Google suggestions for ~100 seed
       queries): `/macos-vulnerability-scanner/`, `/network-scanner/` (Angry IP / Advanced IP Scanner
       alternative), `/home-network-vulnerability-scanner/` + `/guides/how-to-check-if-your-home-network-is-secure/`,

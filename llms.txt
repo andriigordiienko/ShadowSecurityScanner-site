@@ -78,6 +78,9 @@ For authorized security testing only — users should scan only systems they own
 - [Nessus vs Nmap](https://shadowsecurityscanner.com/nessus-vs-nmap/) — a vulnerability scanner against a port scanner.
 - [Free Qualys alternatives](https://shadowsecurityscanner.com/qualys-alternative/) — Qualys VMDR and Community Edition, and the alternatives.
 - [Rapid7 alternatives](https://shadowsecurityscanner.com/rapid7-alternative/) — InsightVM and Nexpose, and the alternatives.
+- [Free web vulnerability scanners](https://shadowsecurityscanner.com/web-vulnerability-scanner/) — ZAP, Wapiti, Nuclei, Nikto, sqlmap and Dalfox compared; Arachni and w3af are no longer maintained; what a network scanner's web checks do and do not cover.
+- [CVE scanners](https://shadowsecurityscanner.com/cve-scanner/) — free tools for network services, server packages, container images and dependencies; how version matching works and why backports cause false positives.
+- [Open-source VAPT tools](https://shadowsecurityscanner.com/guides/vapt-tools/) — free tools for each VAPT phase with licenses, a step-by-step workflow and what the report should contain.
 - [Vulnerability scanning vs penetration testing](https://shadowsecurityscanner.com/guides/vulnerability-scanning-vs-penetration-testing/) — what each finds, how often, who does it.
 - [Credentialed vs non-credentialed scans](https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/) — what a login adds to a vulnerability scan.
 - [EPSS vs CVSS vs KEV](https://shadowsecurityscanner.com/guides/epss-vs-cvss-vs-kev/) — severity, exploit probability and confirmed exploitation compared.
