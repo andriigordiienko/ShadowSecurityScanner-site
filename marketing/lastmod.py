@@ -8,8 +8,8 @@ the shared header or footer (a new link in the footer nav, say) does not move
 the date, so a site-wide template change no longer marks every page as updated
 on the same day. Google uses <lastmod> only while it stays accurate.
 
-dateModified values are ignored when comparing versions, so writing them here
-never counts as a content change.
+datePublished and dateModified entries are ignored when comparing versions, so
+adding or writing them never counts as a content change.
 
 Run in CI before the deploy, from a checkout with full history (fetch-depth 0).
 A page with no git history keeps the date it already has. A page the release
@@ -27,6 +27,9 @@ from lib import ROOT, SITE
 
 URL = re.compile(r"<url>\s*<loc>([^<]+)</loc>.*?</url>", re.S)
 DATE_MODIFIED = re.compile(r'("dateModified":\s*")(\d{4}-\d{2}-\d{2})(")')
+# Publication and modification dates are metadata about the content, not
+# content: adding or rewriting them must not move the date.
+_DATES = re.compile(r'"date(?:Published|Modified)":\s*"[^"]*",?')
 
 _TITLE = re.compile(r"<title>.*?</title>", re.S)
 _DESC = re.compile(r'<meta name="description"[^>]*>')
@@ -57,7 +60,7 @@ def content_key(html: str | None) -> str | None:
     for chrome in _CHROME:
         body = chrome.sub("", body)
     parts.append(body)
-    text = DATE_MODIFIED.sub(r"\1\3", "\n".join(parts))
+    text = _DATES.sub("", "\n".join(parts))
     text = re.sub(r"\s+", " ", text).strip()
     return hashlib.sha256(text.encode()).hexdigest()
 
