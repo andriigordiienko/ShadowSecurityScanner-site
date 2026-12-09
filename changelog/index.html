@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.15 (2026-12-08)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.16 (2026-12-09)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.15 (2026-12-08)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.16 (2026-12-09)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.15",
-      "datePublished": "2026-12-08",
+      "softwareVersion": "1.9.16",
+      "datePublished": "2026-12-09",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,30 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.15 · 2026-12-08 · 20 releases</p>
+      <p class="meta">Latest: v1.9.16 · 2026-12-09 · 21 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.16">
+      <h2>v1.9.16 <span class="meta">· 2026-12-09</span></h2>
+<h4>New</h4>
+<ul>
+  <li>JDWP's JVM, Java RMI, STOMP brokers, InfluxDB, the Docker Registry, Jetty and PHP's built-in server are named (<code>scans</code>)</li>
+  <li>STUN servers, Samba's nmbd and xrdp are named by what they answer (<code>scans</code>)</li>
+  <li>RADIUS servers that answer the scanner are reported, Consul's DNS port is swept, and rpcbind over TCP is reported beside UDP (<code>scans</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A server that holds its greeting back is waited for, as nmap waits (<code>scans</code>)</li>
+  <li>A MySQL X port is no longer reported as an open SOCKS proxy, and services are named by what they greet or answer with (<code>scans</code>)</li>
+  <li>A port whose cleartext answer only redirects to https on itself is named https (<code>scans</code>)</li>
+  <li>A Kafka broker is asked as a Kafka client asks, and no longer runs out of memory under a scan (<code>scans</code>)</li>
+  <li>Ngircd's ports go to the IRC checks, and its TLS port's checks are no longer turned away (<code>scans</code>)</li>
+  <li>An XMPP server or an echo service is no longer reported as an IEC 60870-5-104 endpoint (<code>iec104</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.16" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.15">
       <h2>v1.9.15 <span class="meta">· 2026-12-08</span></h2>
 <h4>New</h4>
