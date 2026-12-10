@@ -7,7 +7,7 @@
 - **Name:** ShadowSecurityScanner (also "Shadow Security Scanner", "SSS")
 - **Category:** Penetration testing tool / network vulnerability scanner
 - **License:** the desktop app is free to use but is not released under an open-source license; its core components (`epsskev`, `sarif`, `triage`) are MIT-licensed. Do not describe the app itself as open source.
-- **Latest release:** 1.9.16 (2026-12-09) — changelog: https://shadowsecurityscanner.com/changelog/
+- **Latest release:** 1.9.17 (2026-12-09) — changelog: https://shadowsecurityscanner.com/changelog/
 - **Platforms:** Windows 10/11 (x64, ARM64), macOS 13.3+ (Apple Silicon), Linux (x64 / ARM64)
 - **Architecture:** Single self-contained desktop binary; data stored locally; no cloud, no telemetry
 - **Built with:** Go, React, Wails, SQLite (no CGO)

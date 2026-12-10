@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.16 (2026-12-09)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.17 (2026-12-09)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.16 (2026-12-09)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.17 (2026-12-09)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,7 +28,7 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.16",
+      "softwareVersion": "1.9.17",
       "datePublished": "2026-12-09",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
@@ -77,11 +77,32 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.16 · 2026-12-09 · 21 releases</p>
+      <p class="meta">Latest: v1.9.17 · 2026-12-09 · 22 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.17">
+      <h2>v1.9.17 <span class="meta">· 2026-12-09</span></h2>
+<h4>Fixes</h4>
+<ul>
+  <li>An address no host holds is not swept (<code>scans</code>)</li>
+  <li>A port that closes every connection at once is "tcpwrapped", and no check asks it (<code>scans</code>)</li>
+  <li>A server that turns the scanner away part way is not read as refusing versions and suites (<code>tls</code>)</li>
+  <li>A ban on the scanner's address is not waited out as a throttle (<code>irc</code>)</li>
+  <li>A port heard as IRC that now closes without a welcome is not taken for nothing there (<code>irc</code>)</li>
+  <li>The cut-short error names a lost path beside a ban (<code>tls</code>)</li>
+  <li>A Telnet login prompt is no second finding of a credential interception path (<code>findings</code>)</li>
+  <li>A server over its connection limit for a moment is waited for, and the step made again (<code>tls</code>)</li>
+  <li>A port that takes no second connection no longer fails the host's datastore check (<code>datastore</code>)</li>
+  <li>ProFTPD's feature list is read to its end, and its anonymous login tried (<code>ftp</code>)</li>
+  <li>A server over its limit of connections is waited for; one that keeps turning the scanner away ends the check incomplete (<code>ftp,smtp</code>)</li>
+  <li>MySQL's "Too many connections" is waited for, and an address it blocked is reported, not read as its answer (<code>database</code>)</li>
+  <li>A MySQL port is known by its greeting, and only the database checks ask it (<code>scans</code>)</li>
+  <li>A probe that got no answer is asked again after a wait, and a base given up on is swept again once it answers (<code>cgi</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.17" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.16">
       <h2>v1.9.16 <span class="meta">· 2026-12-09</span></h2>
 <h4>New</h4>

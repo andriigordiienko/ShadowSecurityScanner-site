@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-10T02:59:49+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.17",
+  "long": "ShadowSecurityScanner v1.9.17 is out.\n\nWhat's new:\n• An address no host holds is not swept\n• A port that closes every connection at once is \"tcpwrapped\", and no check asks it\n• A server that turns the scanner away part way is not read as refusing versions and suites\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.17",
+  "short": "ShadowSecurityScanner v1.9.17 is out — free vuln scanner with EPSS + CISA KEV prioritisation.\n\nNew: An address no host holds is not swept; A port that closes every connection at once is \"tcpwrapped\", and no check asks it",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.17",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.17"
+}
