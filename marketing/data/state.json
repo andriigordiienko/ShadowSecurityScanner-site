@@ -1,5 +1,5 @@
 {
-  "announced_release": "v1.9.17",
+  "announced_release": "v1.9.19",
   "kev_announced": [
     "2026-w40",
     "2026-w41",
@@ -11,7 +11,7 @@
     "2026-w47",
     "2026-w48"
   ],
-  "last_daily": "2026-12-09",
+  "last_daily": "2026-12-10",
   "last_kev": "2026-w49",
   "last_report": "2026-w49",
   "mentions_seen": [
@@ -57,7 +57,9 @@
     "hn-50804200",
     "hn-50786361",
     "hn-50793725",
-    "hn-50819627"
+    "hn-50819627",
+    "hn-50840699",
+    "hn-50824106"
   ],
-  "mentions_since": 1796815245
+  "mentions_since": 1796926149
 }

@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-10T18:09:01+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.19",
+  "long": "ShadowSecurityScanner v1.9.19 is out.\n\nWhat's new:\n• A banner's bare family no longer replaces the build another check read\n• The Windows build an SMB server's NTLM challenge names is the host's OS\n• Windows' RDP server names its build in NLA's NTLM challenge\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.19",
+  "short": "ShadowSecurityScanner v1.9.19 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.19",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.19"
+}

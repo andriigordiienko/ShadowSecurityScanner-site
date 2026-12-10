@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.17 (2026-12-09)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.19 (2026-12-10)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.17 (2026-12-09)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.19 (2026-12-10)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.17",
-      "datePublished": "2026-12-09",
+      "softwareVersion": "1.9.19",
+      "datePublished": "2026-12-10",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,53 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.17 · 2026-12-09 · 22 releases</p>
+      <p class="meta">Latest: v1.9.19 · 2026-12-10 · 24 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.19">
+      <h2>v1.9.19 <span class="meta">· 2026-12-10</span></h2>
+<h4>New</h4>
+<ul>
+  <li>A banner's bare family no longer replaces the build another check read (<code>targets</code>)</li>
+  <li>The Windows build an SMB server's NTLM challenge names is the host's OS (<code>smb</code>)</li>
+  <li>Windows' RDP server names its build in NLA's NTLM challenge (<code>rdp</code>)</li>
+  <li>AlmaLinux and Rocky Linux are named, with the RHEL release their Apache's version belongs to (<code>osfp</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A host that drops what it does not serve is swept at its served ports' round trip (<code>portscan</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.19" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
+    <section id="v1.9.18">
+      <h2>v1.9.18 <span class="meta">· 2026-12-10</span></h2>
+<h4>New</h4>
+<ul>
+  <li>Checks that read a product name it, with its release (<code>scans</code>)</li>
+  <li>Ports named by what answered on them (<code>scans</code>)</li>
+  <li>Services that name themselves are named (<code>scans</code>)</li>
+  <li>The web server under an application is named beside it (<code>scans</code>)</li>
+  <li>Java RMI inside TLS, IIOP over TLS and a DNS forwarder with no upstream are found (<code>scans</code>)</li>
+  <li>kpasswd, Fluentd's heartbeat and SoftEther's OpenVPN ports are found (<code>scans</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>False findings gone: ocserv read as a Cisco ASA with 61 CVEs, QuestDB as InfluxDB, Dragonfly and Valkey given Redis's CVEs, Kong, HAProxy's stats page and Varnish as open HTTP proxies, Mailpit as an open mail relay, RethinkDB as an OPC UA server, FRRouting and Quagga as Cisco IOS (<code>scans</code>)</li>
+  <li>A Samba domain controller is no longer read as Windows, nor MeshCentral as PHP's built-in server (<code>scans</code>)</li>
+  <li>A probe that names a file is matched on that file's own line, not on a bare "root" (<code>cgi</code>)</li>
+  <li>Firebird's op_connect carries the user identification, and Firebird 5 answers it (<code>database</code>)</li>
+  <li>A DNP3 outstation is named by the frame it sends first; it and a BGP speaker busy with another connection are asked again, on their own ports (<code>scans</code>, <code>ics</code>)</li>
+  <li>A web server still loading is waited for before the CGI sweep, and GlassFish and Payara are swept four requests at a time: sixteen at once hung the admin console for good (<code>cgi</code>)</li>
+  <li>A server that closes the connection after every answer is swept four requests at a time, over four connections (<code>cgi</code>)</li>
+  <li>A space in a probe's query is sent as a browser sends it; most servers closed the connection on the split request line (<code>cgi</code>)</li>
+  <li>A server that closes the connection on an empty query is asked without the bare "?"; QuestDB's sweep failed in every run (<code>cgi</code>)</li>
+  <li>A web port the port scan read HTTP on is asked again when its first request goes unanswered (<code>http</code>)</li>
+  <li>RFC 868's time service is named by the time it sends (<code>scans</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.18" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.17">
       <h2>v1.9.17 <span class="meta">· 2026-12-09</span></h2>
 <h4>Fixes</h4>
