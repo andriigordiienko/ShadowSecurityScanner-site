@@ -110,8 +110,21 @@
     <p>A SHA-256 hash shows that your download is intact and matches the file in the release. It does not prove who
     published the file. These are the hashes GitHub computed for the files of the latest release:</p>
 <!--release-checksums-->
-    <p>GitHub lists no checksums for the files of v1.9.19. See the
-    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.19" rel="noopener">release page</a>.</p>
+    <div class="table-wrap" style="margin:16px 0 20px">
+      <table class="cmp checksums">
+        <caption class="sr-only">SHA-256 hashes of the v1.9.19 files</caption>
+        <thead>
+          <tr><th scope="col">File (v1.9.19)</th><th scope="col">SHA-256</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>ShadowSecurityScanner-windows-amd64.exe</code></th><td><code class="hash">1c319885ba7e60d926c359f97c65f9291cac2cf05789311504c557082fcc7123</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-windows-arm64.exe</code></th><td><code class="hash">a73e4d6a53626d5449cb4b8c6489a7e2663d90a0d42763128c80a0c5847ac0c1</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-macos-arm64.dmg</code></th><td><code class="hash">d9aff9151a1db4db49e0a0653c812155ee86beae17400b914b2a2ac826c01de3</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-linux-amd64</code></th><td><code class="hash">d18aa24dbea14e3c3bdde25f7c24fb15885806c79e85f049f7c91171582befb4</code></td></tr>
+          <tr><th scope="row"><code>ShadowSecurityScanner-linux-arm64</code></th><td><code class="hash">2f6028f2d13a92da391d4e970b548d83b091c5be5ba85438e1e60f4c2cbbe62f</code></td></tr>
+        </tbody>
+      </table>
+    </div>
 <!--/release-checksums-->
     <p>Compute the hash of the file you downloaded and compare it with the table:</p>
     <ul>
