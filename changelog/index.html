@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.19 (2026-12-10)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.20 (2026-12-11)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.19 (2026-12-10)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.20 (2026-12-11)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.19",
-      "datePublished": "2026-12-10",
+      "softwareVersion": "1.9.20",
+      "datePublished": "2026-12-11",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,48 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.19 · 2026-12-10 · 24 releases</p>
+      <p class="meta">Latest: v1.9.20 · 2026-12-11 · 25 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.20">
+      <h2>v1.9.20 <span class="meta">· 2026-12-11</span></h2>
+<h4>New</h4>
+<ul>
+  <li>Services whose first answer the port scan kept but named nothing are named by it (<code>plugins</code>)</li>
+  <li>MPD, Tarantool, Checkmk, H2, TeamSpeak's ServerQuery, ZeroMQ, StatsD, TACACS+, IBM MQ and Minecraft are named (<code>plugins</code>)</li>
+  <li>A Zabbix server's or proxy's trapper is named (<code>plugins</code>)</li>
+  <li>PoPToP and Netatalk are named, Netatalk with its release (<code>plugins</code>)</li>
+  <li>GRPC's and Murmur's greetings name their ports, and gRPC is asked over cleartext HTTP/2 (<code>plugins</code>)</li>
+  <li>Mumble's, TeamSpeak 3's and Plex's UDP ports are found by their clients' first packets (<code>plugins</code>)</li>
+  <li>EtherNet/IP's UDP port is found with ListIdentity (<code>plugins</code>)</li>
+  <li>Name the fourth zoo's web products and their releases (<code>plugins</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>H2's PostgreSQL server is no longer named PostgreSQL (<code>plugins</code>)</li>
+  <li>SIP is asked on 5080 and 5160 too, each request under a Call-ID of its own (<code>plugins</code>)</li>
+  <li>A range bound that is a date says nothing of a numbered release (<code>cves</code>)</li>
+  <li>An SSH or FTP server that names itself is no longer read as OpenSSH or ProFTPD (<code>plugins</code>)</li>
+  <li>Pi-hole's version.bind names dnsmasq's release, not Pi-hole's (<code>plugins</code>)</li>
+  <li>Manticore Search is named, no longer Elasticsearch 7.4.1 (<code>plugins</code>)</li>
+  <li>A single-page app is no Kubernetes API server or Consul agent, and the Jaeger UI is named (<code>plugins</code>)</li>
+  <li>MPD is no Java RMI endpoint or Gearman job server (<code>plugins</code>)</li>
+  <li>A SOCKS proxy is open when it relays, and an XMPP file-transfer proxy is named (<code>plugins</code>)</li>
+  <li>Name WebSocket endpoints, refused HTTPS and proxies by their answers; wait for a slow page (<code>plugins</code>)</li>
+  <li>H2's web console is named as its TCP and PostgreSQL servers are (<code>plugins</code>)</li>
+  <li>Manticore Search's SQL interface is named, and reported open when it takes any login (<code>dbplugin</code>)</li>
+  <li>A major release alone is in a CVE's range only when all of it is (<code>cves</code>)</li>
+  <li>A version probe or a sensitive path answered late is asked again, and waited for (<code>httpplugin</code>)</li>
+  <li>A request a server turned away with 429 is asked again once its window has passed (<code>httpplugin</code>)</li>
+  <li>A path a rationing server turned away with 429 is unprobed, not checked (<code>cgiplugin</code>)</li>
+  <li>A web port that answered none of the sweep's first requests is asked again, and unprobed, not done, if it still does not (<code>cgiplugin</code>)</li>
+  <li>A port whose server refused the port scan's TLS handshake is not waited for (<code>cgiplugin</code>)</li>
+  <li>A standard HTTPS port that serves pages in the clear is swept in the clear (<code>cgiplugin</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.20" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.19">
       <h2>v1.9.19 <span class="meta">· 2026-12-10</span></h2>
 <h4>New</h4>
