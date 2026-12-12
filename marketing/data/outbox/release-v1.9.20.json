@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-12T02:32:16+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.20",
+  "long": "ShadowSecurityScanner v1.9.20 is out.\n\nWhat's new:\n• Services whose first answer the port scan kept but named nothing are named by it\n• MPD, Tarantool, Checkmk, H2, TeamSpeak's ServerQuery, ZeroMQ, StatsD, TACACS+, IBM MQ and Minecraft are named\n• A Zabbix server's or proxy's trapper is named\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.20",
+  "short": "ShadowSecurityScanner v1.9.20 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.20",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.20"
+}
