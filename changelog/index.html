@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.20 (2026-12-11)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.21 (2026-12-12)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.20 (2026-12-11)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.21 (2026-12-12)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.20",
-      "datePublished": "2026-12-11",
+      "softwareVersion": "1.9.21",
+      "datePublished": "2026-12-12",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,63 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.20 · 2026-12-11 · 25 releases</p>
+      <p class="meta">Latest: v1.9.21 · 2026-12-12 · 26 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.21">
+      <h2>v1.9.21 <span class="meta">· 2026-12-12</span></h2>
+<h4>New</h4>
+<ul>
+  <li>CoreDNS is named on its DNS port, by its whoami plugin's answer or its chaos plugin's release (<code>plugins</code>)</li>
+  <li>A ManageSieve port is named sieve, and the mail server its greeting names (<code>plugins</code>)</li>
+  <li>The Windows build from WinRM's NTLM challenge; client or server from IIS's default page (<code>os</code>)</li>
+  <li>Linux from the TCP/IP stack where no banner names the system, trusted only where the hosts the scan named by their banners, on the same network, read true; a scanner running on Windows reads no such hint and says so (<code>os</code>)</li>
+  <li>Stalwart and SoftEther, which ban a scanner from all their ports, are asked only what names them (<code>plugins</code>)</li>
+  <li>The IRC check runs before the TLS checks, waits out InspIRCd's connection limit, and names InspIRCd by its refusals (<code>ircplugin</code>)</li>
+  <li>Samba is named with its release, and its SMBv1 is not taken for Windows' (<code>smbplugin</code>)</li>
+  <li>SNMP agents of switches, routers, firewalls, wireless controllers, filers and power devices are named from their sysDescr (<code>fingerprint</code>)</li>
+  <li>An RTSP server's answer to the HTTP request names the port rtsp (<code>portscanplugin</code>)</li>
+  <li>SIP is asked inside TLS, and baresip named with its release (<code>sipplugin</code>)</li>
+  <li>A BMC's Redfish service is named from its service root (<code>httpplugin</code>)</li>
+  <li>A PLC is named by its Modbus, BACnet and S7 identifications (<code>icsplugin</code>)</li>
+  <li>An automatic tank gauge is asked for its inventory report (<code>icsplugin</code>)</li>
+  <li>MiniUPnPd is named by its Server header over HTTP (<code>fingerprint</code>)</li>
+  <li>A host whose flood guard dropped the sweep's connects is asked again at its pace (<code>portscanplugin</code>)</li>
+  <li>SpamAssassin's spamd, the CVS pserver, dictd, NUT's upsd, ClamAV's clamd and gwhois are named by their answers, upsd and clamd with their release (<code>plugins</code>)</li>
+  <li>A Quake 3 engine server's UDP port is found by its clients' getstatus, ioquake3 named with its release (<code>portscanplugin</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A host past the admission window joins once one in it has swept (<code>scanengine</code>)</li>
+  <li>Servers that turn away an address connecting fast are asked what fits their allowance (<code>tlsplugin</code>)</li>
+  <li>A port the port scan completed a TLS handshake on is asked over TLS only (<code>plugins</code>)</li>
+  <li>A TLS server that wants a client certificate is not taken for one turning the scanner away (<code>plugins</code>)</li>
+  <li>Heartbleed is asked in the record version the server chose (<code>tlsplugin</code>)</li>
+  <li>mini_httpd's CVEs are also asked under acme:mini-httpd (<code>cverulesgen</code>)</li>
+  <li>Windows' end of support follows the edition its IIS names, client or server; a semi-annual build's names Windows 10 too (<code>os</code>)</li>
+  <li>Nexus, Joomla, Drupal, Gogs and the APISIX Dashboard are named with the release they show, and a release read is no longer reported as "version not checked" (<code>httpplugin</code>)</li>
+  <li>JBoss's HTTP invoker is checked, and the jmx-console check names its own CVE (<code>httpplugin</code>)</li>
+  <li>Next.js is named with the release its runtime chunk holds (<code>httpplugin</code>)</li>
+  <li>The CoreBos htaccess.txt check is left out: Joomla's stock file has both its words (<code>probefeed</code>)</li>
+  <li>A Redfish root reached by a redirect is the other port's (<code>httpplugin</code>)</li>
+  <li>A release with no known CVE is named on its port, as one with CVEs is (<code>plugins</code>)</li>
+  <li>Sphinx Search and ProxySQL are named, no longer MySQL with MySQL's CVEs (<code>dbplugin</code>)</li>
+  <li>A finger reply is a disclosure only where it shows an account; cfingerd is named (<code>fingerplugin</code>)</li>
+  <li>Telegraf's listener, Fluent Bit and MochiWeb's constant are no longer what they imitate (<code>plugins</code>)</li>
+  <li>lldap is no longer taken for Active Directory, nor TinySSH and Teleport for OpenSSH (<code>fingerprint</code>)</li>
+  <li>An identd that answers for any connection discloses nothing; nullidentd is named (<code>identplugin</code>)</li>
+  <li>ircd-hybrid's throttled ports are IRC, asked again one at a time, and its Debian release is read (<code>ircplugin</code>)</li>
+  <li>PowerDNS Recursor is asked version.bind with recursion desired, and named apart from the authoritative server (<code>dnsplugin</code>)</li>
+  <li>UW IMAP's imapd and ipop3d are named by their greetings, with the toolkit's release (<code>fingerprint</code>)</li>
+  <li>Verdaccio is known by its page's UI options and named with its release (<code>datastoreplugin</code>)</li>
+  <li>Heimdal is named by its kpasswdd's error, on 464 and on the KDC beside it (<code>kerberosplugin</code>)</li>
+  <li>LIVE555 is named by its replies, and its ports, refusing HTTP, are RTSP (<code>rtspplugin</code>)</li>
+  <li>An InfluxDB before 1.2 that answers SHOW DATABASES is still reported open (<code>datastoreplugin</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.21" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.20">
       <h2>v1.9.20 <span class="meta">· 2026-12-11</span></h2>
 <h4>New</h4>
