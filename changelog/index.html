@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.21 (2026-12-12)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.22 (2026-12-13)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.21 (2026-12-12)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.22 (2026-12-13)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.21",
-      "datePublished": "2026-12-12",
+      "softwareVersion": "1.9.22",
+      "datePublished": "2026-12-13",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,48 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.21 · 2026-12-12 · 26 releases</p>
+      <p class="meta">Latest: v1.9.22 · 2026-12-13 · 27 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.22">
+      <h2>v1.9.22 <span class="meta">· 2026-12-13</span></h2>
+<h4>New</h4>
+<ul>
+  <li>Software composition: a dependency lock file a web server serves (Composer's, npm's, Yarn's, pnpm's, Pipenv's, Poetry's) is reported with the vulnerable releases it names; a release only a yarn.lock names may be a build tool's, and the finding says so (<code>scaplugin</code>)</li>
+  <li>The OS family from the TCP/IP stack: a host no banner names is named the system whose hosts in the same scan answered the port scan alike (the SYN-ACK's window, SACK, window scale), held back where its echo reply's TTL disagrees; a passive scan, or one that does not ping its hosts, sends no echo request (<code>os</code>)</li>
+  <li>An agent that answers SNMPv3 alone is named by its engine ID, one that answers v2c too by the name v2c gives it, and the pre-flight asks SNMPv3's engine discovery (<code>snmpplugin</code>)</li>
+  <li>An HPE iLO is named with its firmware by the Redfish service root, and iLO 5 and 6 are matched to their firmware's CVEs (<code>httpplugin</code>)</li>
+  <li>Windows' RPC endpoint mapper is named Windows' RPC runtime by NDR64, Samba by its list (<code>msrpcplugin</code>)</li>
+  <li>rpcbind's version 3 DUMP names the ports of the IPv6 registrations (<code>rpcbindplugin</code>)</li>
+  <li>bitcoind's JSON-RPC port is named bitcoin-jsonrpc, Bitcoin Core its product (<code>bitcoinplugin</code>)</li>
+  <li>A Kamstrup meter's management console is named by its greeting (<code>icsplugin</code>)</li>
+  <li>DNS over TLS on port 853 is asked version.bind inside TLS (<code>dnsplugin</code>)</li>
+  <li>Apache Qpid Broker-J is named with its release from Connection.Start (<code>amqpplugin</code>)</li>
+  <li>A DRDA server is asked its attributes: Apache Derby and IBM Db2 are named with their release (<code>dbplugin</code>)</li>
+  <li>gpsd, twemproxy, c-icap and icecream's monitor are named with their release, ser2net by its Debian banner (<code>plugins</code>)</li>
+  <li>Apt-Cacher NG, UrBackup and Lyrion Music Server are named, Lyrion's and Emby's discovery found on UDP (<code>fingerprint</code>)</li>
+  <li>Emby Server and Apache Spark are named with their release, and Zipkin's /info names its release (<code>datastoreplugin</code>)</li>
+  <li>A CVE's version ranges are read against its own description (CVE-2024-30896 is no longer matched to InfluxDB 1.x), and Apache Solr's security news adds what NVD's ranges leave out, Log4Shell among them (<code>cverulesgen</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>Hosts are served in the order they joined, port scans and the longest checks first, the first window's worth of hosts by turns (<code>scanengine</code>)</li>
+  <li>The web checks end on slow web servers, and a port whose home page is slow is still named (<code>httpplugin</code>)</li>
+  <li>A mail server that closes a connection before its greeting, as one that throttles does, is waited out, and a TLS server that closes right after the handshake is asked again (<code>netutil</code>)</li>
+  <li>A TLS port that said nothing to the port scan is named tls, not https; a TLS port is named by the protocol a check spoke inside it, a Mumble server's by its UDP twin (<code>tlsplugin</code>)</li>
+  <li>A port whose request got an RTSP answer is left to the RTSP check (<code>httpplugin</code>)</li>
+  <li>A greeting that opens with a line end is read (<code>portscanplugin</code>)</li>
+  <li>OpenBao is named and reported as OpenBao, not HashiCorp Vault; Forgejo is named Forgejo, and a forge's package registry is no Docker registry (<code>datastoreplugin</code>)</li>
+  <li>A port that sends its request back percent-escaped is an echo service, not an ADB device, an AMQP broker or an EtherNet/IP device (<code>portscanplugin</code>)</li>
+  <li>A Server header that names no release, or only protocol versions, discloses no version (<code>httpplugin</code>)</li>
+  <li>A page's script hosts are looked up as absolute names (<code>httpplugin</code>)</li>
+  <li>A cache's page is read whole on both sides before it is called a forward proxy (<code>squidplugin</code>)</li>
+  <li>golang.org/x/net 0.64.0, which clears govulncheck's x/net advisories (<code>deps</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.22" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.21">
       <h2>v1.9.21 <span class="meta">· 2026-12-12</span></h2>
 <h4>New</h4>
