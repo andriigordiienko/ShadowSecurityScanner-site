@@ -146,5 +146,22 @@
       "Acronis",
       "TYPO3"
     ]
+  },
+  "2026-w50": {
+    "count": 12,
+    "span": "Dec 7–13, 2026",
+    "title": "CISA KEV Dec 7–13, 2026: Microsoft, F5, JetBrains (12 CVEs)",
+    "top": "CVE-2026-142748 (Microsoft .NET Framework)",
+    "vendors": [
+      "Microsoft",
+      "F5",
+      "JetBrains",
+      "Cisco",
+      "Vite",
+      "Fortinet",
+      "Palo Alto Networks",
+      "Meta Platforms",
+      "Linux"
+    ]
   }
 }

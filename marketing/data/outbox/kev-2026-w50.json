@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-14T19:13:01+00:00",
+  "description": "12 vulnerabilities CISA added to KEV, Dec 7–13, 2026: Microsoft, F5, JetBrains, Cisco and more, with EPSS, public exploits, ransomware use and due dates.",
+  "done": {},
+  "id": "kev-2026-w50",
+  "long": "CISA KEV weekly digest, Dec 7–13, 2026: 12 newly confirmed exploited vulnerabilities.\n\nFix first:\n• CVE-2026-142748 — Microsoft .NET Framework, EPSS 100%, ransomware\n• CVE-2026-105519 — Microsoft Windows, EPSS 55%\n• CVE-2026-145693 — Microsoft Exchange Server, EPSS 24%\n• CVE-2026-145717 — F5 BIG-IP APM, EPSS 12%\n• CVE-2026-136858 — JetBrains TeamCity, EPSS 11%\n…and 7 more.\n\nFull table with EPSS, public exploits, ransomware use and CISA due dates:",
+  "short": "CISA added 12 exploited vulns to KEV last week (Dec 7–13, 2026). Top risk: CVE-2026-142748 (Microsoft), CVE-2026-105519 (Microsoft). EPSS, exploits and deadlines:",
+  "tags": [
+    "CISA",
+    "KEV",
+    "infosec",
+    "vulnerabilitymanagement"
+  ],
+  "title": "CISA KEV Dec 7–13, 2026: Microsoft, F5, JetBrains (12 CVEs)",
+  "url": "https://shadowsecurityscanner.com/kev/2026-w50/"
+}
