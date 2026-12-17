@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-17T17:55:16+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.23",
+  "long": "ShadowSecurityScanner v1.9.23 is out.\n\nWhat's new:\n• Read what the eighth zoo's ports said and the grab lost: Java serialization greetings, binary ones, answers in pieces, TLS ports that hang up on TLS 1.3\n• Name ISC DHCP by its OMAPI introduction, JBoss's naming server by its stub, Openfire and ejabberd by their entity capabilities\n• A second, patient grab for every port the first grab learned nothing from, sixteen a host at most\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.23",
+  "short": "ShadowSecurityScanner v1.9.23 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.23",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.23"
+}
