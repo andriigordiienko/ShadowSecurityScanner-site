@@ -12,7 +12,7 @@
     "2026-w48",
     "2026-w50"
   ],
-  "last_daily": "2026-12-16",
+  "last_daily": "2026-12-17",
   "last_kev": "2026-w51",
   "last_report": "2026-w51",
   "mentions_seen": [
@@ -64,7 +64,10 @@
     "hn-50883430",
     "hn-50916045",
     "hn-50915884",
-    "se-security-289523"
+    "se-security-289523",
+    "hn-50927429",
+    "hn-50917228",
+    "hn-50928922"
   ],
-  "mentions_since": 1797410007
+  "mentions_since": 1797500895
 }
