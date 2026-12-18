@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.23 (2026-12-17)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.24 (2026-12-18)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.23 (2026-12-17)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.24 (2026-12-18)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.23",
-      "datePublished": "2026-12-17",
+      "softwareVersion": "1.9.24",
+      "datePublished": "2026-12-18",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,52 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.23 · 2026-12-17 · 28 releases</p>
+      <p class="meta">Latest: v1.9.24 · 2026-12-18 · 29 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.24">
+      <h2>v1.9.24 <span class="meta">· 2026-12-18</span></h2>
+<h4>New</h4>
+<ul>
+  <li>185 UDP ports asked instead of 38, each in its own protocol (<code>portscan</code>)</li>
+  <li>CVEs of fifteen products the scanner reads the release of (<code>cverulesgen</code>)</li>
+  <li>A web port's banner ends with the title of its page (<code>portscan</code>)</li>
+  <li>The blind lab's daemons asked in their own protocols (<code>services</code>)</li>
+  <li>Web applications named by what they call themselves (<code>http</code>)</li>
+  <li>A port whose service cannot stand another's protocol is asked in its own (<code>portscan</code>)</li>
+  <li>CVEs of the products the blind lab added (<code>cve</code>)</li>
+  <li>Popa3d told by how it answers (<code>pop3</code>)</li>
+  <li>A QUIC port is named by the web server that offers HTTP/3 on it (<code>http</code>)</li>
+  <li>A UDP port is asked its protocols in turn, and the gaps the UDP lab showed are closed (<code>portscan</code>)</li>
+  <li>Osmocom's consoles, Serf's RPC and TP-Link Kasa over TCP (<code>services</code>)</li>
+  <li>A STUN or TURN server is asked over TCP and TLS too (<code>stun</code>)</li>
+  <li>Aiocoap's file server is named by its resource type (<code>coap</code>)</li>
+  <li>Kubo, AdGuard Home, EMQX and Tor name themselves, with their releases (<code>http</code>)</li>
+  <li>CVEs of AdGuard Home and Kubo, and ranges as the projects bound them (<code>cverulesgen</code>)</li>
+  <li>Opentracker is named by its pages (<code>http</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A page that only talks of a product is not a check's match (<code>cgi</code>)</li>
+  <li>Xinetd's character generator by the ring it sends (<code>netutil</code>)</li>
+  <li>Armagetron and iperf 2 answer over UDP (<code>portscan</code>)</li>
+  <li>The cookies a page's redirects set are read again (<code>http</code>)</li>
+  <li>An answer "without a login" is no login to intercept (<code>exposure</code>)</li>
+  <li>Three CVEs of other programs left out: Rocket.Chat's desktop, Matomo's WordPress plugin, Gentoo's SmokePing package (<code>cverulesgen</code>)</li>
+  <li>Ports a busy or a deaf server left unread: kadmind's 464, icecream's 8765 and 8766 (<code>portscan</code>)</li>
+  <li>A console that "has no login" is no login to intercept (<code>exposure</code>)</li>
+  <li>A RADIUS server on a port of its own choice is given the second it keeps a refusal back (<code>portscan</code>)</li>
+  <li>Tor's SOCKS port is a SOCKS server's, whatever its number (<code>netutil</code>)</li>
+  <li>Tor's refusal of a page is kept as no web server's answer (<code>portscan</code>)</li>
+  <li>A constant is no release, and a server's language not its name (<code>http</code>)</li>
+  <li>A BGP speaker is named by its first message (<code>netutil</code>)</li>
+  <li>A character generator is read until it shows whose it is (<code>portscan</code>)</li>
+  <li>A test frame that got no answer is sent once more (<code>iec104</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.24" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.23">
       <h2>v1.9.23 <span class="meta">· 2026-12-17</span></h2>
 <h4>New</h4>
