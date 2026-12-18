@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-18T19:45:24+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.25",
+  "long": "ShadowSecurityScanner v1.9.25 is out.\n\nWhat's new:\n• sss, the console version: the desktop app's scanner, with its templates, checks, CVE data and reports, run from a terminal, a script or a CI job: `sss scan`, `sss report`, `sss templates`, `sss update` and `sss version`. It prints a table, JSON or any report format, and exits with 1 when a finding at or above `--fail-on` is found, 2 on an error and 130 when interrupted. Its scans are kept in a database of its own, so it runs beside the desktop app; `--db gui` opens the app's instead. Downloads for Windows (x64/ARM64), macOS (Apple Silicon, signed and notarized) and Linux (x64/ARM64) are attached beside the desktop builds\n• The release is asked of Airflow 3, Drone, Etherpad, Memos, NocoDB, Vikunja, Navidrome, AList, Apache Flink, Kafbat UI, SurrealDB, Mirth Connect and the Vite package a development server serves, once each is named\n• The release is read from the pages of marimo, Superset, changedetection.io, BookStack, linkding, Passbolt, phpIPAM, File Browser, Snipe-IT, Healthchecks, wg-easy and NetBox; salt-api, Vite, Wiki.js and Weaviate's cluster API are named\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.25",
+  "short": "ShadowSecurityScanner v1.9.25 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.25",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.25"
+}

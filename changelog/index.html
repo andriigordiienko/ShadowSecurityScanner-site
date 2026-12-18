@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.24 (2026-12-18)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.25 (2026-12-18)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.24 (2026-12-18)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.25 (2026-12-18)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,7 +28,7 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.24",
+      "softwareVersion": "1.9.25",
       "datePublished": "2026-12-18",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
@@ -77,11 +77,36 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.24 · 2026-12-18 · 29 releases</p>
+      <p class="meta">Latest: v1.9.25 · 2026-12-18 · 30 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.25">
+      <h2>v1.9.25 <span class="meta">· 2026-12-18</span></h2>
+<h4>New</h4>
+<ul>
+  <li>sss, the console version: the desktop app's scanner, with its templates, checks, CVE data and reports, run from a terminal, a script or a CI job: <code>sss scan</code>, <code>sss report</code>, <code>sss templates</code>, <code>sss update</code> and <code>sss version</code>. It prints a table, JSON or any report format, and exits with 1 when a finding at or above <code>--fail-on</code> is found, 2 on an error and 130 when interrupted. Its scans are kept in a database of its own, so it runs beside the desktop app; <code>--db gui</code> opens the app's instead. Downloads for Windows (x64/ARM64), macOS (Apple Silicon, signed and notarized) and Linux (x64/ARM64) are attached beside the desktop builds (<code>cli</code>)</li>
+  <li>The release is asked of Airflow 3, Drone, Etherpad, Memos, NocoDB, Vikunja, Navidrome, AList, Apache Flink, Kafbat UI, SurrealDB, Mirth Connect and the Vite package a development server serves, once each is named (<code>http</code>)</li>
+  <li>The release is read from the pages of marimo, Superset, changedetection.io, BookStack, linkding, Passbolt, phpIPAM, File Browser, Snipe-IT, Healthchecks, wg-easy and NetBox; salt-api, Vite, Wiki.js and Weaviate's cluster API are named (<code>http</code>)</li>
+  <li>Grafana Tempo, CrowdSec, Dex, GeoServer and Actual are named behind a bare "404 page not found" or Tomcat's page (<code>http</code>)</li>
+  <li>FerretDB is named on its MongoDB port with its own release, not the MongoDB release it answers as (<code>datastore</code>)</li>
+  <li>The CVEs of 28 more products the scanner reads the release of (<code>cve</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>An application that answers any path with a page spelling the path its own way (DokuWiki) is no longer taken for Domibus, Ghost or Liferay's JSON web services (<code>cgi, http</code>)</li>
+  <li>A served web.config is reported only when it holds a secret, such as a connection string, application settings, a machine key or credentials; the IIS rewrite rules Laravel applications ship are not (<code>cgi</code>)</li>
+  <li>Chroma 1.x is no longer given 1.0.0's CVEs: its API reports 1.0.0 at every release (<code>http</code>)</li>
+  <li>ZITADEL's registration page, shown by default, is no longer taken for CVE-2024-49757 (<code>cgi</code>)</li>
+  <li>A finding's evidence masks the tokens, secrets, passwords and API keys an answer contains (<code>cgi</code>)</li>
+  <li>Passbolt's X-GPGAuth-Version header is no longer taken for a product (<code>http</code>)</li>
+  <li>A home page sent on to the same host by another scheme or port is read at that path: BookStack's release is read when its address is set to http:// (<code>http</code>)</li>
+  <li>Superset's check of CVE-2023-27524 reads the release instead of standing as "version not checked" (<code>http</code>)</li>
+  <li>Langflow's CVE-2026-33017 runs to 1.9.0, as its advisory says (<code>cve</code>)</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.25" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.24">
       <h2>v1.9.24 <span class="meta">· 2026-12-18</span></h2>
 <h4>New</h4>
