@@ -86,40 +86,33 @@
       <h2>v1.9.24 <span class="meta">· 2026-12-18</span></h2>
 <h4>New</h4>
 <ul>
-  <li>185 UDP ports asked instead of 38, each in its own protocol (<code>portscan</code>)</li>
-  <li>CVEs of fifteen products the scanner reads the release of (<code>cverulesgen</code>)</li>
-  <li>A web port's banner ends with the title of its page (<code>portscan</code>)</li>
-  <li>The blind lab's daemons asked in their own protocols (<code>services</code>)</li>
-  <li>Web applications named by what they call themselves (<code>http</code>)</li>
-  <li>A port whose service cannot stand another's protocol is asked in its own (<code>portscan</code>)</li>
-  <li>CVEs of the products the blind lab added (<code>cve</code>)</li>
-  <li>Popa3d told by how it answers (<code>pop3</code>)</li>
+  <li>The port scan asks 189 UDP ports, 36 before, each in the protocol registered or documented for its number: resolvers, SNMP agents and SIP servers moved from their own ports, RADIUS, OpenVPN, HTTP/3 and DNS over QUIC, DTLS, TURN, CoAP, MQTT-SN, AFS, Amanda, iperf 2, Nebula, KNX, TwinCAT, device servers and cameras, smart plugs and lamps, BitTorrent, and the servers of some twenty games (<code>portscan</code>)</li>
+  <li>A service found on another UDP port than its own goes to the check of its protocol (<code>scan</code>)</li>
+  <li>A web application is named by what it calls itself: the name it gives a browser, its title, its login's realm, its session cookie, its web manifest, its icon or a header with a release, held against some 2,100 names (<code>http</code>)</li>
+  <li>A web port's banner ends with the title of its page, so an application no rule knows is still told by its own words (<code>portscan</code>)</li>
+  <li>Kubo, AdGuard Home and EMQX are named with the release they tell, opentracker and Tor by their own words (<code>http</code>)</li>
   <li>A QUIC port is named by the web server that offers HTTP/3 on it (<code>http</code>)</li>
-  <li>A UDP port is asked its protocols in turn, and the gaps the UDP lab showed are closed (<code>portscan</code>)</li>
-  <li>Osmocom's consoles, Serf's RPC and TP-Link Kasa over TCP (<code>services</code>)</li>
-  <li>A STUN or TURN server is asked over TCP and TLS too (<code>stun</code>)</li>
-  <li>Aiocoap's file server is named by its resource type (<code>coap</code>)</li>
-  <li>Kubo, AdGuard Home, EMQX and Tor name themselves, with their releases (<code>http</code>)</li>
-  <li>CVEs of AdGuard Home and Kubo, and ranges as the projects bound them (<code>cverulesgen</code>)</li>
-  <li>Opentracker is named by its pages (<code>http</code>)</li>
+  <li>Festival, OpenTTD, PulseAudio, iperf 2, CFEngine, FastCGI, XMMS2, postgrey, Serf, TP-Link Kasa and Osmocom's consoles are named, and those that do not bear another protocol's request are asked in their own first (<code>services, portscan</code>)</li>
+  <li>STUN and TURN servers are asked over TCP and TLS too (<code>stun</code>)</li>
+  <li>popa3d is told by how it answers, aiocoap's file server by its resource type (<code>pop3, coap</code>)</li>
+  <li>Reported where they answer anyone: API keys handed out by a page (Radarr, Sonarr and their kin, Bazarr, Jackett), FastCGI servers, Festival, sound servers, the consoles of Osmocom's programs, Serf's and Kubo's RPC, an AdGuard Home with no login or not yet set up, cluster gossip without a key (Serf, Consul, Nomad), a mobile core's GTP and PFCP, building automation over UDP, pcAnywhere, inetd's small services over UDP (<code>services, http, portscan</code>)</li>
+  <li>The CVEs of some twenty more products the scanner reads the release of, OpenAFS, Coturn, CFEngine, AdGuard Home and Kubo among them (<code>cve</code>)</li>
 </ul>
 <h4>Fixes</h4>
 <ul>
-  <li>A page that only talks of a product is not a check's match (<code>cgi</code>)</li>
-  <li>Xinetd's character generator by the ring it sends (<code>netutil</code>)</li>
-  <li>Armagetron and iperf 2 answer over UDP (<code>portscan</code>)</li>
-  <li>The cookies a page's redirects set are read again (<code>http</code>)</li>
-  <li>An answer "without a login" is no login to intercept (<code>exposure</code>)</li>
-  <li>Three CVEs of other programs left out: Rocket.Chat's desktop, Matomo's WordPress plugin, Gentoo's SmokePing package (<code>cverulesgen</code>)</li>
-  <li>Ports a busy or a deaf server left unread: kadmind's 464, icecream's 8765 and 8766 (<code>portscan</code>)</li>
-  <li>A console that "has no login" is no login to intercept (<code>exposure</code>)</li>
-  <li>A RADIUS server on a port of its own choice is given the second it keeps a refusal back (<code>portscan</code>)</li>
-  <li>Tor's SOCKS port is a SOCKS server's, whatever its number (<code>netutil</code>)</li>
-  <li>Tor's refusal of a page is kept as no web server's answer (<code>portscan</code>)</li>
-  <li>A constant is no release, and a server's language not its name (<code>http</code>)</li>
-  <li>A BGP speaker is named by its first message (<code>netutil</code>)</li>
-  <li>A character generator is read until it shows whose it is (<code>portscan</code>)</li>
-  <li>A test frame that got no answer is sent once more (<code>iec104</code>)</li>
+  <li>A page that only mentions a product is no longer taken for it: WordPress' flaws on Matomo, Superset on calibre, Sonarr and Radarr on Bazarr (<code>cgi, datastore</code>)</li>
+  <li>"Without a login" and "has no login" raise no "credential interception path" (<code>exposure</code>)</li>
+  <li>A RADIUS server that keeps its refusal back a second is heard on any port it was moved to (<code>portscan</code>)</li>
+  <li>Ports whose server is slow to take the next connection are read every time: kadmind's 464, icecream's 8765 and 8766 (<code>portscan</code>)</li>
+  <li>The cookies set by a page's redirects are read again (<code>http</code>)</li>
+  <li>Tor's SOCKS port is a SOCKS server's, whatever its number, and is no longer listed as a web server (<code>portscan</code>)</li>
+  <li>A BGP speaker that greets is named by its message, with its AS number, and reported (<code>portscan, bgp</code>)</li>
+  <li>xinetd's character generator is named (<code>inetd</code>)</li>
+  <li>An IEC 60870-5-104 endpoint that drops the first connection is asked again, and no longer missing from some scans (<code>iec104</code>)</li>
+  <li>A Pioneers server is no longer a memcached open to anyone, and a UDP service counts as an amplifier from twice the request's size (<code>datastore, portscan</code>)</li>
+  <li>AdGuard Home from 0.107.14 on is not given CVE-2022-32175, which that release fixed (<code>cve</code>)</li>
+  <li>CVEs filed under a product that are another program's are left out: Rocket.Chat's desktop client, Matomo's WordPress plugin, Gentoo's SmokePing package (<code>cve</code>)</li>
+  <li>MochiWeb's constant "1.0" is no longer read as its release, and a language or library at the end of a Server header is no longer part of the server's name (<code>http</code>)</li>
 </ul>
       <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.24" rel="noopener">Release page &amp; downloads →</a></p>
     </section>
@@ -127,87 +120,44 @@
       <h2>v1.9.23 <span class="meta">· 2026-12-17</span></h2>
 <h4>New</h4>
 <ul>
-  <li>Read what the eighth zoo's ports said and the grab lost: Java serialization greetings, binary ones, answers in pieces, TLS ports that hang up on TLS 1.3 (<code>portscan</code>)</li>
-  <li>Name ISC DHCP by its OMAPI introduction, JBoss's naming server by its stub, Openfire and ejabberd by their entity capabilities (<code>services, xmpp</code>)</li>
-  <li>A second, patient grab for every port the first grab learned nothing from, sixteen a host at most (<code>portscan</code>)</li>
-  <li>PostgreSQL's releases from where in its source two startup errors are raised (<code>dbplugin, pgstartupgen</code>)</li>
-  <li>TCP 139 names Samba with its release as 445 does, and IPC$'s comment names it where the server string is Samba's own (<code>smb</code>)</li>
-  <li>PHP's built-in server named by its own 404 page, its releases narrowed by that page's Date (<code>httpplugin</code>)</li>
-  <li>FreeRDP's server named where its answer is its library's and it takes a connection without NLA (<code>rdpplugin</code>)</li>
-  <li>A port that opens a Java serialization stream and waits for the client's object is reported, as RMI is (<code>rmiplugin</code>)</li>
-  <li>DNS servers named by how they refuse what they do not serve (<code>dnsplugin</code>)</li>
-  <li>Icecream, JBoss's service ports, Lyrion's CLI and chisel named by what they send (<code>netutil, portscan, servicesplugin</code>)</li>
-  <li>The nightly data refresh adds PostgreSQL's new releases to the table that tells them apart (<code>pgstartupgen</code>)</li>
-  <li>The products only a banner showed are named, with their CVEs (<code>plugins</code>)</li>
-  <li>Debian's and Ubuntu's Lua sandbox escape, told by the package's build (<code>redis</code>)</li>
-  <li>Samba with SMBv1 off is given the releases it can be, and ksmbd its own name (<code>smb</code>)</li>
-  <li>PHP's built-in server states its releases in the title, and their end of support (<code>http</code>)</li>
-  <li>Openfire is given the releases it can be, and its ports inside TLS are asked (<code>xmpp</code>)</li>
+  <li>The default port list holds the services of the last twenty years: every template but the Full Scan sweeps it, finds more and takes somewhat longer (<code>portcatalog</code>)</li>
+  <li>A port the first look learned nothing from is asked again with more patience, then listened to once in silence, so servers that greet late, answer in pieces or hang up on TLS 1.3 are read (<code>portscan</code>)</li>
+  <li>An application on a web server is named beside it (WordPress, Nextcloud, Roundcube, Jenkins), and some forty products that showed only the server or the language under them are named by something their own code writes, many with their release: Apache Guacamole, Authelia, Gerrit, Gogs, Graphite, HAProxy, Headscale, Infinispan, K3s, Kea, Keycloak, Meilisearch, MeshCentral, Nginx Proxy Manager, Open Liberty, OpenLiteSpeed, Owncast, pgAdmin 4, Pi-hole, Puppet Server, Redpanda, ScyllaDB, SeaweedFS, Supervisor, Traefik, Uptime Kuma, Zabbix and others (<code>http</code>)</li>
+  <li>The checks of data stores and panels, and those made of nuclei-templates, name the product they find, so it is in the inventory and matched against its CVEs (<code>plugins</code>)</li>
+  <li>PostgreSQL's release is told from two of its startup errors; PgBouncer, Pgpool-II, ClickHouse, Percona Server and Percona XtraDB Cluster, which speak PostgreSQL's or MySQL's protocol, are named by their own words; Firebird is told from InterBase, with the releases its protocols leave (<code>db</code>)</li>
+  <li>MQTT brokers are named (EMQX, HiveMQ, NanoMQ, VerneMQ), and found behind WebSocket; so are NSQ, KeyDB, Apache Ignite's client, node and cache ports, and a memcached that speaks the binary protocol alone (<code>datastore</code>)</li>
+  <li>The product behind a gRPC port is named by its services, and telemetry's OTLP receiver over HTTP and gRPC (<code>grpc, http</code>)</li>
+  <li>Mail: port 465 is asked inside its TLS; Haraka, amavis, maddy and mail filters are named (<code>smtp, imap</code>)</li>
+  <li>VPN and remote access: SSTP is asked for, accel-ppp, VNC servers and FreeRDP's are named, and libvirt on its TLS port, reported where it lets anyone in (<code>vpn, vnc, rdp</code>)</li>
+  <li>Directories and chat: OpenDJ with its release and advisories, Prosody, ejabberd, and Openfire with the releases it can be, on its ports inside TLS too; XMPP inside TLS is named by what answered there, not by the port's number (<code>ldap, xmpp</code>)</li>
+  <li>OPC UA servers are asked for their endpoints: who they let in without security, and what they are (<code>opcua</code>)</li>
+  <li>Nagios NRPE, NSClient++, dnsdist's console, Graphite's Carbon, Kea's control channel and Open vSwitch's database are named, and reported where they answer anyone (<code>services</code>)</li>
+  <li>RTMP, frp, Erlang's distribution, Tailscale's STUN, BitTorrent's DHT, icecream, ISC DHCP's OMAPI, JBoss's service ports, Lyrion's CLI, chisel, Twisted's Perspective Broker, uMurmur, a Gopher server and Minecraft's proxies are named, each asked in its own protocol (<code>services</code>)</li>
+  <li>DNS servers are named by how they refuse what they do not serve, and one silent about its version is still asked whether it resolves for anyone (<code>dns</code>)</li>
+  <li>Samba with SMBv1 off and PHP's built-in web server are given the releases they can be; Samba is named on port 139 as on 445, and ksmbd by its own name (<code>smb, http</code>)</li>
+  <li>Redis as Debian and Ubuntu package it is told by its build, and reported for the Lua sandbox escape CVE-2022-0543 (<code>redis</code>)</li>
+  <li>A port that opens a Java serialization stream is reported, as Java RMI is (<code>rmi</code>)</li>
   <li>A home page that only sends the browser on is read where it leads (<code>http</code>)</li>
-  <li>The applications on a web server are named beside it (<code>http</code>)</li>
-  <li>Libvirt is named on its TLS port, and one open to anyone is found (<code>services</code>)</li>
-  <li>The standard ports hold the services of the last twenty years (<code>portcatalog</code>)</li>
-  <li>The checks of data stores and panels name the product they found (<code>datastore</code>)</li>
-  <li>The checks made of nuclei-templates name the product they find (<code>probes</code>)</li>
-  <li>The applications and servers a port's banner hid are named, with the release where they tell it (<code>http</code>)</li>
-  <li>PostgreSQL's and MySQL's relatives are named by their own words (<code>db</code>)</li>
-  <li>Port 465 is asked inside its TLS, and Haraka, amavis and maddy are named (<code>smtp</code>)</li>
   <li>A program is named beside the library it speaks SSH with (<code>ssh</code>)</li>
-  <li>MQTT brokers are named, and found behind WebSocket (<code>datastore</code>)</li>
-  <li>Firebird is told from InterBase, with the releases its protocols leave (<code>firebird</code>)</li>
-  <li>NSQ, a Gopher server, Twisted's Perspective Broker, uMurmur and Minecraft's proxies are named (<code>services</code>)</li>
-  <li>OpenDJ is named with its release, and its advisories are read (<code>ldap</code>)</li>
-  <li>Prosody is named by the words it refuses a name in (<code>xmpp</code>)</li>
-  <li>A server is asked for its endpoints: who it lets in without security, and what it is (<code>opcua</code>)</li>
-  <li>Accel-ppp is named by its PPTP, L2TP and SSTP answers, and SSTP is asked for (<code>vpn</code>)</li>
-  <li>A VNC server is told by its protocol's version or by the security types it offers (<code>vnc</code>)</li>
-  <li>A port that said nothing is listened to once more, and Open vSwitch's database is named (<code>portscan</code>)</li>
-  <li>The OTLP receiver of telemetry is named (<code>http</code>)</li>
-  <li>Maddy and servers built with go-imap are named by their greeting (<code>imap</code>)</li>
-  <li>Dnsdist's console is named, and reported where it takes the scanner (<code>services</code>)</li>
-  <li>TLS without a certificate, for asking a service what it is (<code>netutil</code>)</li>
-  <li>NRPE and NSClient++ are named, and reported where they answer the scanner (<code>services</code>)</li>
-  <li>The product behind a gRPC port is named by the services it has (<code>grpc</code>)</li>
-  <li>Apache Ignite's client, node and cache ports are read, and memcached that speaks the binary protocol alone (<code>datastore</code>)</li>
-  <li>RTMP, frp's server and Erlang's distribution ports are asked in their own protocols (<code>services</code>)</li>
-  <li>Carbon, mail filters, Tailscale's STUN and BitTorrent's DHT are asked in their own protocols (<code>services</code>)</li>
-  <li>OpenLiteSpeed is told from LiteSpeed's commercial server (<code>http</code>)</li>
 </ul>
 <h4>Fixes</h4>
 <ul>
-  <li>A vulnerable dependency's finding is typed Vulnerable Version (<code>sqlite</code>)</li>
-  <li>A TLS port whose handshakes come to no end in time is read by the alert its cleartext request got (<code>portscan</code>)</li>
-  <li>A TLS port on which no handshake finished in time says so, not that one was refused (<code>portscan, netutil, vuln</code>)</li>
-  <li>A CORBA ORB's answer to the grab's ClientHello is the port's banner (<code>portscan</code>)</li>
-  <li>A resolver that answers no version.bind over UDP is asked whether it resolves for anyone (<code>dnsplugin</code>)</li>
-  <li>What the gaps lab still left unread, second series (<code>plugins</code>)</li>
+  <li>A raw print port (9100 to 9107) is sent one inquiry, not a hundred jobs to print (<code>portscan</code>)</li>
+  <li>SeaweedFS 3.97–4.00 and e2guardian, which end when asked several things at once, are asked one request at a time (<code>scan</code>)</li>
+  <li>The scan of a host that drops everything reaches its last port, and paths a server drops no longer end the web sweep of the rest (<code>portscan, cgi</code>)</li>
   <li>A port that resets what it accepts is open, however soon the reset comes (<code>portscan</code>)</li>
-  <li>Icecream's scheduler is waited for while it listens to no one (<code>services</code>)</li>
-  <li>A finding holds text only (<code>engine</code>)</li>
-  <li>A throttling IRC server's TLS port is read whatever its other ports are (<code>irc</code>)</li>
-  <li>A web page that mentions a proxy is not a proxy (<code>proxy</code>)</li>
-  <li>The stream follows the TLS handshake a moment later (<code>xmpp</code>)</li>
-  <li>The sweep ends its connect to port 5270 with a reset (<code>portscan</code>)</li>
-  <li>A printer is sent one inquiry, not a hundred jobs to print (<code>portscan</code>)</li>
-  <li>The scan of a host that drops everything reaches its last port (<code>portscanplugin</code>)</li>
-  <li>A name taken from the port's number is marked as a guess where the port's answer does not give it (<code>portscanplugin</code>)</li>
-  <li>Paths a server drops no longer end the sweep of the rest (<code>cgiplugin</code>)</li>
-  <li>XMPP inside TLS is named by what answered there, not by the port's number (<code>portscan</code>)</li>
-  <li>KeyDB is no longer read as Redis (<code>datastore</code>)</li>
-  <li>Ignite is reported open where it carried a command out, and its release is read (<code>datastore</code>)</li>
+  <li>A TLS port whose handshake does not finish in time is read by the alert its cleartext request got, and says so rather than that a handshake was refused (<code>portscan</code>)</li>
+  <li>"Possible, version not checked" is settled by a release any check of the port read (<code>http</code>)</li>
+  <li>A login on HTTPS alone is no longer a "credential interception path", nor another port's certificate "weak TLS" of a service (<code>exposure</code>)</li>
+  <li>A Kubernetes API server and an OpenSearch that refuse a client are no longer a kubelet, and an extension API server's release is not Kubernetes' (<code>cloud</code>)</li>
+  <li>VictoriaMetrics and Thanos are no longer Prometheus, KeyDB no longer Redis, OpenSearch no longer Elasticsearch (and named, with its release, where it asks for a login), MinIO and SeaweedFS no longer Amazon Web Services, and a page that mentions a proxy is none (<code>datastore, http</code>)</li>
+  <li>Apache Ignite is reported open only where it carried a command out (<code>datastore</code>)</li>
+  <li>PHP-CGI's argument injection is confirmed by its own output, as CVE-2012-1823 (<code>http</code>)</li>
+  <li>A name taken from the port's number is marked as a guess wherever the port's answer does not give it (<code>portscan</code>)</li>
   <li>SSDP and WS-Discovery answers are taken from any port, and the UPnP stack is named (<code>discovery</code>)</li>
-  <li>SeaweedFS 3.97–4.00 is asked one request at a time (<code>scan</code>)</li>
-  <li>E2guardian is asked one request at a time (<code>scan</code>)</li>
-  <li>The evidence names no signal that was not there (<code>fingerprint</code>)</li>
-  <li>A release the port tells is no longer "version not checked" (<code>httpplugin</code>)</li>
-  <li>An API server and an OpenSearch are no longer a kubelet (<code>cloudplugin</code>)</li>
-  <li>An OpenSearch that asks for a login is named, with its release (<code>datastoreplugin</code>)</li>
-  <li>VictoriaMetrics and Thanos are no longer a Prometheus (<code>datastoreplugin</code>)</li>
-  <li>MinIO and SeaweedFS are no longer Amazon Web Services (<code>wappalyzergen</code>)</li>
-  <li>PHP-CGI's argument injection is confirmed by its own output, under its own CVE (<code>httpplugin</code>)</li>
-  <li>An extension API server's release is no longer Kubernetes' (<code>controlplane</code>)</li>
-  <li>A login on HTTPS is no longer "over cleartext transport", nor another port's TLS its protection (<code>exposure</code>)</li>
-  <li>An FTP server has no CVEs of telnetd, a Munin node none of its master's (<code>cverulesgen</code>)</li>
+  <li>A throttling IRC server's TLS port is read whatever its other ports are (<code>irc</code>)</li>
+  <li>An FTP server of GNU Inetutils is no longer given the CVEs of its telnetd, a Munin node its master's, nor LuCI its applications' (<code>cve</code>)</li>
+  <li>A vulnerable dependency's finding is typed Vulnerable Version (<code>storage</code>)</li>
 </ul>
       <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.23" rel="noopener">Release page &amp; downloads →</a></p>
     </section>
