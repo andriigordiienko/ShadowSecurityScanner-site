@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-19T00:29:24+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.26",
+  "long": "ShadowSecurityScanner v1.9.26 is out.\n\nWhat's new:\n• The fourteenth zoo's products named, with the releases they tell and their CVEs\n• A service that stopped answering during the scan is a finding, with what it was sent\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.26",
+  "short": "ShadowSecurityScanner v1.9.26 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.26",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.26"
+}
