@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.26 (2026-12-18)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.27 (2026-12-20)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.26 (2026-12-18)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.27 (2026-12-20)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.26",
-      "datePublished": "2026-12-18",
+      "softwareVersion": "1.9.27",
+      "datePublished": "2026-12-20",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,50 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.26 · 2026-12-18 · 31 releases</p>
+      <p class="meta">Latest: v1.9.27 · 2026-12-20 · 32 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.27">
+      <h2>v1.9.27 <span class="meta">· 2026-12-20</span></h2>
+<h4>New</h4>
+<ul>
+  <li>Routers, switches, printers, cameras, NAS and VPN gateways are named by model and firmware, with the known flaws of the firmware they run</li>
+  <li>Company gateways and servers (Ivanti, Sophos, Cisco, Grandstream, Palo Alto Networks and others) are read by their own pages, with the CVEs of the release each one tells</li>
+  <li>CVE data for thousands more products: NVD and the CVE records read whole, the advisories of 488 open-source projects, and WordPress plugins and themes from every publisher's records</li>
+  <li>A CVE is checked against the host before it is reported: its operating system, the extensions a wiki runs, whether the port speaks TLS, HTTP/2 or HTTP/3 at all</li>
+  <li>Reports say each thing once, put what attackers already use first, and list what to fix first across all hosts</li>
+  <li>More than fifty widely used self-hosted products named, with the releases they tell</li>
+  <li>WordPress plugins a site does not name on its pages are found, with their releases</li>
+  <li>With an SSH login, the scan also reads the containers and applications a host runs beside its packages</li>
+  <li>End of support for a hundred more products and, with an SSH login, for the host's own system</li>
+  <li>The system of an appliance (FortiOS, Junos OS, Synology DSM and others) is shown as its host's</li>
+  <li>An OSGi console open without a login is found (Apache Felix Gogo)</li>
+  <li>The console version keeps its scans and serves the web interface (<code>sss</code>)</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>A product is no longer told the CVEs of a similarly named one, or of a release branch it is not on</li>
+  <li>Checks named after a CVE report the CVE of the product they find: a patched Metabase is no longer a confirmed Critical</li>
+  <li>CrateDB is no longer taken for Elasticsearch and PostgreSQL, nor Adminer for TWiki</li>
+  <li>A high exploit probability no longer raises a CVE the distribution has already fixed</li>
+  <li>Pages without encryption, missing headers and insecure cookies are graded by what they can cost</li>
+  <li>Advice names the last release known to be affected, not one that does not exist</li>
+  <li>Ports asked while a host was briefly off the network are asked again</li>
+  <li>CVE updates are downloaded compressed: 5 MB, 29 before, with nearly twice as many rules in them</li>
+  <li>A host with hundreds of silent ports no longer hides its web server from the web checks</li>
+  <li>A TLS version that a busy server left unanswered is asked again</li>
+  <li>The list of scans shows how many targets each has</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+  <li>A full port scan of most hosts from Windows takes under a minute, not ten to twenty: a closed port is recognised at once</li>
+  <li>Networks with firewalled machines are scanned faster: a test network of 240 hosts takes 18 minutes, 28 before</li>
+  <li>The first start takes half the memory (about 290 MB, up to 670 before), and later starts a little less</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.27" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.26">
       <h2>v1.9.26 <span class="meta">· 2026-12-18</span></h2>
 <h4>New</h4>

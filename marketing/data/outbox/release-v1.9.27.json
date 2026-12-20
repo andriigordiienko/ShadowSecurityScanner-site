@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-20T12:14:07+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.27",
+  "long": "ShadowSecurityScanner v1.9.27 is out.\n\nWhat's new:\n• Routers, switches, printers, cameras, NAS and VPN gateways are named by model and firmware, with the known flaws of the firmware they run\n• Company gateways and servers (Ivanti, Sophos, Cisco, Grandstream, Palo Alto Networks and others) are read by their own pages, with the CVEs of the release each one tells\n• CVE data for thousands more products: NVD and the CVE records read whole, the advisories of 488 open-source projects, and WordPress plugins and themes from every publisher's records\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.27",
+  "short": "ShadowSecurityScanner v1.9.27 is out — free vuln scanner with EPSS + CISA KEV prioritisation.",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.27",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.27"
+}

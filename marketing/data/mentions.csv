@@ -1,4 +1,5 @@
 date,id,source,kind,title,url
+2026-12-20,gh-7122462690,GitHub,brand,security(cicd): isolate CPP Python import path in flow-finish-gate.sh and lib/cicd/steps.py security checks,https://github.com/cooneycw/claude-power-pack/issues/2148
 2026-10-13,hn-50058585,HN,opportunity,comment on: The Unreasonable Effectiveness of Vex in NixOS,https://news.ycombinator.com/item?id=50058585
 2026-10-14,hn-50078258,HN,opportunity,"comment on: I posted to HN, and then my website was flooded with AI bot traffic",https://news.ycombinator.com/item?id=50078258
 2026-10-14,hn-50083255,HN,opportunity,"comment on: I posted to HN, and then my website was flooded with AI bot traffic",https://news.ycombinator.com/item?id=50083255
@@ -52,3 +53,4 @@ date,id,source,kind,title,url
 2026-11-15,se-security-287456,StackExchange/security,opportunity,What Are the Most Important Skills to Develop for CompTIA Security+ SY0-801?,https://security.stackexchange.com/q/287456
 2026-11-25,se-security-288481,StackExchange/security,opportunity,How should a small security team prioritize CVEs when CVSS scores don&#39;t reflect real-world exploitability?,https://security.stackexchange.com/q/286827
 2026-12-16,se-security-289523,StackExchange/security,opportunity,How can vulnerability matching be made reliable when correlating security advisories with hardware and firmware inventories?,https://security.stackexchange.com/q/289512
+2026-12-20,se-security-289534,StackExchange/security,opportunity,Validating web vulnerability scanner findings for Wordpress,https://security.stackexchange.com/q/287091
