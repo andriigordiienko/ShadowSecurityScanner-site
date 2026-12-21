@@ -163,5 +163,37 @@
       "Meta Platforms",
       "Linux"
     ]
+  },
+  "2026-w51": {
+    "count": 37,
+    "span": "Dec 14–20, 2026",
+    "title": "CISA KEV Dec 14–20, 2026: Mitel, Liferay, Apache (37 CVEs)",
+    "top": "CVE-2022-0342 (Zyxel Multiple Firewalls)",
+    "vendors": [
+      "Mitel",
+      "Liferay",
+      "Apache",
+      "Acronis",
+      "Apple",
+      "Veeam",
+      "Zyxel",
+      "Vercel",
+      "Grafana",
+      "Broadcom",
+      "Microsoft",
+      "Fortinet",
+      "ONLYOFFICE",
+      "Adobe",
+      "Argo Project",
+      "Claris",
+      "Cisco",
+      "Barracuda Networks",
+      "Ping Identity",
+      "Google",
+      "Drupal",
+      "ADOdb",
+      "SAP",
+      "F5"
+    ]
   }
 }

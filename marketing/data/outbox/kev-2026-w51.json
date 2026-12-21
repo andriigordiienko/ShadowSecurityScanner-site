@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-21T15:17:27+00:00",
+  "description": "37 vulnerabilities CISA added to KEV, Dec 14–20, 2026: Mitel, Liferay, Apache, Acronis and more, with EPSS, public exploits, ransomware use and due dates.",
+  "done": {},
+  "id": "kev-2026-w51",
+  "long": "CISA KEV weekly digest, Dec 14–20, 2026: 37 newly confirmed exploited vulnerabilities.\n\nFix first:\n• CVE-2022-0342 — Zyxel Multiple Firewalls, EPSS 100%\n• CVE-2025-29927 — Vercel Next.js, EPSS 100%\n• CVE-2025-4123 — Grafana, EPSS 99%\n• CVE-2026-123903 — Broadcom VMware vCenter Server, EPSS 86%\n• CVE-2026-145705 — Microsoft Windows, EPSS 81%\n…and 32 more.\n\nFull table with EPSS, public exploits, ransomware use and CISA due dates:",
+  "short": "CISA added 37 exploited vulns to KEV last week (Dec 14–20, 2026). Top risk: CVE-2022-0342 (Zyxel), CVE-2025-29927 (Vercel). EPSS, exploits and deadlines:",
+  "tags": [
+    "CISA",
+    "KEV",
+    "infosec",
+    "vulnerabilitymanagement"
+  ],
+  "title": "CISA KEV Dec 14–20, 2026: Mitel, Liferay, Apache (37 CVEs)",
+  "url": "https://shadowsecurityscanner.com/kev/2026-w51/"
+}
