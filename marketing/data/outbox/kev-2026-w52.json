@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-28T11:27:54+00:00",
+  "description": "6 vulnerabilities CISA added to KEV, Dec 21–27, 2026: Six Apart, Quantum, ServiceNow and more, with EPSS, public exploits, ransomware use and due dates.",
+  "done": {},
+  "id": "kev-2026-w52",
+  "long": "CISA KEV weekly digest, Dec 21–27, 2026: 6 newly confirmed exploited vulnerabilities.\n\nFix first:\n• CVE-2026-125615 — Six Apart Movable Type, EPSS 82%\n• CVE-2026-138442 — ServiceNow AI Platform, EPSS 3%\n• CVE-2026-145459 — Apple iOS and iPadOS, EPSS 2%\n• CVE-2026-156441 — Quantum CatDV, EPSS 2%\n• CVE-2026-144980 — Six Apart Movable Type, EPSS 1%\n…and 1 more.\n\nFull table with EPSS, public exploits, ransomware use and CISA due dates:",
+  "short": "CISA added 6 exploited vulns to KEV last week (Dec 21–27, 2026). Top risk: CVE-2026-125615 (Six Apart), CVE-2026-138442 (ServiceNow). EPSS, exploits and deadlines:",
+  "tags": [
+    "CISA",
+    "KEV",
+    "infosec",
+    "vulnerabilitymanagement"
+  ],
+  "title": "CISA KEV Dec 21–27, 2026: Six Apart, Quantum, Apple (6 CVEs)",
+  "url": "https://shadowsecurityscanner.com/kev/2026-w52/"
+}

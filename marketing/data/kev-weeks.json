@@ -195,5 +195,17 @@
       "SAP",
       "F5"
     ]
+  },
+  "2026-w52": {
+    "count": 6,
+    "span": "Dec 21–27, 2026",
+    "title": "CISA KEV Dec 21–27, 2026: Six Apart, Quantum, Apple (6 CVEs)",
+    "top": "CVE-2026-125615 (Six Apart Movable Type)",
+    "vendors": [
+      "Six Apart",
+      "Quantum",
+      "ServiceNow",
+      "Apple"
+    ]
   }
 }
