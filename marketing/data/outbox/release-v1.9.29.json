@@ -1,0 +1,17 @@
+{
+  "attempts": 0,
+  "created": "2026-12-30T23:37:42+00:00",
+  "description": "Free network vulnerability scanner that ranks findings by real-world exploitability (EPSS + CISA KEV). Desktop app for Windows, macOS and Linux; core components MIT-licensed. No cloud, no telemetry.",
+  "done": {},
+  "id": "release-v1.9.29",
+  "long": "ShadowSecurityScanner v1.9.29 is out.\n\nWhat's new:\n• A scan signs in with an SSH key, and to Windows\n• Office, browsers and some 130 desktop programs are read and held to their CVEs\n• With a login, network devices are read at their own command line: Cisco, Juniper, Fortinet, Palo Alto Networks, Arista, MikroTik and others\n\nFree network vulnerability scanner that ranks findings by real-world exploitability (FIRST.org EPSS + CISA KEV). Single desktop app for Windows, macOS and Linux — no cloud, no telemetry; core components MIT-licensed.\n\nFull changelog: https://shadowsecurityscanner.com/changelog/#v1.9.29",
+  "short": "ShadowSecurityScanner v1.9.29 is out — free vuln scanner with EPSS + CISA KEV prioritisation.\n\nNew: A scan signs in with an SSH key, and to Windows; Office, browsers and some 130 desktop programs are read and held to their CVEs",
+  "tags": [
+    "infosec",
+    "cybersecurity",
+    "pentesting",
+    "vulnerabilitymanagement"
+  ],
+  "title": "ShadowSecurityScanner v1.9.29",
+  "url": "https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.29"
+}

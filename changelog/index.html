@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>Changelog — ShadowSecurityScanner releases</title>
-  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.28 (2026-12-20)." />
+  <meta name="description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.29 (2026-12-30)." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Changelog — ShadowSecurityScanner releases" />
-  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.28 (2026-12-20)." />
+  <meta property="og:description" content="Release history of ShadowSecurityScanner, the free network vulnerability scanner. Latest: v1.9.29 (2026-12-30)." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/changelog/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,8 +28,8 @@
       "name": "ShadowSecurityScanner",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.9.28",
-      "datePublished": "2026-12-20",
+      "softwareVersion": "1.9.29",
+      "datePublished": "2026-12-30",
       "releaseNotes": "https://shadowsecurityscanner.com/changelog/",
       "offers": {
         "@type": "Offer",
@@ -77,11 +77,66 @@
     <div class="article-head">
       <span class="eyebrow">Changelog</span>
       <h1>ShadowSecurityScanner changelog</h1>
-      <p class="meta">Latest: v1.9.28 · 2026-12-20 · 33 releases</p>
+      <p class="meta">Latest: v1.9.29 · 2026-12-30 · 34 releases</p>
     </div>
     <p>Every release of the free network vulnerability scanner — new checks, fixes and
     performance work. Builds for Windows, macOS and Linux are attached to each release on
     <a href="https://github.com/safetylab/ShadowSecurityScanner/releases" rel="noopener">GitHub</a>.</p>
+    <section id="v1.9.29">
+      <h2>v1.9.29 <span class="meta">· 2026-12-30</span></h2>
+<h4>Breaking changes</h4>
+<ul>
+  <li>The interface speaks English alone: the Russian translation and the language setting are gone</li>
+  <li>The CSV of findings has more columns, in another order</li>
+</ul>
+<h4>New</h4>
+<ul>
+  <li>A scan signs in with an SSH key, and to Windows</li>
+  <li>Office, browsers and some 130 desktop programs are read and held to their CVEs</li>
+  <li>With a login, network devices are read at their own command line: Cisco, Juniper, Fortinet, Palo Alto Networks, Arista, MikroTik and others</li>
+  <li>Logins are set in the scan wizard, in schedules and templates, and on the command line of <code>sss</code>. Windows is read over WinRM, or over file sharing where that is off; a password mistyped for a domain does not lock the account</li>
+  <li>With a login, a Windows host also tells its missing updates and the settings that help an attacker</li>
+  <li>With a login, a Mac tells its missing updates, its protection settings, its programs and its Homebrew packages</li>
+  <li>With a login, appliances are read by their maker's release: VMware, TrueNAS, pfSense, OPNsense, UniFi, and QNAP and Synology with their applications</li>
+  <li>With a login, SUSE, openSUSE, Oracle Linux, Amazon Linux, CentOS and their kin are checked for missing updates too, and the updates a host is not entitled to are told apart (Ubuntu Pro, SUSE LTSS)</li>
+  <li>CVE data comes from the makers' own records where NVD has not analysed them, NetScaler's 39 flaws of November and December among them: half as many rules again as in 1.9.28</li>
+  <li>Cisco IOS, NX-OS, ISE and Unified CM, Check Point, BIG-IP by its modules, FreeBSD, NetApp ONTAP, Samba and OpenResty are held to the very releases their makers name</li>
+  <li>The advice to upgrade also names the best release of the line a host is on, how much it clears and what it leaves open</li>
+  <li>A website behind a load balancer that ends its TLS is examined as its visitors see it, and one that turns scanners away is asked as a browser</li>
+  <li>What a file server gives to anyone is told: shares that open without a login, those that can be written to, and the list of users; and whether the fix for EternalBlue (MS17-010) is installed</li>
+  <li>Also told: IKE Aggressive Mode and weak key exchanges of VPN gateways, every host key of an SSH server, TLS without encryption or a certificate, and OPC UA servers that offer withdrawn security policies</li>
+  <li>The ports to scan are one list: <code>22, 80, 8000-8100</code></li>
+  <li>Findings and targets are exported to a CSV that opens in Excel, from the desktop app too, and past 10,000 rows</li>
+  <li>A scan tells who started it, which groups it covers, and why a check or a host was skipped</li>
+</ul>
+<h4>Fixes</h4>
+<ul>
+  <li>The web checks only read: 33 requests that could make a server do something are no longer sent</li>
+  <li>A passive scan signs in to nothing</li>
+  <li>A scan's own database login is no longer sent to a server that would get it in the clear, nor reported as a default password</li>
+  <li>A website added by its name is examined under that name, not as whatever its server shows for its address</li>
+  <li>A website that limits its visitors is examined at its own pace; before, most of its checks went unanswered and the report did not say so</li>
+  <li>A scan left without a network or DNS says so; before, it ended clean and showed every host offline</li>
+  <li>A finding is "Resolved" only where the scan asked again and got an answer</li>
+  <li>Patched Cisco, Red Hat, Windows 11, Jenkins, NetScaler and WordPress no longer get CVEs they have fixed; unpatched SQL Server, OpenSSH, Next.js and Intel AMT get theirs</li>
+  <li>A page that mentions a product is not taken for the product, nor a port that answers anything for a service</li>
+  <li>A database, mail or FTP server that is slow to greet, for want of a working DNS, is no longer read as a silent port</li>
+  <li>A DNS server or domain controller added by its address is checked for open zone transfers and user names</li>
+  <li>Every web check goes through the scan's proxy</li>
+  <li>Saved passwords, proxies and webhooks are not lost when their key cannot be read once</li>
+  <li>Schedules made with the default profile run, and catalog packs imported by hand are accepted</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+  <li>A Windows domain controller is scanned in 20 seconds, 152 before: a port that answers nothing is no longer asked by every check</li>
+</ul>
+<h4>Good to know</h4>
+<ul>
+  <li>Quick Scan looks for more kinds of open services and takes a little longer, and a website that limits its visitors can take up to 15 minutes a port</li>
+  <li>The scanner gives its own name to the websites it checks, and their logs show it</li>
+</ul>
+      <p><a href="https://github.com/safetylab/ShadowSecurityScanner/releases/tag/v1.9.29" rel="noopener">Release page &amp; downloads →</a></p>
+    </section>
     <section id="v1.9.28">
       <h2>v1.9.28 <span class="meta">· 2026-12-20</span></h2>
 <h4>Fixes</h4>
