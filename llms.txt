@@ -56,7 +56,7 @@ For authorized security testing only — users should scan only systems they own
 
 ## Guides & comparisons
 
-- [Free Nessus alternatives](https://shadowsecurityscanner.com/nessus-alternative/) — free and paid scanners compared on license, price, limits and platforms.
+- [Free and open-source Nessus alternatives](https://shadowsecurityscanner.com/nessus-alternative/) — free and paid scanners compared on license, price, limits and platforms.
 - [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IPs, non-commercial use, 30-day license, no reports) and the paid editions.
 - [Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — head-to-head comparison, plus where ShadowSecurityScanner fits.
 - [OpenVAS alternative](https://shadowsecurityscanner.com/openvas-alternative/) — when the Greenbone server stack is more than you need.
