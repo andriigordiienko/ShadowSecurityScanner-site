@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>Open-Source VAPT Tools (2026): A Free Kit for Each Phase</title>
-  <meta name="description" content="Free and open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline." />
+  <title>Open-Source VAPT Tools (2027): A Free Kit for Each Phase</title>
+  <meta name="description" content="Open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/guides/vapt-tools/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Open-Source VAPT Tools (2026): A Free Kit for Each Phase" />
-  <meta property="og:description" content="Free and open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline." />
+  <meta property="og:title" content="Open-Source VAPT Tools (2027): A Free Kit for Each Phase" />
+  <meta property="og:description" content="Open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/guides/vapt-tools/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,7 @@
     {
       "@type": "TechArticle",
       "headline": "Open-source VAPT tools: a free kit for each phase",
-      "description": "Free and open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline.",
+      "description": "Open-source VAPT tools by phase: discovery, vulnerability assessment, penetration testing and reporting, with licenses, a workflow and a report outline.",
       "author": {
         "@type": "Person",
         "name": "Andrii Gordiienko",
@@ -130,10 +130,10 @@
     <div class="article-head">
       <span class="eyebrow">Guide</span>
       <h1>Open-source VAPT tools: a free kit for each phase</h1>
-      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Licenses and releases checked in each project&#x27;s repository on December 8, 2026</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Licenses and releases checked in each project&#x27;s repository on December 31, 2026</p>
     </div>
 <p><strong>VAPT (vulnerability assessment and penetration testing) needs a different tool at each step, and open-source tools cover every one.</strong> A typical free kit: Nmap to map the scope, OpenVAS or Nuclei to find known vulnerabilities, ZAP for web applications, Metasploit Framework and sqlmap to prove what can be exploited, and Dradis Community Edition or PwnDoc to write the report. The assessment finds and ranks weaknesses across the whole scope; the penetration test tries to exploit the ones that matter. Below are the tools by phase with their licenses, a free VAPT workflow, and what the report should contain.</p>
-<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. It is free but not open source, so it is listed separately from the open-source tools. Licenses and releases were checked in each project's repository on December 8, 2026; the <a href="#sources">sources</a> are listed at the end.</p></div>
+<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. It is free but not open source, so it is listed separately from the open-source tools. Licenses and releases were checked in each project's repository on December 31, 2026; the <a href="#sources">sources</a> are listed at the end.</p></div>
 <div class="callout"><p><strong>⚠️ Authorization:</strong> test only systems you own or have written permission to assess, within the agreed scope and time.</p></div>
 <h2 id="phases">The phases of a VAPT engagement</h2>
 <p>NIST SP 800-115, the US government's technical guide to security testing and assessment, splits a penetration test into four phases: planning, discovery, attack and reporting. Its discovery phase has two parts, information gathering and scanning, then vulnerability analysis: "comparing the services, applications, and operating systems of scanned hosts against vulnerability databases". That analysis is the VA in VAPT. For web applications, the OWASP Web Security Testing Guide (WSTG) lists what to test. In practice an engagement runs in six steps:</p>
@@ -178,7 +178,7 @@
 
 <h2 id="free-not-open-source">Free, but not open source</h2>
 <ul>
-<li><strong>ShadowSecurityScanner</strong> (by the publisher of this site): a free desktop app for Windows, macOS and Linux that covers discovery and the network assessment. It finds hosts without administrator rights, fingerprints services, matches versions against known CVEs, runs active network and web checks and, with SSH credentials, audits missing patches. Findings are ranked KEV, then public exploit, then EPSS, then CVSS, and reports export as PDF, HTML, Markdown, SARIF, XML and CSV. Not open source; its core components are MIT-licensed.</li>
+<li><strong>ShadowSecurityScanner</strong> (by the publisher of this site): a free desktop app for Windows, macOS and Linux that covers discovery and the network assessment. It finds hosts without administrator rights, fingerprints services, matches versions against known CVEs, runs active network and web checks and, with a login, reports missing updates of Linux and macOS over SSH and of Windows over WinRM, file sharing or SSH. Findings are ranked KEV, then public exploit, then EPSS, then CVSS, and reports export as PDF, HTML, Markdown, SARIF, XML and CSV. Not open source; its core components are MIT-licensed.</li>
 <li><strong>Burp Suite Community Edition:</strong> PortSwigger's free edition, with the intercepting proxy, Repeater and other manual tools. The automated scanner is in the paid editions.</li>
 <li><strong>Nessus Essentials:</strong> free for 5 IP addresses and non-commercial use, on a 30-day license with no reports or exports. See <a href="../../nessus-free/">Is Nessus free?</a></li>
 <li><strong>SysReptor:</strong> a pentest reporting platform whose free edition is published under the SysReptor Community License, a source-available license rather than an open-source one; paid editions are sold on its website.</li>
@@ -275,7 +275,7 @@
       <li><a href="../../guides/credentialed-vs-non-credentialed-scan/">Credentialed vs non-credentialed scans</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Licenses and latest releases were checked on December 8, 2026 in each project&#x27;s repository, and the phases against NIST SP 800-115 (September 2008). Licenses and maintenance status change, so check a tool&#x27;s repository before you rely on it. Product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Licenses and latest releases were checked on December 31, 2026 in each project&#x27;s repository, and the phases against NIST SP 800-115 (September 2008). Licenses and maintenance status change, so check a tool&#x27;s repository before you rely on it. Product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">

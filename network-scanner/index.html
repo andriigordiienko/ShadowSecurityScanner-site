@@ -88,7 +88,7 @@
           "name": "Is there a free port scanner for Windows and Mac?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Nmap and Angry IP Scanner scan ports on Windows, macOS and Linux, and Famatech's Advanced Port Scanner is free for Windows. ShadowSecurityScanner runs a TCP connect scan of about 1,400 well-known ports, or ports 1–65535, without administrator rights."
+            "text": "Yes. Nmap and Angry IP Scanner scan ports on Windows, macOS and Linux, and Famatech's Advanced Port Scanner is free for Windows. ShadowSecurityScanner runs a TCP connect scan of about 2,200 well-known ports, or ports 1–65535, without administrator rights."
           }
         }
       ]
@@ -141,7 +141,7 @@
 <h3>Devices</h3>
 <p>It races TCP connections to common ports to see which hosts are up, which needs no administrator or root rights. On the local network it also reads the computer's ARP table (IPv4), so a device that answers no probe is still listed. Read-only mDNS, SSDP/UPnP, WS-Discovery and NetBIOS queries add what devices say about themselves: names, services, manufacturer and model, workgroup, and the MAC address a host discloses. With SNMP, the agent's sysObjectID names the vendor. It does not look up MAC-address vendors or read DHCP leases.</p>
 <h3 id="port-scanner">Open ports: a port scanner for Windows, Mac and Linux</h3>
-<p>A TCP connect scan with banner grabbing covers about 1,400 well-known ports in Quick and Complete scans, and ports 1–65535 in a Full Scan. Each open port is listed with its banner. Detectors follow the banner rather than the port number, so a web server on port 20080 or Redis on a non-standard port is still examined. Products and versions are fingerprinted, and the operating system is guessed from service banners. UDP is probed only for specific services, such as IKE, IPMI and NAT-PMP.</p>
+<p>A TCP connect scan with banner grabbing covers about 2,200 well-known ports in Quick and Complete scans, and ports 1–65535 in a Full Scan. Each open port is listed with its banner. Detectors follow the banner rather than the port number, so a web server on port 20080 or Redis on a non-standard port is still examined. Products and versions are fingerprinted, and the operating system is guessed from service banners and from how the host answers TCP connections. UDP is probed only for specific services, such as IKE, IPMI and NAT-PMP.</p>
 <h3>Vulnerabilities</h3>
 <p>Fingerprinted versions are matched against known CVEs, and more than 100 protocol plugins look for problems such as camera streams reachable without authentication, databases without authentication, VNC without authentication, SMB signing not required, Telnet and exposed Docker APIs. Every finding carries its EPSS exploit probability and CISA KEV status. Denial-of-service tests are excluded.</p>
 <h3>Results</h3>
@@ -152,7 +152,7 @@
   <table class="cmp">
     <thead><tr><th scope="col">Tool</th><th scope="col">Platforms</th><th scope="col">License and price</th><th scope="col">Finds devices</th><th scope="col">Port scan</th><th scope="col">Vulnerability checks</th><th scope="col">Export</th></tr></thead>
     <tbody>
-      <tr><th scope="row">ShadowSecurityScanner</th><td>Windows 10 and 11, macOS 13.3+ on Apple Silicon, Linux</td><td>Free to use; not open source</td><td>TCP probes, ARP table, mDNS, SSDP, WS-Discovery, NetBIOS</td><td>TCP connect: about 1,400 ports, or 1–65535</td><td>Yes: CVE matching and protocol checks, ranked by EPSS and KEV</td><td>PDF, HTML, Markdown, SARIF, XML, CSV</td></tr>
+      <tr><th scope="row">ShadowSecurityScanner</th><td>Windows 10 and 11, macOS 13.3+ on Apple Silicon, Linux</td><td>Free to use; not open source</td><td>TCP probes, ARP table, mDNS, SSDP, WS-Discovery, NetBIOS</td><td>TCP connect: about 2,200 ports, or 1–65535</td><td>Yes: CVE matching and protocol checks, ranked by EPSS and KEV</td><td>PDF, HTML, Markdown, SARIF, XML, CSV</td></tr>
       <tr><th scope="row">Angry IP Scanner 3.12.2</th><td>Windows, macOS 11+, Linux</td><td>GPL-2.0; free</td><td>Ping sweep, hostnames, MAC address and vendor, NetBIOS</td><td>Yes, optional</td><td>No</td><td>CSV, TXT, XML, IP-Port list</td></tr>
       <tr><th scope="row">Advanced IP Scanner 2.5</th><td>Windows 11, 10, 8, 7</td><td>Free (Famatech)</td><td>IP and MAC addresses, shared folders</td><td>Checks the resources you select; Famatech's separate Advanced Port Scanner finds open ports</td><td>No</td><td>CSV, XML, HTML</td></tr>
       <tr><th scope="row">Fing Desktop</th><td>Windows, macOS</td><td>Free for personal use (3 scans a day); Premium $8.99 a month or $79.99 a year</td><td>Device recognition</td><td>Open ports finder, basic in the free plan</td><td>Router vulnerability checks on paid plans</td><td>Data export</td></tr>
@@ -259,7 +259,7 @@
       </details>
       <details>
         <summary>Is there a free port scanner for Windows and Mac?</summary>
-        <p>Yes. Nmap and Angry IP Scanner scan ports on Windows, macOS and Linux, and Famatech&#x27;s Advanced Port Scanner is free for Windows. ShadowSecurityScanner runs a TCP connect scan of about 1,400 well-known ports, or ports 1–65535, without administrator rights.</p>
+        <p>Yes. Nmap and Angry IP Scanner scan ports on Windows, macOS and Linux, and Famatech&#x27;s Advanced Port Scanner is free for Windows. ShadowSecurityScanner runs a TCP connect scan of about 2,200 well-known ports, or ports 1–65535, without administrator rights.</p>
       </details>
     </div>
 
@@ -273,7 +273,7 @@
     <ul>
       <li><a href="../macos-vulnerability-scanner/">Free vulnerability scanner for Mac</a></li>
       <li><a href="../windows-vulnerability-scanner/">Windows vulnerability scanner</a></li>
-      <li><a href="../shadow-it-scanner/">Find unknown and rogue devices on your network</a></li>
+      <li><a href="../shadow-it-scanner/">Rogue device detection: find unknown devices on your network</a></li>
       <li><a href="../home-network-vulnerability-scanner/">Free home network vulnerability scanner</a></li>
       <li><a href="../nessus-vs-nmap/">Nessus vs Nmap</a></li>
       <li><a href="../free-vulnerability-scanner/">Best free vulnerability scanners</a></li>

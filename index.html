@@ -69,7 +69,7 @@
         "downloadUrl": "https://github.com/safetylab/ShadowSecurityScanner/releases",
         "installUrl": "https://github.com/safetylab/ShadowSecurityScanner/releases/latest",
         "softwareVersion": "1.9.29",
-        "fileSize": "24MB",
+        "fileSize": "60MB",
         "image": "https://shadowsecurityscanner.com/assets/og-image.png",
         "screenshot": "https://shadowsecurityscanner.com/assets/og-image.png",
         "isAccessibleForFree": true,
@@ -82,7 +82,8 @@
           "EPSS & CISA KEV exploit-aware vulnerability prioritization",
           "Active web/CGI penetration testing probes with soft-404 calibration",
           "Scan diffing: new / regressed / resolved findings between scans",
-          "Credentialed patch audit over SSH (Debian, Ubuntu, RHEL, AlmaLinux, Rocky Linux; Windows builds against Microsoft security updates)",
+          "Credentialed checks without an agent: missing updates of Linux and macOS over SSH, and of Windows over WinRM, file sharing or SSH",
+          "Console version (sss) for scripts and CI, with exit codes by severity",
           "Compliance mapping in reports: PCI DSS 4.0, CIS Controls v8 and NIST SP 800-53 (indicative)",
           "Passive scan mode without active probing",
           "Audit catalog of CVEs and security checks, updated with signed feed packs",
@@ -135,7 +136,7 @@
           {
             "@type": "Question",
             "name": "Does ShadowSecurityScanner support authenticated (credentialed) scans?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Given SSH credentials, it signs in, runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows 10, 11 and Windows Server hosts that run Microsoft's OpenSSH Server, it reads the build and revision from the registry and lists the missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It signs in to Linux and macOS over SSH, with a key or a password, and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. It runs only commands that read, installs nothing, and reports the security updates each host is missing, with their CVEs. Database, SNMP and application logins are supported for the checks that need them." }
           },
           {
             "@type": "Question",
@@ -281,7 +282,7 @@
     <div class="stat"><div class="stat-n">Catalog</div><div class="stat-l">CVEs &amp; audit checks</div></div>
     <div class="stat"><div class="stat-n">Active</div><div class="stat-l">web probes</div></div>
     <div class="stat"><div class="stat-n">EPSS + KEV</div><div class="stat-l">exploit-aware ranking</div></div>
-    <div class="stat"><div class="stat-n">5</div><div class="stat-l">report formats</div></div>
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">report formats</div></div>
     <div class="stat"><div class="stat-n">Signed</div><div class="stat-l">catalog updates</div></div>
   </section>
 
@@ -424,8 +425,8 @@
       </article>
       <article class="card">
         <div class="card-ic">🔑</div>
-        <h3>Credentialed patch audit</h3>
-        <p>With SSH credentials it reads installed packages and reports missing security advisories on <strong>Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux</strong>, and Windows builds against Microsoft's updates. One read-only command; nothing changes on the host.</p>
+        <h3>Missing updates, with a login</h3>
+        <p>Give it a login and it reports the security updates a host is missing: <a href="linux-vulnerability-scanner/">Linux</a> and <a href="macos-vulnerability-scanner/#mac-login">macOS</a> over SSH, <a href="windows-vulnerability-scanner/">Windows</a> over WinRM, file sharing or SSH. It only reads; nothing is installed or changed on the host.</p>
       </article>
       <article class="card">
         <div class="card-ic">📋</div>
@@ -652,7 +653,7 @@
           ShadowSecurityScanner is its <strong>clean-room successor</strong>: the same mission, rebuilt
           from scratch in Go and React as a free, cross-platform desktop app with MIT-licensed open-source components. The legacy audit
           corpus carries forward — its checks were re-derived into today's catalog and enriched with
-          modern signals like EPSS and CISA KEV.
+          modern signals like EPSS and CISA KEV. <a href="about/#history">The history, with dates →</a>
         </p>
       </div>
       <div class="split-shot">
@@ -663,7 +664,7 @@
               <div class="lm"><b>2000s</b><span>Windows-native, ActiveX-extensible scanner with a daily-updated audit base</span></div>
               <div class="lm"><b>5,000+</b><span>audits — the corpus re-derived into today's catalog</span></div>
               <div class="lm"><b>20+</b><span>protocols audited, incl. proxy &amp; LDAP servers</span></div>
-              <div class="lm"><b>HTML·XML</b><span>·PDF·RTF·CHM reports — now PDF·HTML·SARIF·XML·CSV</span></div>
+              <div class="lm"><b>HTML·XML</b><span>·PDF·RTF·CHM reports — now PDF·HTML·SARIF·XML·CSV·MD</span></div>
               <div class="lm"><b>Today</b><span>free · cross-platform · exploit-aware</span></div>
             </div>
           </div>
@@ -688,7 +689,7 @@
         <ul class="dl-req">
           <li>Windows 10/11 · <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/ShadowSecurityScanner-windows-arm64.exe">ARM64 build</a></li>
           <li>WebView2 runtime — preinstalled on Win 11 &amp; current Win 10</li>
-          <li>~24 MB · no admin rights needed</li>
+          <li>~60 MB · no admin rights needed</li>
         </ul>
       </div>
       <div class="dl-card">
@@ -697,8 +698,8 @@
         <a class="btn btn-primary btn-block" href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/ShadowSecurityScanner-macos-arm64.dmg">Download for macOS (Apple Silicon)</a>
         <ul class="dl-req">
           <li>macOS 13.3 or later · Apple Silicon (arm64)</li>
-          <li>First launch: right-click → Open</li>
-          <li>~18 MB · single bundle</li>
+          <li>Signed and notarized by Apple</li>
+          <li>~45 MB · single bundle</li>
         </ul>
       </div>
       <div class="dl-card">
@@ -712,7 +713,7 @@
         </ul>
       </div>
     </div>
-    <p class="note">All builds are published on the <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest">GitHub Releases page</a>.</p>
+    <p class="note">All builds are published on the <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/latest">GitHub Releases page</a>. For scripts and CI there is a <a href="download/#console">console version</a>, <code>sss</code>.</p>
   </section>
 
   <!-- ───────────────────────── FAQ ───────────────────────── -->
@@ -729,7 +730,7 @@
       </details>
       <details>
         <summary>Does it support authenticated (credentialed) scans?</summary>
-        <p>Yes. Given SSH credentials, it signs in, runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows 10, 11 and Windows Server hosts that run Microsoft's OpenSSH Server, it reads the build and revision from the registry and lists the missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.</p>
+        <p>Yes. It signs in to Linux and macOS over SSH, with a key or a password, and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. It runs only commands that read, installs nothing, and reports the security updates each host is missing, with their CVEs. Database, SNMP and application logins are supported for the checks that need them.</p>
       </details>
       <details>
         <summary>How do I run a vulnerability scan or penetration test?</summary>

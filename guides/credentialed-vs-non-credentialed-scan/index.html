@@ -180,7 +180,7 @@
     <div class="article-head">
       <span class="eyebrow">Guide</span>
       <h1>Credentialed vs non-credentialed scans</h1>
-      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Checked against PCI DSS v4.0.1, CIS Controls v8.1 and Tenable&#x27;s documentation on December 7, 2026</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Checked against PCI DSS v4.0.1, CIS Controls v8.1 and Tenable&#x27;s documentation on December 7, 2026 · ShadowSecurityScanner as of version 1.9.29</p>
     </div>
 <p><strong>A credentialed scan signs in to each host; a non-credentialed scan only probes it over the network.</strong> A credentialed scan, also called an authenticated scan, reads what is installed: packages, patch levels and local settings. A non-credentialed (unauthenticated) scan sees what an outsider sees: open ports, service banners and responses. You need both. PCI DSS v4.0.1 requirement 11.3.1.2, mandatory after March 31, 2025, calls for authenticated internal scans, and CIS Controls v8.1 safeguard 7.5 says to "conduct both authenticated and unauthenticated scans".</p>
 <div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. Nessus is described from Tenable's documentation, checked on December 7, 2026.</p></div>
@@ -245,8 +245,8 @@
 <p>PCI DSS's guidance for 11.3.1.2 says the credentials used for these scans "should be considered highly privileged" and should be protected under its access-control requirements. In practice:</p>
 <ul>
   <li><strong>Use a dedicated account</strong> that exists only for scanning, never a person's own administrator account. Tenable's Linux guide also asks for an account dedicated to the scanner.</li>
-  <li><strong>Grant only the privileges the checks need.</strong> Reading Linux package versions needs no root; configuration audits do. Decide per check.</li>
-  <li><strong>Prefer key-based SSH where your scanner supports it.</strong> Tenable recommends SSH keys over passwords for Nessus and says the private key should stay on the scanner; with keys, the account can have no usable password at all. ShadowSecurityScanner does not support SSH keys yet: it signs in with a password or a keyboard-interactive login, so give its account a long, unique password used nowhere else.</li>
+  <li><strong>Grant only the privileges the checks need.</strong> Reading Linux package versions needs no root; configuration audits do. On Windows, a check over WinRM can work with an account in the Remote Management Users group instead of an administrator. Decide per check.</li>
+  <li><strong>Prefer key-based SSH where your scanner supports it.</strong> Tenable recommends SSH keys over passwords for Nessus and says the private key should stay on the scanner; with keys, the account can have no usable password at all. ShadowSecurityScanner signs in with a key or a password, and can pin a login to the host keys it may be sent to.</li>
   <li><strong>Limit where the account can sign in from.</strong> OpenSSH's AllowUsers setting accepts user@host patterns, including CIDR ranges, so the scan account can be tied to the scanner's address. Once AllowUsers is set, only the users it lists can log in, so list your other accounts too. On Windows Server 2025, Microsoft documents the OpenSSH Users group for allowing or restricting who can use OpenSSH.</li>
   <li><strong>Keep the credential only in the scanner</strong> and limit who can run scans with it. If the account can log in interactively, PCI DSS requires managing it under requirement 8.2.2.</li>
   <li><strong>Check every scan for failed logins</strong>, and rotate or disable the credential when it is no longer needed.</li>
@@ -256,21 +256,22 @@
 <ol>
   <li><strong>Confirm authorization and scope.</strong> Get written permission for every host you will sign in to, and list them.</li>
   <li><strong>Create a dedicated scan account on each host.</strong> Use it for scanning only. On Linux, an ordinary account without sudo is enough to read package versions; on Windows, give it what your scanner's documentation requires and no more.</li>
-  <li><strong>Open the access path the scanner uses.</strong> For SSH-based checks, run an SSH server and allow port 22 from the scanner. Microsoft's OpenSSH Server is an optional feature on Windows 10 (build 1809 or later), Windows 11 and Windows Server 2019 or later, and it is installed by default from Windows Server 2025. Nessus-style Windows checks need SMB, WMI, the Remote Registry service and the administrative shares instead.</li>
+  <li><strong>Open the access path the scanner uses.</strong> For SSH-based checks, run an SSH server and allow port 22 from the scanner. Microsoft's OpenSSH Server is an optional feature on Windows 10 (build 1809 or later), Windows 11 and Windows Server 2019 or later, and it is installed by default from Windows Server 2025. For checks over WinRM, remoting is on by default on Windows Server and off on Windows 10 and 11. Nessus-style Windows checks need SMB, WMI, the Remote Registry service and the administrative shares instead.</li>
   <li><strong>Lock the account down.</strong> Use the strongest sign-in method your scanner supports, restrict logins to the scanner's address, and store the credential only in the scanner.</li>
   <li><strong>Run the scan and confirm the logins worked.</strong> Look for hosts that were checked from outside only or that report credential failures, and fix those before you trust the results.</li>
   <li><strong>Fix, rescan and review the account.</strong> Work through the findings in priority order, rescan to confirm the fixes, and rotate or disable the credential when it is no longer needed.</li>
 </ol>
 
 <h2 id="shadowsecurityscanner">How ShadowSecurityScanner does it</h2>
-<p>ShadowSecurityScanner runs its network checks on every host and adds a credentialed patch audit when you give the scan an SSH login. The patch audit signs in over SSH only, and the machine running the scan needs no administrator rights for any part of the scan.</p>
+<p>ShadowSecurityScanner runs its network checks on every host and adds a credentialed check when you give the scan a login. It installs nothing on the targets, the commands it runs only read, and the machine running the scan needs no administrator rights for any part of it. As of version 1.9.29:</p>
 <ul>
-  <li><strong>Linux:</strong> one read-only command, with no agent and no root, then a comparison with the distribution's security advisories. It reports the advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. More on the <a href="../../linux-vulnerability-scanner/">Linux vulnerability scanner</a> page.</li>
-  <li><strong>Windows:</strong> on any Windows host running Microsoft's OpenSSH Server (Windows 10 21H2 and 22H2, Windows 11 22H2 through 26H1, and Windows Server 2012 R2, 2016, 2019, 2022 and 2025), it reads the build, revision and product name with one read-only <code>reg query</code>, compares the revision with Microsoft's security updates for that servicing line and reports one finding per missing update, with the CVEs it fixes. More on the <a href="../../windows-vulnerability-scanner/">Windows vulnerability scanner</a> page.</li>
+  <li><strong>Linux:</strong> an SSH login with a key or a password, no root. The scanner compares the installed packages with the distribution's own security advisories and reports the ones the host lacks, on Debian, Ubuntu, RHEL, AlmaLinux, Rocky Linux, CentOS Linux, Oracle Linux, Amazon Linux, SUSE and openSUSE. More on the <a href="../../linux-vulnerability-scanner/">Linux vulnerability scanner</a> page.</li>
+  <li><strong>Windows:</strong> a Windows login over WinRM, where an account in the Remote Management Users group is enough; over file sharing (SMB) where WinRM is off; or over SSH where Microsoft's OpenSSH Server runs. It reports one finding per missing security update of Windows 10, 11 and Windows Server 2012 R2 to 2025, outdated Microsoft Office and desktop programs, and settings that help an attacker. More on the <a href="../../windows-vulnerability-scanner/">Windows vulnerability scanner</a> page.</li>
+  <li><strong>macOS:</strong> an SSH login with Remote Login turned on. It reports missing macOS updates, protection settings that are off, and programs with known vulnerabilities. More on the <a href="../../macos-vulnerability-scanner/#mac-login">Mac scanner</a> page.</li>
   <li><strong>Without a login:</strong> it still reads the Windows version from the SMB2 NTLM challenge, checks whether SMB accepts anonymous sessions or does not require signing, and fingerprints the services it finds.</li>
-  <li><strong>When a login fails:</strong> the host is reported as "checked from outside only", so a failed login does not look like a clean host.</li>
+  <li><strong>When a login fails:</strong> the host is reported as "checked from outside only", so a failed login does not look like a clean host. Until a host has accepted a Windows password, the scan tries it on one host at a time and stops after two refusals, so a typing error should not lock the account.</li>
 </ul>
-<p>It never logs in over SMB, WMI or WinRM; on Windows it uses Microsoft's OpenSSH Server instead. There is no credentialed patch audit for macOS hosts. Database, SNMP and application logins are supported for the checks that need them. Missing updates appear in the report's patch status section and are ranked by CISA KEV and EPSS like every other finding.</p>
+<p>Database, SNMP and application logins are supported for the checks that need them. Missing updates appear in the report's patch status section and are ranked by CISA KEV and EPSS like every other finding.</p>
 
     <h2 id="sources">Sources</h2>
     <ul>
@@ -316,8 +317,8 @@
     </div>
 
     <div class="cta-band">
-      <h2 style="margin-top:0">Add an SSH login to your next scan</h2>
-      <p>Free desktop scanner for Windows, macOS and Linux. Finds missing updates on Linux and Windows hosts, with no agent to install.</p>
+      <h2 style="margin-top:0">Add a login to your next scan</h2>
+      <p>Free desktop scanner for Windows, macOS and Linux. Finds missing updates on Linux, Windows and macOS hosts, with no agent to install.</p>
       <a class="btn btn-primary btn-lg" href="../../download/">Download ShadowSecurityScanner</a>
     </div>
 
