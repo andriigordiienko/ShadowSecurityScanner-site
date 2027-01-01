@@ -243,6 +243,7 @@ def page(*, path: str, title: str, description: str, body: str, breadcrumbs: lis
     <nav class="foot-nav">
       <a href="{up}">Home</a>
       <a href="{up}guides/">Guides</a>
+      <a href="{up}demo/">Demo</a>
       <a href="{up}kev/">KEV digest</a>
       <a href="{up}changelog/">Changelog</a>
       <a href="{up}about/">About</a>

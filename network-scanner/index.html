@@ -142,6 +142,11 @@
 <p>It races TCP connections to common ports to see which hosts are up, which needs no administrator or root rights. On the local network it also reads the computer's ARP table (IPv4), so a device that answers no probe is still listed. Read-only mDNS, SSDP/UPnP, WS-Discovery and NetBIOS queries add what devices say about themselves: names, services, manufacturer and model, workgroup, and the MAC address a host discloses. With SNMP, the agent's sysObjectID names the vendor. It does not look up MAC-address vendors or read DHCP leases.</p>
 <h3 id="port-scanner">Open ports: a port scanner for Windows, Mac and Linux</h3>
 <p>A TCP connect scan with banner grabbing covers about 2,200 well-known ports in Quick and Complete scans, and ports 1–65535 in a Full Scan. Each open port is listed with its banner. Detectors follow the banner rather than the port number, so a web server on port 20080 or Redis on a non-standard port is still examined. Products and versions are fingerprinted, and the operating system is guessed from service banners and from how the host answers TCP connections. UDP is probed only for specific services, such as IKE, IPMI and NAT-PMP.</p>
+    <figure class="shot-card">
+      <a href="../assets/screens/ports.webp"><img src="../assets/screens/ports.webp" srcset="../assets/screens/ports-760.webp 760w, ../assets/screens/ports.webp 1600w" sizes="(max-width: 760px) 92vw, 720px" width="1600" height="1000" loading="lazy" decoding="async" alt="Scan page of ShadowSecurityScanner: open ports and services per host, findings per port, and the live log"></a>
+      <figcaption>Open ports and services of a lab network of 11 hosts, with the findings behind each port. <a href="../demo/">Watch the scan in a 56-second demo</a>.</figcaption>
+    </figure>
+
 <h3>Vulnerabilities</h3>
 <p>Fingerprinted versions are matched against known CVEs, and more than 100 protocol plugins look for problems such as camera streams reachable without authentication, databases without authentication, VNC without authentication, SMB signing not required, Telnet and exposed Docker APIs. Every finding carries its EPSS exploit probability and CISA KEV status. Denial-of-service tests are excluded.</p>
 <h3>Results</h3>
@@ -288,6 +293,7 @@
     <nav class="foot-nav">
       <a href="../">Home</a>
       <a href="../guides/">Guides</a>
+      <a href="../demo/">Demo</a>
       <a href="../kev/">KEV digest</a>
       <a href="../changelog/">Changelog</a>
       <a href="../about/">About</a>
@@ -314,7 +320,7 @@
       <a href="../network-scanner/">Network scanner</a>
       <a href="../home-network-vulnerability-scanner/">Home network scanner</a>
     </nav>
-    <div class="foot-meta"><span>© 2026 Andrii Gordiienko · core components MIT-licensed</span></div>
+    <div class="foot-meta"><span>© 2027 Andrii Gordiienko · core components MIT-licensed</span></div>
   </footer>
 </body>
 </html>
