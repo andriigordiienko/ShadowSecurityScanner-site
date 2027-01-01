@@ -65,6 +65,7 @@ For authorized security testing only — users should scan only systems they own
 - [Open-source vulnerability scanners](https://shadowsecurityscanner.com/open-source-vulnerability-scanner/) — 18 open-source scanners with licenses and latest releases.
 - [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — 30 tools by job, with licenses and maintenance status, and what free online pentest tools can check.
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
+- [Demo](https://shadowsecurityscanner.com/demo/) — a 56-second video of a scan of 11 lab hosts, what it found on each host, and how long the Stealth, Quick, Complete and Full templates take.
 - [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
 - [EPSS vulnerability prioritization](https://shadowsecurityscanner.com/epss-vulnerability-prioritization/) — how the scanner ranks findings.
 - [Free vulnerability scanner for Windows](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows 10/11 builds (x64, ARM64); SMB, RDP and WinRM checks; missing Microsoft security updates with a Windows login; a replacement for Microsoft Baseline Security Analyzer.

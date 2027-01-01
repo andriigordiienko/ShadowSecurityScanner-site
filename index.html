@@ -71,7 +71,7 @@
         "softwareVersion": "1.9.29",
         "fileSize": "60MB",
         "image": "https://shadowsecurityscanner.com/assets/og-image.png",
-        "screenshot": "https://shadowsecurityscanner.com/assets/og-image.png",
+        "screenshot": ["https://shadowsecurityscanner.com/assets/screens/dashboard.webp", "https://shadowsecurityscanner.com/assets/screens/finding.webp", "https://shadowsecurityscanner.com/assets/screens/hosts.webp", "https://shadowsecurityscanner.com/assets/screens/ports.webp", "https://shadowsecurityscanner.com/assets/screens/catalog.webp", "https://shadowsecurityscanner.com/assets/screens/reports.webp"],
         "isAccessibleForFree": true,
         "keywords": "penetration testing tool, network vulnerability scanner, free security scanner, pentest tool, EPSS, CISA KEV, SARIF, CVE scanner, Nessus alternative, OpenVAS alternative",
         "softwareRequirements": "WebView2 (Windows), WebKitGTK (Linux); no admin rights required",
@@ -131,7 +131,7 @@
           {
             "@type": "Question",
             "name": "Is ShadowSecurityScanner a good alternative to Nessus or OpenVAS?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. ShadowSecurityScanner is a free, self-hosted alternative to commercial scanners like Nessus and to OpenVAS. It is a single self-contained desktop binary with no server to deploy, keeps all data on your machine, and adds exploit-aware EPSS/KEV prioritization plus scan diffing and SARIF/PDF reporting." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's a free, self-hosted alternative to commercial scanners like Nessus and to OpenVAS. It's a single self-contained desktop binary with no server to deploy, keeps all data on your machine, and adds exploit-aware EPSS/KEV prioritization plus scan diffing and SARIF/PDF reporting. See the comparison table." }
           },
           {
             "@type": "Question",
@@ -141,7 +141,7 @@
           {
             "@type": "Question",
             "name": "How do I run a vulnerability scan or penetration test with ShadowSecurityScanner?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Download the single binary for Windows, macOS or Linux, launch it, add the targets you are authorized to test, choose a scan profile, and start the scan. The app discovers services, fingerprints them, runs cataloged checks, then presents findings ranked by EPSS exploit probability and CISA KEV status, with one-click export to PDF, HTML, SARIF, XML or CSV." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Download the single binary for Windows, macOS or Linux, launch it, add the targets you are authorized to test, choose a scan profile, and start. The app discovers services, fingerprints them, runs cataloged checks, then presents findings ranked by EPSS exploit probability and CISA KEV status — with one-click export to PDF, HTML, SARIF, XML or CSV." }
           },
           {
             "@type": "Question",
@@ -151,7 +151,7 @@
           {
             "@type": "Question",
             "name": "Where does my data live?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Entirely on your machine. The app stores its database in your user profile. There is no telemetry and no cloud component." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Entirely on your machine. The app stores its database in your user profile (e.g. %AppData%\\ShadowSecurityScanner). There is no telemetry and no cloud component." }
           },
           {
             "@type": "Question",
@@ -166,7 +166,7 @@
           {
             "@type": "Question",
             "name": "Is it open source?",
-            "acceptedAnswer": { "@type": "Answer", "text": "ShadowSecurityScanner follows an open-core model. The app is free to use, and core components are released as standalone MIT-licensed open-source projects — such as the EPSS/KEV prioritization library on GitHub, which you can read, audit and reuse." }
+            "acceptedAnswer": { "@type": "Answer", "text": "ShadowSecurityScanner follows an open-core model. The app is free to use, and core components are released as MIT-licensed open source in the public GitHub repository — such as the EPSS/KEV prioritization engine and the SARIF exporter, which you can read, audit and reuse. See the open-source components section." }
           }
         ]
       },
@@ -242,7 +242,10 @@
             <svg viewBox="0 0 24 24" class="ic"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for Windows
           </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/safetylab/ShadowSecurityScanner" target="_blank" rel="noopener">View source</a>
+          <a class="btn btn-ghost btn-lg" href="demo/">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+            Watch the demo
+          </a>
         </div>
         <div class="hero-meta">
           <span>Native desktop app</span><i></i>
@@ -251,27 +254,11 @@
         </div>
       </div>
 
-      <!-- Dashboard mockup -->
+      <!-- Real screenshot; where it comes from: the note in the Screens section -->
       <div class="hero-shot">
         <div class="window">
           <div class="window-bar"><i></i><i></i><i></i><span>ShadowSecurityScanner</span></div>
-          <div class="window-body dash">
-            <div class="dash-cards">
-              <div class="kpi"><div class="kpi-n">128</div><div class="kpi-l">Vulnerabilities</div></div>
-              <div class="kpi crit"><div class="kpi-n">7</div><div class="kpi-l">Critical</div></div>
-              <div class="kpi"><div class="kpi-n">42</div><div class="kpi-l">Targets</div></div>
-            </div>
-            <div class="dash-row">
-              <div class="donut" role="img" aria-label="Severity distribution"></div>
-              <div class="fixfirst">
-                <div class="ff-head">🔥 Fix First</div>
-                <div class="ff-row"><span class="sev sev-crit">CRIT</span><span class="ff-t">EternalBlue / MS17-010</span><span class="badge-kev">KEV</span><span class="ff-e">97%</span></div>
-                <div class="ff-row"><span class="sev sev-crit">CRIT</span><span class="ff-t">Apache path traversal</span><span class="badge-kev">KEV</span><span class="ff-e">71%</span></div>
-                <div class="ff-row"><span class="sev sev-high">HIGH</span><span class="ff-t">regreSSHion (OpenSSH)</span><span class="ff-e">92%</span></div>
-                <div class="ff-row"><span class="sev sev-high">HIGH</span><span class="ff-t">nginx rewrite overflow</span><span class="ff-e">44%</span></div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/hero.webp" width="1100" height="884" fetchpriority="high" alt="Dashboard after a scan of 11 hosts: 142 findings, 14 of them critical, and the Fix First list ranked by CISA KEV, public exploits and EPSS">
         </div>
       </div>
     </div>
@@ -490,15 +477,8 @@
     </div>
     <div class="split-shot">
       <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>Vulnerabilities — Fix first</span></div>
-        <div class="window-body list">
-          <div class="lrow lhead"><span>Severity</span><span class="grow">Vulnerability</span><span>EPSS</span><span>CVSS</span></div>
-          <div class="lrow"><span class="sev sev-crit">CRITICAL</span><span class="grow">SMBv1 RCE (MS17-010) <span class="badge-kev">KEV</span></span><span class="hot">97%</span><span>9.3</span></div>
-          <div class="lrow"><span class="sev sev-crit">CRITICAL</span><span class="grow">Apache mod_cgi traversal <span class="badge-kev">KEV</span></span><span class="hot">71%</span><span>9.8</span></div>
-          <div class="lrow"><span class="sev sev-high">HIGH</span><span class="grow">OpenSSH regreSSHion</span><span class="hot">92%</span><span>8.1</span></div>
-          <div class="lrow"><span class="sev sev-high">HIGH</span><span class="grow">Exim crafted-SNI RCE</span><span>38%</span><span>9.8</span></div>
-          <div class="lrow"><span class="sev sev-med">MEDIUM</span><span class="grow">TLS weak cipher suites</span><span>3%</span><span>5.3</span></div>
-        </div>
+        <div class="window-bar"><i></i><i></i><i></i><span>Dashboard · Fix First</span></div>
+        <img src="assets/screens/fix-first.webp" width="1100" height="443" loading="lazy" decoding="async" alt="Fix First list: PHP, Jetty, ownCloud and Apache httpd findings with their KEV and EXPLOIT badges, EPSS probability and CVSS score">
       </div>
     </div>
   </section>
@@ -521,18 +501,7 @@
     <div class="split-shot">
       <div class="window">
         <div class="window-bar"><i></i><i></i><i></i><span>Scan · Changes</span></div>
-        <div class="window-body">
-          <div class="delta-cards">
-            <div class="dc dc-new"><div class="dc-n">12</div><div class="dc-l">New</div></div>
-            <div class="dc dc-reg"><div class="dc-n">2</div><div class="dc-l">Regressed</div></div>
-            <div class="dc dc-res"><div class="dc-n">31</div><div class="dc-l">Resolved</div></div>
-          </div>
-          <div class="list compact">
-            <div class="lrow"><span class="tag tag-new">NEW</span><span class="grow">Redis exposed without auth</span><span class="sev sev-crit">CRIT</span></div>
-            <div class="lrow"><span class="tag tag-reg">REGRESSED</span><span class="grow">Default Tomcat manager creds</span><span class="sev sev-high">HIGH</span></div>
-            <div class="lrow"><span class="tag tag-res">RESOLVED</span><span class="grow strike">SMBv1 enabled</span><span class="sev sev-high">HIGH</span></div>
-          </div>
-        </div>
+        <img src="assets/screens/changes-card.webp" width="1132" height="1184" loading="lazy" decoding="async" alt="Changes tab of a scan: 9 new, 0 regressed and 11 resolved findings, with a warning that one new finding is on CISA KEV">
       </div>
     </div>
   </section>
@@ -595,45 +564,31 @@
     </div>
     <div class="gallery">
       <figure class="shot-card">
-        <div class="window sm">
-          <div class="window-bar"><i></i><i></i><i></i><span>Dashboard</span></div>
-          <div class="window-body dash">
-            <div class="dash-cards">
-              <div class="kpi"><div class="kpi-n">128</div><div class="kpi-l">Findings</div></div>
-              <div class="kpi crit"><div class="kpi-n">7</div><div class="kpi-l">Critical</div></div>
-            </div>
-            <div class="donut sm" aria-hidden="true"></div>
-          </div>
-        </div>
-        <figcaption>Risk-adjusted overview &amp; "fix first" widget</figcaption>
+        <a href="assets/screens/dashboard.webp"><img src="assets/screens/dashboard-760.webp" srcset="assets/screens/dashboard-760.webp 760w, assets/screens/dashboard.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Dashboard of ShadowSecurityScanner with target and vulnerability totals, the Fix First list, a severity chart and findings by type"></a>
+        <figcaption>Dashboard: totals, Fix First and findings by severity and type</figcaption>
       </figure>
       <figure class="shot-card">
-        <div class="window sm">
-          <div class="window-bar"><i></i><i></i><i></i><span>Audit Catalog</span></div>
-          <div class="window-body list">
-            <div class="lrow"><span class="sev sev-crit">CRIT</span><span class="grow">CVE-2024-6387</span><span class="hot">92%</span></div>
-            <div class="lrow"><span class="sev sev-high">HIGH</span><span class="grow">CVE-2021-42013</span><span class="hot">71%</span></div>
-            <div class="lrow"><span class="sev sev-med">MED</span><span class="grow">CVE-2019-20372</span><span>9%</span></div>
-            <div class="lrow"><span class="sev sev-low">LOW</span><span class="grow">CVE-2018-15473</span><span>2%</span></div>
-          </div>
-        </div>
-        <figcaption>Browsable, enriched audit entries</figcaption>
+        <a href="assets/screens/finding.webp"><img src="assets/screens/finding-760.webp" srcset="assets/screens/finding-760.webp 760w, assets/screens/finding.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Vulnerabilities list with the details of an Apache httpd 2.4.53 finding open: 69 known CVEs, two of them on CISA KEV, CVSS 9.8"></a>
+        <figcaption>A finding: its CVEs, evidence and fix</figcaption>
       </figure>
       <figure class="shot-card">
-        <div class="window sm">
-          <div class="window-bar"><i></i><i></i><i></i><span>Scan · Changes</span></div>
-          <div class="window-body">
-            <div class="delta-cards">
-              <div class="dc dc-new"><div class="dc-n">12</div><div class="dc-l">New</div></div>
-              <div class="dc dc-reg"><div class="dc-n">2</div><div class="dc-l">Reg.</div></div>
-              <div class="dc dc-res"><div class="dc-n">31</div><div class="dc-l">Res.</div></div>
-            </div>
-          </div>
-        </div>
-        <figcaption>New / regressed / resolved between scans</figcaption>
+        <a href="assets/screens/hosts.webp"><img src="assets/screens/hosts-760.webp" srcset="assets/screens/hosts-760.webp 760w, assets/screens/hosts.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Attack surface tab of a scan: 11 hosts ranked by a risk score, with KEV and exploit badges and the peak EPSS of each"></a>
+        <figcaption>Attack surface: hosts ranked by risk</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <a href="assets/screens/ports.webp"><img src="assets/screens/ports-760.webp" srcset="assets/screens/ports-760.webp 760w, assets/screens/ports.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Ports and services tab of a scan: open ports, service names and the number of findings per port, next to the live log"></a>
+        <figcaption>Ports and services of every host</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <a href="assets/screens/catalog.webp"><img src="assets/screens/catalog-760.webp" srcset="assets/screens/catalog-760.webp 760w, assets/screens/catalog.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Audit catalog filtered to the most exploited entries, with category, severity, risk and EPSS columns"></a>
+        <figcaption>Audit catalog, most exploited first</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <a href="assets/screens/reports.webp"><img src="assets/screens/reports-760.webp" srcset="assets/screens/reports-760.webp 760w, assets/screens/reports.webp 1600w" sizes="(max-width: 900px) 92vw, 370px" width="760" height="475" loading="lazy" decoding="async" alt="Reports page: PDF, HTML, Markdown, XML, CSV and SARIF, the scope, the title and the sections to include"></a>
+        <figcaption>Reports in six formats</figcaption>
       </figure>
     </div>
-    <p class="note">Illustrations are interface mockups, not real screenshots.</p>
+    <p class="note">Real screenshots of version 1.9.29, taken after it scanned a lab network of 11 hosts that run outdated software on purpose. Select one to see it in full size, or <a href="demo/">watch the scan in a 56-second demo</a>.</p>
   </section>
 
   <!-- ───────────────────────── Heritage ───────────────────────── -->
@@ -725,19 +680,19 @@
         <p>ShadowSecurityScanner is a free <strong>penetration testing</strong> and network vulnerability scanning tool. It performs port scanning, service and OS fingerprinting, and active web and network checks, then ranks findings by real-world exploit probability using <strong>EPSS</strong> and the <strong>CISA KEV</strong> catalog. It runs as a native desktop app on Windows, Linux and macOS (Apple Silicon) with no cloud backend and no telemetry.</p>
       </details>
       <details>
-        <summary>Is it a good alternative to Nessus or OpenVAS?</summary>
+        <summary>Is ShadowSecurityScanner a good alternative to Nessus or OpenVAS?</summary>
         <p>Yes. It's a free, self-hosted alternative to commercial scanners like <strong>Nessus</strong> and to <strong>OpenVAS</strong>. It's a single self-contained desktop binary with no server to deploy, keeps all data on your machine, and adds exploit-aware EPSS/KEV prioritization plus scan diffing and SARIF/PDF reporting. See the <a href="#compare">comparison table</a>.</p>
       </details>
       <details>
-        <summary>Does it support authenticated (credentialed) scans?</summary>
+        <summary>Does ShadowSecurityScanner support authenticated (credentialed) scans?</summary>
         <p>Yes. It signs in to Linux and macOS over SSH, with a key or a password, and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. It runs only commands that read, installs nothing, and reports the security updates each host is missing, with their CVEs. Database, SNMP and application logins are supported for the checks that need them.</p>
       </details>
       <details>
-        <summary>How do I run a vulnerability scan or penetration test?</summary>
+        <summary>How do I run a vulnerability scan or penetration test with ShadowSecurityScanner?</summary>
         <p>Download the single binary for Windows, macOS or Linux, launch it, add the targets you are authorized to test, choose a scan profile, and start. The app discovers services, fingerprints them, runs cataloged checks, then presents findings ranked by EPSS exploit probability and CISA KEV status — with one-click export to PDF, HTML, SARIF, XML or CSV.</p>
       </details>
       <details>
-        <summary>Is it safe / legal to use?</summary>
+        <summary>Is it safe and legal to use?</summary>
         <p>ShadowSecurityScanner is for <strong>authorized security testing</strong> only — scan systems you own or are explicitly permitted to assess. Denial-of-service tests are intentionally excluded.</p>
       </details>
       <details>
@@ -790,6 +745,7 @@
       <a href="#features">Features</a>
       <a href="compare/">Comparison</a>
       <a href="guides/">Guides</a>
+      <a href="demo/">Demo</a>
       <a href="kev/">KEV digest</a>
       <a href="changelog/">Changelog</a>
       <a href="#download">Download</a>
