@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://shadowsecurityscanner.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -47,37 +47,37 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/compare/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/nessus-alternative/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/open-source-vulnerability-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/openvas-alternative/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -161,25 +161,25 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/epss-vulnerability-prioritization/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/windows-vulnerability-scanner/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/linux-vulnerability-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/free-vulnerability-scanner/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -191,19 +191,19 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/shadow-it-scanner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/download/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/about/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -227,7 +227,7 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/nessus-free/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -239,79 +239,79 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/macos-vulnerability-scanner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/network-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/home-network-vulnerability-scanner/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/openvas-for-windows/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/qualys-alternative/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/rapid7-alternative/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/nessus-vs-nmap/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/openvas-vs-wazuh/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/web-vulnerability-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/cve-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/vulnerability-scan-report-example/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/vulnerability-scanning-vs-penetration-testing/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/credentialed-vs-non-credentialed-scan/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -323,13 +323,13 @@
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/vapt-tools/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shadowsecurityscanner.com/guides/how-to-check-if-your-home-network-is-secure/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
