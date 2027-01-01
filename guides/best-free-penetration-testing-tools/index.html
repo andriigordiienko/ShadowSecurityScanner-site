@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>Best Free Penetration Testing Tools (2026): 30 Picks</title>
-  <meta name="description" content="30 free pentest tools by category, with licenses and maintenance status: Nmap, ZAP, Burp Suite Community, Metasploit, Hashcat, BloodHound, Nuclei and more." />
+  <title>Best Free Penetration Testing Tools (2027): 30 Picks</title>
+  <meta name="description" content="30 free pentest tools by category, with licenses and maintenance status, plus the free online pentest tools and what each one can and cannot check." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Best Free Penetration Testing Tools (2026): 30 Picks" />
-  <meta property="og:description" content="30 free pentest tools by category, with licenses and maintenance status: Nmap, ZAP, Burp Suite Community, Metasploit, Hashcat, BloodHound, Nuclei and more." />
+  <meta property="og:title" content="Best Free Penetration Testing Tools (2027): 30 Picks" />
+  <meta property="og:description" content="30 free pentest tools by category, with licenses and maintenance status, plus the free online pentest tools and what each one can and cannot check." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,7 @@
     {
       "@type": "TechArticle",
       "headline": "Best free penetration testing tools: 30 picks by category",
-      "description": "30 free pentest tools by category, with licenses and maintenance status: Nmap, ZAP, Burp Suite Community, Metasploit, Hashcat, BloodHound, Nuclei and more.",
+      "description": "30 free pentest tools by category, with licenses and maintenance status, plus the free online pentest tools and what each one can and cannot check.",
       "author": {
         "@type": "Person",
         "name": "Andrii Gordiienko",
@@ -209,6 +209,14 @@
         },
         {
           "@type": "Question",
+          "name": "Can I do a pentest online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only a small part of one. Free online tools such as the light scans of Pentest-Tools.com, SSL Labs, MDN HTTP Observatory and Sucuri SiteCheck check a public website for outdated software, weak TLS and missing headers. They do not test logins, business logic or your internal network, and the active tests are usually paid. For those, run free tools such as ZAP, Nuclei and Nmap yourself, with permission."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What are open-source VAPT tools?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -286,25 +294,23 @@
     <div class="article-head">
       <span class="eyebrow">Guide</span>
       <h1>Best free penetration testing tools: 30 picks by category</h1>
-      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Scanners, recon, web, exploitation, passwords, wireless and cloud · updated December 2026</p>
+      <p class="meta">By <a href="../../about/" rel="author">Andrii Gordiienko</a> · Scanners, recon, web, exploitation, passwords, wireless, cloud and online · checked on December 31, 2026</p>
     </div>
 
     <p>You do not need a subscription to do serious security testing. Free tools cover almost the whole
     workflow: discovery, vulnerability scanning, web testing, exploitation, password attacks and reporting. Below are
     <strong>30 free penetration testing tools</strong>, grouped by job, each with its license and how actively it is
-    maintained. Jump to the <a href="#comparison">comparison table</a>, the <a href="#vapt">open-source VAPT
-    stack</a> or <a href="#how-to-choose">how to choose</a>.</p>
+    maintained. Jump to the <a href="#comparison">comparison table</a>, the <a href="#online">free online pentest
+    tools</a>, the <a href="#vapt">open-source VAPT stack</a> or <a href="#how-to-choose">how to choose</a>.</p>
     <div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site and is
-    listed with the other tools. The others are described from their own documentation and repositories; licenses and
-    release dates were checked on December 5, 2026.</p></div>
+    listed with the other tools. The others are described from their own documentation and repositories; licenses and release dates were checked on December 31, 2026.</p></div>
 
     <h2>Vulnerability scanners</h2>
     <h3 id="sss">1. ShadowSecurityScanner — ranked network scanning on a desktop</h3>
     <p>A free network vulnerability scanner that runs as one desktop app on Windows, Linux and macOS (Apple Silicon).
     It sweeps ports, identifies services by their banners rather than port numbers, matches product versions against
-    known vulnerabilities and runs active web checks. With SSH credentials it adds a <strong>patch audit</strong>:
-    missing security advisories on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux, and Windows builds against
-    Microsoft's updates. Every finding carries its <a href="../what-is-epss-and-kev/">EPSS and CISA KEV</a> status, and
+    known vulnerabilities and runs active web checks. With a login it also reports <strong>missing updates</strong>: of Linux
+    distributions and macOS over SSH, and of Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. Every finding carries its <a href="../what-is-epss-and-kev/">EPSS and CISA KEV</a> status, and
     reports export as HTML, PDF, CSV, XML, Markdown or SARIF.
     <br /><strong>Best for:</strong> pentesters, sysadmins and small teams who want ranked findings without running a
     server. <a href="../../">Product page →</a></p>
@@ -440,42 +446,69 @@
     <div class="table-wrap" style="margin:16px 0 24px">
       <table class="cmp">
         <thead>
-          <tr><th scope="col">Tool</th><th scope="col">Category</th><th scope="col">License</th><th scope="col">Latest release or status (Dec 5, 2026)</th></tr>
+          <tr><th scope="col">Tool</th><th scope="col">Category</th><th scope="col">License</th><th scope="col">Latest release or status (Dec 31, 2026)</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row"><a href="#sss">ShadowSecurityScanner</a></th><td>Network vulnerability scanner</td><td>Free app; core components MIT</td><td>1.9.14 (Dec 2026)</td></tr>
-          <tr><th scope="row"><a href="#openvas">OpenVAS / Greenbone Community Edition</a></th><td>Network vulnerability scanner</td><td>GPL-2.0 scanner; AGPL-3.0 manager and web UI</td><td>scanner 23.53.1 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#sss">ShadowSecurityScanner</a></th><td>Network vulnerability scanner</td><td>Free app; core components MIT</td><td>1.9.29 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#openvas">OpenVAS / Greenbone Community Edition</a></th><td>Network vulnerability scanner</td><td>GPL-2.0 scanner; AGPL-3.0 manager and web UI</td><td>scanner 23.54.2 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#nessus">Nessus Essentials</a></th><td>Network vulnerability scanner</td><td>Proprietary; free tier: 5 IPs, non-commercial, 30-day license</td><td>Commercial product</td></tr>
           <tr><th scope="row"><a href="#nuclei">Nuclei</a></th><td>Template-based scanner</td><td>MIT</td><td>3.11.1 (Aug 2026)</td></tr>
           <tr><th scope="row"><a href="#nmap">Nmap</a></th><td>Discovery and port scanning</td><td>Nmap Public Source License</td><td>7.993 (Oct 2026)</td></tr>
           <tr><th scope="row"><a href="#masscan">Masscan</a></th><td>Port scanning at scale</td><td>AGPL-3.0</td><td>1.3.2 (Jan 2021)</td></tr>
           <tr><th scope="row"><a href="#amass">Amass</a></th><td>External asset discovery</td><td>Apache-2.0</td><td>5.1.3 (Oct 2026)</td></tr>
           <tr><th scope="row"><a href="#subfinder">Subfinder</a></th><td>Subdomain discovery</td><td>MIT</td><td>2.17.0 (Oct 2026)</td></tr>
-          <tr><th scope="row"><a href="#httpx">httpx</a></th><td>HTTP probing</td><td>MIT</td><td>1.13.0 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#httpx">httpx</a></th><td>HTTP probing</td><td>MIT</td><td>1.13.1 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#zap">ZAP</a></th><td>Web application scanner and proxy</td><td>Apache-2.0</td><td>2.17.1 (Nov 2026)</td></tr>
           <tr><th scope="row"><a href="#burp">Burp Suite Community Edition</a></th><td>Web proxy and manual testing</td><td>Proprietary; free edition</td><td>Commercial product</td></tr>
           <tr><th scope="row"><a href="#nikto">Nikto</a></th><td>Web server scanner</td><td>GPL-3.0 (databases licensed separately)</td><td>2.6.1 (Jul 2026)</td></tr>
-          <tr><th scope="row"><a href="#sqlmap">sqlmap</a></th><td>SQL injection</td><td>GPL-2.0-or-later</td><td>1.10 (Jan 2026)</td></tr>
+          <tr><th scope="row"><a href="#sqlmap">sqlmap</a></th><td>SQL injection</td><td>GPL-2.0-or-later</td><td>1.10.12 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#ffuf">ffuf</a></th><td>Web fuzzing</td><td>MIT</td><td>2.3.0 (Sep 2026)</td></tr>
           <tr><th scope="row"><a href="#gobuster">Gobuster</a></th><td>Directory and DNS brute-forcing</td><td>Apache-2.0</td><td>3.8.2 (Sep 2025)</td></tr>
           <tr><th scope="row"><a href="#wpscan">WPScan</a></th><td>WordPress scanner</td><td>WPScan Public Source License</td><td>4.2.1 (Nov 2026)</td></tr>
-          <tr><th scope="row"><a href="#metasploit">Metasploit Framework</a></th><td>Exploitation</td><td>BSD-3-Clause</td><td>6.5.x, active</td></tr>
+          <tr><th scope="row"><a href="#metasploit">Metasploit Framework</a></th><td>Exploitation</td><td>BSD-3-Clause</td><td>6.5.15 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#impacket">Impacket</a></th><td>Windows protocols and AD</td><td>Modified Apache 1.1</td><td>0.13.1 (May 2026)</td></tr>
-          <tr><th scope="row"><a href="#netexec">NetExec</a></th><td>Windows and AD assessment</td><td>BSD-2-Clause</td><td>1.5.1 (Feb 2026)</td></tr>
+          <tr><th scope="row"><a href="#netexec">NetExec</a></th><td>Windows and AD assessment</td><td>BSD-2-Clause</td><td>1.6.0 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#responder">Responder</a></th><td>LLMNR/NBT-NS poisoning</td><td>GPL-3.0</td><td>last commit Jun 2026</td></tr>
-          <tr><th scope="row"><a href="#bloodhound">BloodHound Community Edition</a></th><td>AD attack paths</td><td>Apache-2.0</td><td>9.10.1 (Nov 2026)</td></tr>
+          <tr><th scope="row"><a href="#bloodhound">BloodHound Community Edition</a></th><td>AD attack paths</td><td>Apache-2.0</td><td>9.11.2 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#john">John the Ripper</a></th><td>Password cracking</td><td>GPL-2.0-or-later</td><td>active (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#hashcat">Hashcat</a></th><td>Password cracking (GPU)</td><td>MIT</td><td>8.1.0 (Nov 2026)</td></tr>
           <tr><th scope="row"><a href="#hydra">Hydra</a></th><td>Online login brute-forcing</td><td>AGPL-3.0</td><td>9.9 (Nov 2026); repository archived</td></tr>
           <tr><th scope="row"><a href="#aircrack">Aircrack-ng</a></th><td>Wi-Fi security</td><td>GPL-2.0</td><td>1.7 (May 2022)</td></tr>
-          <tr><th scope="row"><a href="#wireshark">Wireshark</a></th><td>Traffic analysis</td><td>GPL-2.0</td><td>active (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#wireshark">Wireshark</a></th><td>Traffic analysis</td><td>GPL-2.0</td><td>5.0.1 (Dec 2026)</td></tr>
           <tr><th scope="row"><a href="#trivy">Trivy</a></th><td>Containers, IaC and dependencies</td><td>Apache-2.0</td><td>0.77.0 (Dec 2026)</td></tr>
-          <tr><th scope="row"><a href="#prowler">Prowler</a></th><td>Cloud security assessment</td><td>Apache-2.0</td><td>5.54.0 (Dec 2026)</td></tr>
-          <tr><th scope="row"><a href="#mobsf">MobSF</a></th><td>Mobile app analysis</td><td>GPL-3.0</td><td>4.6.9 (Nov 2026)</td></tr>
-          <tr><th scope="row"><a href="#frida">Frida</a></th><td>Dynamic instrumentation</td><td>wxWindows Library Licence 3.1</td><td>17.31.0 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#prowler">Prowler</a></th><td>Cloud security assessment</td><td>Apache-2.0</td><td>5.55.0 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#mobsf">MobSF</a></th><td>Mobile app analysis</td><td>GPL-3.0</td><td>4.7.1 (Dec 2026)</td></tr>
+          <tr><th scope="row"><a href="#frida">Frida</a></th><td>Dynamic instrumentation</td><td>wxWindows Library Licence 3.1</td><td>17.32.3 (Dec 2026)</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h2 id="online">Free online pentest tools: what they can check</h2>
+    <p>An online tool runs on someone else's server and tests your site from the internet, with nothing to install.
+    That makes it a fast first look at a public website, and nothing more: it cannot reach your internal network, does
+    not log in to your systems and, in the free versions, mostly reads what the server already shows. None of these
+    replaces a penetration test.</p>
+    <div class="table-wrap" style="margin:16px 0 24px">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">Online tool</th><th scope="col">What the free version checks</th><th scope="col">Limits</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://pentest-tools.com/website-vulnerability-scanning/website-scanner" rel="noopener">Pentest-Tools.com website scanner</a></th><td>A light, passive scan: up to 10 types of issues, such as missing security headers and outdated server software</td><td>2 free scans a day; tests for SQL injection or XSS need the deep scan in the 7-day trial (card required) or a paid plan</td></tr>
+          <tr><th scope="row"><a href="https://pentest-tools.com/network-vulnerability-scanning/network-security-scanner-online" rel="noopener">Pentest-Tools.com network scanner</a></th><td>Common ports of a public host, with service versions matched to known CVEs</td><td>Shares the 2 free scans a day; version matches only, so confirm each one</td></tr>
+          <tr><th scope="row"><a href="https://www.ssllabs.com/ssltest/" rel="noopener">SSL Labs Server Test</a></th><td>Certificate, TLS versions and cipher suites of a public web server, with a grade</td><td>TLS only</td></tr>
+          <tr><th scope="row"><a href="https://developer.mozilla.org/en-US/observatory" rel="noopener">MDN HTTP Observatory</a></th><td>Security headers and cookies, with a grade and advice</td><td>Headers only; one new scan of a site per minute</td></tr>
+          <tr><th scope="row"><a href="https://sitecheck.sucuri.net/" rel="noopener">Sucuri SiteCheck</a></th><td>Known malware, blocklist status, website errors and outdated software</td><td>Sees only what a visitor's browser sees, not files on the server</td></tr>
+          <tr><th scope="row"><a href="https://internet.nl/" rel="noopener">Internet.nl</a></th><td>Standards of a website or mail domain: IPv6, DNSSEC, HTTPS, DMARC, STARTTLS and DANE</td><td>Configuration only, no vulnerabilities</td></tr>
+          <tr><th scope="row"><a href="https://urlscan.io/" rel="noopener">urlscan.io</a></th><td>Loads one page in a sandbox and lists its requests, domains, scripts and technologies</td><td>Shows what a page does, not whether it is vulnerable; check the visibility setting before you submit a private link</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A sensible free check of a public website takes a few minutes: SSL Labs for TLS, HTTP Observatory for headers and
+    one light scan for outdated software. Then install <a href="#zap">ZAP</a> and <a href="#nuclei">Nuclei</a> for active
+    tests, because online services keep those for paid plans. The internal network needs a scanner inside it, for
+    example <a href="#sss">ShadowSecurityScanner</a> or <a href="#openvas">OpenVAS</a>. Online services ask you to confirm that you
+    are authorized to scan the target, and the same rule applies to every tool on this page.</p>
 
     <h2 id="vapt">Open-source VAPT tools: a free stack</h2>
     <p><strong>VAPT</strong> (vulnerability assessment and penetration testing) combines two phases: an assessment
@@ -507,8 +540,7 @@
       <li><strong>Windows domains?</strong> NetExec, Impacket, Responder and BloodHound.</li>
       <li><strong>Containers, CI and cloud?</strong> Trivy and Prowler.</li>
     </ul>
-    <p>Prefer an online scanner you do not install? Services such as Pentest-Tools.com offer free versions of
-    individual tools. This page covers tools you run yourself. See also
+    <p>Do not want to install anything? See the <a href="#online">free online pentest tools</a> above. For the network itself, read
     <a href="../how-to-run-a-network-vulnerability-scan/">how to run a network vulnerability scan</a>.</p>
 
     <div class="callout"><p><strong>⚠️ Reminder:</strong> use these tools only against systems you own or are
@@ -519,6 +551,10 @@
       <details>
         <summary>What is the best free penetration testing tool?</summary>
         <p>It depends on the phase. Nmap is the standard for discovery, ZAP or Burp Suite Community Edition for web apps, Metasploit for exploitation, and a vulnerability scanner such as OpenVAS or ShadowSecurityScanner for ranked findings across a network.</p>
+      </details>
+      <details>
+        <summary>Can I do a pentest online for free?</summary>
+        <p>Only a small part of one. Free online tools such as the light scans of Pentest-Tools.com, SSL Labs, MDN HTTP Observatory and Sucuri SiteCheck check a public website for outdated software, weak TLS and missing headers. They do not test logins, business logic or your internal network, and the active tests are usually paid. For those, run free tools such as ZAP, Nuclei and Nmap yourself, with permission.</p>
       </details>
       <details>
         <summary>What are open-source VAPT tools?</summary>
@@ -550,14 +586,14 @@
       <li><a href="../../free-vulnerability-scanner/">Best free vulnerability scanners</a></li>
       <li><a href="../../open-source-vulnerability-scanner/">Open-source vulnerability scanners</a></li>
       <li><a href="../../nessus-alternative/">Nessus alternatives</a></li>
-      <li><a href="../../shadow-it-scanner/">Find unknown and rogue devices on your network</a></li>
+      <li><a href="../../shadow-it-scanner/">Rogue device detection: find unknown devices on your network</a></li>
       <li><a href="../../guides/vulnerability-scanning-vs-penetration-testing/">Vulnerability scanning vs penetration testing</a></li>
       <li><a href="../../network-scanner/">Free network scanner: devices, open ports and vulnerabilities</a></li>
       <li><a href="../vapt-tools/">Open-source VAPT tools: a free kit for each phase</a></li>
       <li><a href="../../web-vulnerability-scanner/">Free web vulnerability scanners</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Licenses and release dates were checked on December 5, 2026 in each project's repository or documentation. Product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Licenses and release dates were checked on December 31, 2026 in each project's repository or documentation, and the free limits of the online tools on their own pages. Product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">

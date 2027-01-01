@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>Is Nessus Free? Essentials Limits and Prices (2026)</title>
+  <title>Is Nessus Free? Essentials Limits and Prices (2027)</title>
   <meta name="description" content="Nessus Essentials is free for 5 IPs and non-commercial use, on a 30-day license with no reports or exports. Editions, prices and free alternatives." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/nessus-free/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Is Nessus Free? Essentials Limits and Prices (2026)" />
+  <meta property="og:title" content="Is Nessus Free? Essentials Limits and Prices (2027)" />
   <meta property="og:description" content="Nessus Essentials is free for 5 IPs and non-commercial use, on a 30-day license with no reports or exports. Editions, prices and free alternatives." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/nessus-free/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
@@ -48,7 +48,15 @@
           "name": "Is Nessus Essentials free forever?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not on one registration. As of December 5, 2026, Nessus Essentials uses a 30-day license. To keep scanning after it expires, Tenable says you can download the free version again, which does not keep your scan data, or upgrade to Nessus Essentials Plus."
+            "text": "Not on one registration. As of December 31, 2026, Nessus Essentials uses a 30-day license. To keep scanning after it expires, Tenable says you can download the free version again, which does not keep your scan data, or upgrade to Nessus Essentials Plus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I download Nessus for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download Nessus from Tenable's download page, install it and select \"Register for Nessus Essentials\" in the browser setup. Tenable emails you an activation code that makes it the free Essentials edition: 5 IP addresses, non-commercial use, 30 days."
           }
         },
         {
@@ -88,7 +96,7 @@
           "name": "How much does Nessus Professional cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On December 5, 2026, Tenable's online store listed Nessus Professional at $4,790 for a one-year license and Nessus Expert at $6,790. Nessus Essentials Plus costs $199 a year."
+            "text": "On December 31, 2026, Tenable's online store listed Nessus Professional at $4,790 for one year, $9,330.95 for two and $13,637.54 for three, and Nessus Expert at $6,790 for one year. Nessus Essentials Plus costs $199 a year."
           }
         },
         {
@@ -96,7 +104,7 @@
           "name": "Is there a free trial of Nessus Professional?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Tenable offers free trials of Nessus Professional and Nessus Expert. Its pages do not state how long they last, except that Nessus Professional customers can try Nessus Expert free for 7 days."
+            "text": "Yes. Tenable's documentation describes a seven-day trial of Nessus Professional and of Nessus Expert, which you start on the setup screen of a new installation. It needs a Tenable account and a verified email address."
           }
         }
       ]
@@ -140,7 +148,7 @@
     <div class="article-head">
       <span class="eyebrow">Nessus</span>
       <h1>Is Nessus free?</h1>
-      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Tenable's product page, store and documentation on December 5, 2026</p>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Tenable's product page, store and documentation on December 31, 2026</p>
     </div>
 
     <p><strong>Partly.</strong> Tenable offers a free edition, <strong>Nessus Essentials</strong>, but it is narrow:
@@ -167,12 +175,30 @@
         </tbody>
       </table>
     </div>
-    <p>Prices are Tenable's online store prices in US dollars on December 5, 2026. Tenable also sells two-year and
-    three-year Professional and Expert licenses, and offers free trials of both; its pages give a length only for Professional
-    customers trying Expert, 7 days. Every edition needs an activation
+    <p>Prices are Tenable's online store prices in US dollars on December 31, 2026. Longer Professional licenses cost
+    $9,330.95 for two years and $13,637.54 for three. Professional and Expert
+    each have a free seven-day trial. Every edition needs an activation
     code, and a code cannot be shared between scanners.</p>
 
-    <h2>What the limits mean in practice</h2>
+    <h2 id="download">How to download Nessus for free</h2>
+    <ol>
+      <li><strong>Download the installer</strong> for your system from
+      <a href="https://www.tenable.com/downloads/nessus" target="_blank" rel="noopener">Tenable's download page</a>: Windows, macOS, Linux,
+      Raspberry Pi or a Docker image. The page offered Nessus 10.12.7 on December 31, 2026; Nessus 11.0.0 is in early
+      access. There is no separate free installer: the activation code decides the edition.</li>
+      <li><strong>Install it</strong> and open <code>https://localhost:8834</code>. The browser warns about the certificate,
+      because Nessus signs its own.</li>
+      <li><strong>Select "Register for Nessus Essentials"</strong>, enter your name and email address, and type in the
+      activation code that Tenable sends you.</li>
+      <li><strong>Create the administrator account</strong> and wait until the plugins are compiled. Until then you cannot
+      start a scan.</li>
+      <li><strong>Scan up to 5 addresses.</strong> After 30 days, download and register again, without the earlier
+      scans.</li>
+    </ol>
+    <p>Get Nessus only from Tenable. A "cracked" Professional is somebody else's program with administrator rights on your
+    machine, and it cannot fetch current plugins.</p>
+
+    <h2 id="limits">What the limits mean in practice</h2>
     <ul>
       <li><strong>5 IP addresses</strong> is roughly one small home network or a few lab machines, not a company
       subnet.</li>
@@ -198,8 +224,8 @@
     <ul>
       <li><strong>You scan from a laptop and want results you can keep and share:</strong>
       <a href="../">ShadowSecurityScanner</a> is a free desktop app for Windows, macOS and Linux. It ranks findings by
-      EPSS and CISA KEV status, audits missing patches over SSH, compares each scan with the last one and exports PDF,
-      HTML, Markdown, SARIF, XML and CSV. We found no IP-count limit in its code. Read the
+      EPSS and CISA KEV status, reports missing Windows, Linux and macOS updates when you give it a login, compares each scan
+      with the last one and exports PDF, HTML, Markdown, SARIF, XML and CSV. We found no IP-count limit in its code. Read the
       <a href="../license/">license page</a> for the terms of use.</li>
       <li><strong>You want open source and can run a Linux server:</strong> OpenVAS, the Greenbone Community Edition.
       See <a href="../compare/">Nessus vs OpenVAS</a>.</li>
@@ -219,6 +245,9 @@
       <li><a href="https://www.tenable.com/products/nessus/nessus-essentials" target="_blank" rel="noopener">Tenable: Nessus Essentials</a>
       (limits, Essentials Plus, edition comparison).</li>
       <li><a href="https://www.tenable.com/buy" target="_blank" rel="noopener">Tenable store</a> (Professional and Expert prices).</li>
+      <li><a href="https://www.tenable.com/downloads/nessus" target="_blank" rel="noopener">Tenable: Nessus downloads</a> (current version).</li>
+      <li><a href="https://docs.tenable.com/nessus/Content/InstallNessusEssentialsProfessionalExpertOrManager.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: installing Essentials</a>
+      and <a href="https://docs.tenable.com/nessus/Content/ActivateNessusTrial.htm" target="_blank" rel="noopener">seven-day trials</a>.</li>
       <li><a href="https://docs.tenable.com/release-notes/Content/nessus/2025.htm#TenableNessus1011020251120" target="_blank" rel="noopener">Tenable Nessus 2025 release notes: 10.11.0</a>
       (Essentials cut from 16 targets to 5, November 20, 2025; checked December 7, 2026).</li>
       <li><a href="https://docs.tenable.com/nessus/Content/ScanReportFormats.htm" target="_blank" rel="noopener">Nessus 10.12 documentation: scan exports and reports</a>.</li>
@@ -230,7 +259,11 @@
     <div class="faq">
       <details>
         <summary>Is Nessus Essentials free forever?</summary>
-        <p>Not on one registration. As of December 5, 2026, Nessus Essentials uses a 30-day license. To keep scanning after it expires, Tenable says you can download the free version again, which does not keep your scan data, or upgrade to Nessus Essentials Plus.</p>
+        <p>Not on one registration. As of December 31, 2026, Nessus Essentials uses a 30-day license. To keep scanning after it expires, Tenable says you can download the free version again, which does not keep your scan data, or upgrade to Nessus Essentials Plus.</p>
+      </details>
+      <details>
+        <summary>How do I download Nessus for free?</summary>
+        <p>Download Nessus from Tenable&#x27;s download page, install it and select &quot;Register for Nessus Essentials&quot; in the browser setup. Tenable emails you an activation code that makes it the free Essentials edition: 5 IP addresses, non-commercial use, 30 days.</p>
       </details>
       <details>
         <summary>How many IP addresses can Nessus Essentials scan?</summary>
@@ -250,11 +283,11 @@
       </details>
       <details>
         <summary>How much does Nessus Professional cost?</summary>
-        <p>On December 5, 2026, Tenable&#x27;s online store listed Nessus Professional at $4,790 for a one-year license and Nessus Expert at $6,790. Nessus Essentials Plus costs $199 a year.</p>
+        <p>On December 31, 2026, Tenable&#x27;s online store listed Nessus Professional at $4,790 for one year, $9,330.95 for two and $13,637.54 for three, and Nessus Expert at $6,790 for one year. Nessus Essentials Plus costs $199 a year.</p>
       </details>
       <details>
         <summary>Is there a free trial of Nessus Professional?</summary>
-        <p>Yes. Tenable offers free trials of Nessus Professional and Nessus Expert. Its pages do not state how long they last, except that Nessus Professional customers can try Nessus Expert free for 7 days.</p>
+        <p>Yes. Tenable&#x27;s documentation describes a seven-day trial of Nessus Professional and of Nessus Expert, which you start on the setup screen of a new installation. It needs a Tenable account and a verified email address.</p>
       </details>
     </div>
 
@@ -272,7 +305,7 @@
       <li><a href="../openvas-alternative/">OpenVAS alternative</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Figures come from Tenable's product page, online store and Nessus 10.12 documentation, checked on December 5, 2026. Tenable may change its terms and prices, so check them on tenable.com before you decide. Nessus is a trademark of Tenable, Inc.</p>
+    <p class="coverage-note" style="margin-top:28px">Figures come from Tenable's product page, online store and Nessus 10.12 documentation, checked on December 31, 2026; the 2025 release notes on December 7, 2026. Tenable may change its terms and prices, so check them on tenable.com before you decide. Nessus is a trademark of Tenable, Inc.</p>
   </article>
 
   <footer class="site-footer">

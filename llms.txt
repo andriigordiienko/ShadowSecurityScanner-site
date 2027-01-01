@@ -1,6 +1,6 @@
 # ShadowSecurityScanner
 
-> ShadowSecurityScanner is a free penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, Linux and macOS (Apple Silicon) — no cloud backend, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, active network and web-application security checks and, with SSH credentials, a patch audit of Linux and Windows hosts. It then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
+> ShadowSecurityScanner is a free penetration testing tool and network vulnerability scanner. It runs as a single native desktop app on Windows, Linux and macOS (Apple Silicon) — no cloud backend, no agents, no telemetry. It performs port scanning, service and OS fingerprinting, active network and web-application security checks and, with a login, a check for missing updates on Linux, macOS and Windows hosts. It then ranks every finding by real-world exploit probability using FIRST.org EPSS and the CISA Known Exploited Vulnerabilities (KEV) catalog. It is a privacy-first, self-hosted alternative to Nessus and OpenVAS.
 
 ## Key facts
 
@@ -23,7 +23,8 @@
 ## What makes it distinctive
 
 - **Exploit-aware prioritization:** Every finding carries an EPSS exploit-probability score and a CISA KEV "known-exploited" flag, sorted by KEV status, then public exploit, EPSS and severity, so users fix what attackers actually exploit first rather than ranking purely by CVSS.
-- **Credentialed patch audit:** With SSH credentials it runs one read-only command and reports the security advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux; on Windows 10, 11 and Windows Server hosts with Microsoft's OpenSSH Server it reads the build and revision and lists missing Microsoft security updates. Database, SNMP and application logins are supported for the checks that need them.
+- **Credentialed checks without an agent (since 1.9.29):** it signs in to Linux and macOS over SSH (key or password) and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH, runs only commands that read, and reports missing security updates with their CVEs: Debian, Ubuntu, RHEL, AlmaLinux, Rocky Linux, CentOS Linux, Oracle Linux, Amazon Linux, SUSE, openSUSE, macOS, Windows and Microsoft Office. Database, SNMP and application logins are supported for the checks that need them.
+- **Console version:** `sss` runs the same scans from a terminal, a script or CI, prints a table, JSON or any report format and exits with 1 when a finding is at or above `--fail-on`: https://shadowsecurityscanner.com/download/#console
 - **Service & OS fingerprinting:** Across HTTP, TLS, SSH, FTP, SMTP, POP3, IMAP, DNS, SMB/NetBIOS, NFS, LDAP, SNMP, NNTP, Telnet and Finger — including unauthenticated Windows version detection via the SMB2 NTLM challenge.
 - **Active web probes:** CGI / web-application checks (legacy SSS corpus plus Nuclei templates), de-duplicated by path with soft-404 calibration to reduce false positives.
 - **Passive mode:** skips active probing (injection, traversal, default-password logins) and keeps to banners, headers, TLS and versions, for production networks.
@@ -35,13 +36,13 @@
 
 - Authorized penetration testing and red-team reconnaissance
 - Routine internal network vulnerability scanning by sysadmins and IT teams
-- Patch auditing of Linux and Windows servers over SSH
+- Finding missing updates on Linux, macOS and Windows hosts with a login, without an agent
 - Finding shadow IT: unknown hosts and services on a network
 - DevSecOps / CI/CD vulnerability reporting via SARIF and XML/CSV
 
 ## Comparison
 
-A free, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), runs natively on Windows, macOS and Linux, no cloud backend and no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export. For context (checked 2026-12-05 against the vendors' sites): Nessus Essentials is free for up to 5 IPs, non-commercial use only, on a 30-day license, without reports or exports; the Greenbone Community Edition (OpenVAS) is open source (GPL-2.0 scanner, AGPL-3.0 manager and web UI) and is documented for Linux only.
+A free, self-hosted alternative to Nessus and OpenVAS. Distinctive vs. those tools: single desktop binary (no server stack), runs natively on Windows, macOS and Linux, no cloud backend and no telemetry, built-in EPSS and CISA KEV scoring, scan diffing, and SARIF export. For context (checked 2026-12-31 against the vendors' sites): Nessus Essentials is free for up to 5 IPs, non-commercial use only, on a 30-day license, without reports or exports; the Greenbone Community Edition (OpenVAS) is open source (GPL-2.0 scanner, AGPL-3.0 manager and web UI) and is documented for Linux only.
 
 ## Legal / ethical use
 
@@ -57,24 +58,24 @@ For authorized security testing only — users should scan only systems they own
 ## Guides & comparisons
 
 - [Free and open-source Nessus alternatives](https://shadowsecurityscanner.com/nessus-alternative/) — free and paid scanners compared on license, price, limits and platforms.
-- [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IPs, non-commercial use, 30-day license, no reports) and the paid editions.
+- [Is Nessus free?](https://shadowsecurityscanner.com/nessus-free/) — Nessus Essentials limits (5 IPs, non-commercial use, 30-day license, no reports), how to download it, and the prices of the paid editions.
 - [Nessus vs OpenVAS](https://shadowsecurityscanner.com/compare/) — head-to-head comparison, plus where ShadowSecurityScanner fits.
-- [OpenVAS alternative](https://shadowsecurityscanner.com/openvas-alternative/) — when the Greenbone server stack is more than you need.
+- [OpenVAS and Greenbone alternatives](https://shadowsecurityscanner.com/openvas-alternative/) — six free tools when the Greenbone server stack is more than you need.
 - [Free vulnerability scanners](https://shadowsecurityscanner.com/free-vulnerability-scanner/) — what each free scanner and free tier really allows.
 - [Open-source vulnerability scanners](https://shadowsecurityscanner.com/open-source-vulnerability-scanner/) — 18 open-source scanners with licenses and latest releases.
-- [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — 30 tools by job, with licenses and maintenance status.
+- [Best free penetration testing tools](https://shadowsecurityscanner.com/guides/best-free-penetration-testing-tools/) — 30 tools by job, with licenses and maintenance status, and what free online pentest tools can check.
 - [How to run a network vulnerability scan](https://shadowsecurityscanner.com/guides/how-to-run-a-network-vulnerability-scan/) — step-by-step walkthrough.
 - [What are EPSS and CISA KEV?](https://shadowsecurityscanner.com/guides/what-is-epss-and-kev/) — exploit-aware prioritization explained.
 - [EPSS vulnerability prioritization](https://shadowsecurityscanner.com/epss-vulnerability-prioritization/) — how the scanner ranks findings.
-- [Free vulnerability scanner for Windows](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows 10/11 builds (x64, ARM64); SMB, RDP and WinRM checks; missing Microsoft security updates over SSH; a replacement for Microsoft Baseline Security Analyzer.
-- [Linux vulnerability scanner](https://shadowsecurityscanner.com/linux-vulnerability-scanner/) — missing security updates on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux over SSH, with no agent or root, and how other Linux scanners compare.
-- [Find unknown and rogue devices](https://shadowsecurityscanner.com/shadow-it-scanner/) — identifying an unknown device, detecting rogue devices and finding shadow IT on a network.
-- [Free vulnerability scanner for Mac](https://shadowsecurityscanner.com/macos-vulnerability-scanner/) — scanning a network from macOS on Apple Silicon (signed, notarized); what it does not do on the Mac itself; other Mac tools.
+- [Free vulnerability scanner for Windows](https://shadowsecurityscanner.com/windows-vulnerability-scanner/) — native Windows 10/11 builds (x64, ARM64); SMB, RDP and WinRM checks; missing Microsoft security updates with a Windows login; a replacement for Microsoft Baseline Security Analyzer.
+- [Linux vulnerability scanner](https://shadowsecurityscanner.com/linux-vulnerability-scanner/) — missing security updates on Debian, Ubuntu, RHEL, SUSE, Oracle Linux, Amazon Linux and more over SSH, with no agent or root, and how other Linux scanners compare.
+- [Find unknown and rogue devices](https://shadowsecurityscanner.com/shadow-it-scanner/) — rogue device detection with free tools, identifying an unknown device and finding shadow IT on a network.
+- [Free vulnerability scanner for Mac](https://shadowsecurityscanner.com/macos-vulnerability-scanner/) — scanning a network from macOS on Apple Silicon (signed, notarized); missing macOS updates over SSH; other Mac tools.
 - [Free network scanner](https://shadowsecurityscanner.com/network-scanner/) — finding devices, open ports and vulnerabilities; compared with Angry IP Scanner, Advanced IP Scanner, Fing and Nmap.
 - [Free home network vulnerability scanner](https://shadowsecurityscanner.com/home-network-vulnerability-scanner/) — routers, cameras, NAS, TV boxes and smart devices on your own network.
 - [How to check if your home network is secure](https://shadowsecurityscanner.com/guides/how-to-check-if-your-home-network-is-secure/) — a checklist for the router, Wi-Fi, connected devices and open ports.
-- [OpenVAS for Windows](https://shadowsecurityscanner.com/openvas-for-windows/) — why there is no native Windows build and the ways to run it from Windows or macOS.
-- [OpenVAS vs Wazuh](https://shadowsecurityscanner.com/openvas-vs-wazuh/) — network scanning against agent-based vulnerability detection.
+- [OpenVAS for Windows](https://shadowsecurityscanner.com/openvas-for-windows/) — download options and requirements, and four ways to run it on Windows 10 and 11.
+- [OpenVAS vs Wazuh](https://shadowsecurityscanner.com/openvas-vs-wazuh/) — network scanning against agent-based vulnerability detection, updated for Wazuh 5.0.
 - [Nessus vs Nmap](https://shadowsecurityscanner.com/nessus-vs-nmap/) — a vulnerability scanner against a port scanner.
 - [Free Qualys alternatives](https://shadowsecurityscanner.com/qualys-alternative/) — Qualys VMDR and Community Edition, and the alternatives.
 - [Rapid7 alternatives](https://shadowsecurityscanner.com/rapid7-alternative/) — InsightVM and Nexpose, and the alternatives.

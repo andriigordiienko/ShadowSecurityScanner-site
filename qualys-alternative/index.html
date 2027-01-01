@@ -69,6 +69,14 @@
         },
         {
           "@type": "Question",
+          "name": "How does Qualys compare with other cloud vulnerability platforms for distributed estates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Qualys, Tenable and Rapid7 all use an agent on laptops and a scanner at each site. Qualys and Tenable keep the results in their cloud, while Rapid7 InsightVM needs a Security Console on your own server. Qualys sells by quote; Tenable, Rapid7 and Microsoft publish starting prices. Microsoft Defender Vulnerability Management is priced per user and fits estates that already run Defender."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is there an open-source alternative to Qualys?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -132,10 +140,36 @@
     <div class="article-head">
       <span class="eyebrow">Qualys</span>
       <h1>Qualys alternatives: free, open-source and paid options</h1>
-      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · License, free tier, deployment and pricing, checked against each vendor&#x27;s site and documentation on December 7, 2026</p>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · License, free tier, deployment and pricing, checked against each vendor&#x27;s site and documentation in December 2026</p>
     </div>
 <p><strong>The closest paid alternatives to Qualys VMDR</strong> are Tenable One Vulnerability Management, Rapid7 InsightVM and Microsoft Defender Vulnerability Management. <strong>The main free ones</strong> are OpenVAS (the Greenbone Community Edition) and Wazuh, both open source, and ShadowSecurityScanner, a free desktop app. Qualys has a free tier of its own: <strong>Qualys Community Edition</strong> scans up to 16 internal and 3 external assets plus one web application, and VMDR has a 30-day free trial. Beyond that, Qualys sells by quote.</p>
-<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. The other tools are described from their vendors' own pages and documentation, checked on December 7, 2026; the <a href="#sources">sources</a> are listed at the end.</p></div>
+<div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site. The other tools are described from their vendors' own pages and documentation, checked in December 2026; the <a href="#sources">sources</a> are listed at the end.</p></div>
+<h2 id="distributed">Qualys and other cloud vulnerability platforms for distributed estates</h2>
+<p>With offices, data centers and laptops spread around, the platforms differ less in what they detect than in how they
+reach a machine, where the data ends up and what you pay for. The typical trade-offs:</p>
+<div class="table-wrap" style="margin:16px 0 24px">
+<table class="cmp">
+<thead><tr><th scope="col">Platform</th><th scope="col">Remote laptops</th><th scope="col">Branch offices</th><th scope="col">Where the data lives</th><th scope="col">Unit you pay for</th><th scope="col">Patching</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qualys VMDR</th><td>Cloud Agent</td><td>A scanner appliance per site; virtual ones are unlimited in a VMDR subscription</td><td>Qualys cloud, or a Private Cloud Platform on your premises</td><td>By quote: apps, IP addresses, web applications, users</td><td>Qualys Patch Management, with the same agent</td></tr>
+<tr><th scope="row">Tenable One Vulnerability Management</th><td>Tenable Agent</td><td>A Nessus scanner per site</td><td>Tenable cloud</td><td>Assets: $3,700 a year for 100</td><td>Tenable Patch Management, a separate product</td></tr>
+<tr><th scope="row">Rapid7 InsightVM</th><td>Rapid7 Agent</td><td>A Scan Engine per site, paired with your console</td><td>Your Security Console, plus Rapid7's cloud for agents and dashboards</td><td>Assets: from $1.62 per asset per month for 500</td><td>Remediation projects and tickets; the patches come from your own tools</td></tr>
+<tr><th scope="row">Microsoft Defender Vulnerability Management</th><td>The agent built into Defender for Endpoint</td><td>Network scans of switches, routers and firewalls over SNMP; computers need the agent</td><td>Microsoft cloud</td><td>Users: $2.00 per user per month as an add-on</td><td>Remediation requests to Microsoft Intune</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Agents or scanners.</strong> An agent sees a laptop wherever it is, but not printers, cameras, switches and other
+devices that cannot run one. A scanner sees everything on its site, but only when the machine is there, and it needs
+credentials to look inside.</li>
+<li><strong>One console or your own data.</strong> A cloud console joins the sites without VPNs. If results must not leave your
+systems, the choice narrows to Qualys' Private Cloud Platform, Tenable Security Center, Nexpose or an open-source
+server.</li>
+<li><strong>Per asset or per user.</strong> Per-asset pricing grows with servers and devices, per-user pricing with staff. Count
+both before you compare quotes.</li>
+</ul>
+<p>A few sites and no need for one console? A free scanner run from a laptop at each site, such as
+<a href="../openvas-alternative/">OpenVAS or ShadowSecurityScanner</a>, covers the same network checks without agents.</p>
 <h2 id="what-is-qualys">What is Qualys?</h2>
 <p><strong>Qualys, Inc.</strong> (NASDAQ: QLYS) is a security company founded in 1999 and based in Foster City, California. Qualys calls its cloud platform the Enterprise TruRisk Platform. Its best-known app is <strong>Qualys VMDR</strong> (Vulnerability Management, Detection and Response), introduced in November 2019. VMDR finds assets, scans them for vulnerabilities, ranks the findings with Qualys' TruRisk scoring, which Qualys says draws on more than 25 sources of real-time threat intelligence, and links them to Qualys Patch Management. Its main ways of collecting data:</p>
 <ul>
@@ -147,7 +181,7 @@
 <p>A VMDR subscription includes unlimited virtual scanners, Cloud Agents and passive sensors. Scanner appliances send their results to the Qualys Cloud Platform. For data that must stay on site, Qualys offers a <strong>Private Cloud Platform</strong>: its software on an appliance in your own data center.</p>
 <h2 id="pricing">How Qualys is sold: free tier, trial and pricing</h2>
 <ul>
-<li><strong>Community Edition (free):</strong> unlimited vulnerability scanning of up to 16 internal and 3 external assets, one virtual scanner appliance, detection from the complete Qualys KnowledgeBase, and web application scanning for one URL.</li>
+<li><strong>Community Edition (free):</strong> unlimited vulnerability scanning of up to 16 internal and 3 external assets, one virtual scanner appliance, detection from the complete Qualys KnowledgeBase, and web application scanning for one URL. The limits are from Qualys's Community Edition user guide; the product page no longer lists them.</li>
 <li><strong>Free trial:</strong> 30 days of VMDR.</li>
 <li><strong>Price list:</strong> none on qualys.com. Its subscriptions page says pricing depends on the apps you choose, the number of IP addresses, web applications and user licenses, and asks you to request a quote.</li>
 <li><strong>Public reference prices:</strong> when Qualys announced VMDR in November 2019, it said pricing started at $199 per asset, with a minimum of 32 assets. On AWS Marketplace, where Qualys itself is the seller, a one-month contract for a 128-host VMDR package was listed at $596 on December 7, 2026.</li>
@@ -170,8 +204,8 @@
 <tr><th scope="row">Rapid7 InsightVM</th><td>Proprietary</td><td>None; no self-service trial found</td><td>Security Console and Scan Engines on your servers, paired with Rapid7's cloud; Rapid7 Agent</td><td>Yes</td><td>Console: Windows Server or Linux, x86_64; agent: Windows, macOS, Linux</td></tr>
 <tr><th scope="row">Microsoft Defender Vulnerability Management</th><td>Proprietary</td><td>Trial</td><td>Microsoft Defender portal (cloud); built-in and agentless scanners</td><td>Windows authenticated scan no longer supported</td><td>Windows, macOS, Linux, Android, iOS, network devices</td></tr>
 <tr><th scope="row">OpenVAS (Greenbone Community Edition)</th><td>GPL-2.0 scanner; AGPL-3.0 manager and web UI</td><td>Free</td><td>Self-hosted Linux services; OPENVAS FREE virtual appliance</td><td>SSH and SMB</td><td>Linux; Windows and macOS through the virtual appliance</td></tr>
-<tr><th scope="row">Wazuh</th><td>GPLv2 (4.x)</td><td>Free, self-hosted</td><td>Wazuh server plus an agent on each system</td><td>Not needed: agents report installed packages</td><td>Agents: Linux, Windows, macOS, Solaris, AIX, HP-UX</td></tr>
-<tr><th scope="row">ShadowSecurityScanner</th><td>Free app; core components MIT</td><td>Free; no IP-count limit found in its code</td><td>One desktop app; no server or agents</td><td>SSH patch audit: Debian, Ubuntu, RHEL, AlmaLinux, Rocky Linux; Windows 10, 11 and Server hosts over OpenSSH</td><td>Windows, macOS (Apple Silicon), Linux</td></tr>
+<tr><th scope="row">Wazuh</th><td>AGPL-3.0 engine, mostly GPLv2 otherwise (5.0)</td><td>Free, self-hosted</td><td>Wazuh server plus an agent on each system</td><td>Not needed: agents report installed packages</td><td>Agents: Linux, Windows, macOS</td></tr>
+<tr><th scope="row">ShadowSecurityScanner</th><td>Free app; core components MIT</td><td>Free; no IP-count limit found in its code</td><td>One desktop app; no server or agents</td><td>Missing updates of Linux and macOS over SSH, and of Windows over WinRM, file sharing or SSH</td><td>Windows, macOS (Apple Silicon), Linux</td></tr>
 </tbody>
 </table>
 </div>
@@ -189,10 +223,10 @@
 <p>The Greenbone Community Edition is the source code of Greenbone's vulnerability management stack, also known as OpenVAS: the scanner is GPL-2.0, the manager (gvmd) and web interface (GSA) are AGPL-3.0. It runs authenticated scans with SSH credentials on Linux and Unix and SMB credentials on Windows. You build it from source or run it in containers on Linux, and Greenbone's guides for both say they are not intended for production setups.</p>
 <p><strong>Best for:</strong> an always-on scanner you host yourself. <strong>Watch out for:</strong> several services to set up and keep updated. See <a href="../openvas-alternative/">OpenVAS alternative</a> and <a href="../compare/">Nessus vs OpenVAS</a>.</p>
 <h3>Wazuh: open-source, agent-based</h3>
-<p>Wazuh agents collect each system's operating system and package inventory, and the Wazuh server matches it against vulnerability data from the Wazuh Cyber Threat Intelligence platform, which draws on operating system vendors and public vulnerability databases. Agents run on Linux, Windows, macOS, Solaris, AIX and HP-UX. Wazuh 4.x is GPLv2.</p>
+<p>Wazuh agents collect each system's operating system and package inventory, and the Wazuh server matches it against vulnerability data from the Wazuh Cyber Threat Intelligence platform, which draws on operating system vendors and public vulnerability databases. Agents of Wazuh 5.0, released in December 2026, run on Linux, Windows and macOS; support for Solaris, AIX and HP-UX ended with it. Its engine is AGPL-3.0, and most of the rest is GPLv2.</p>
 <p><strong>Best for:</strong> a self-hosted, agent-based view, similar in approach to Qualys Cloud Agent, without a license fee. <strong>Watch out for:</strong> it works from agent inventories, not network scans, so every system needs an agent.</p>
 <h3>ShadowSecurityScanner: a free desktop scanner</h3>
-<p>A network vulnerability scanner that runs as one app on Windows, macOS (Apple Silicon) and Linux, with no server, no cloud account and no telemetry; scan results stay in a local database. It discovers hosts, sweeps ports with banner grabbing, matches product versions against known CVEs and runs active network and web checks. With SSH credentials it adds a patch audit of Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux, and of Windows 10, 11 and Windows Server hosts that run Microsoft's OpenSSH Server. Every finding carries its <a href="../guides/what-is-epss-and-kev/">EPSS exploit probability and CISA KEV flag</a>, and reports export as PDF, HTML, Markdown, SARIF, XML or CSV. We found no IP-count limit in its code.</p>
+<p>A network vulnerability scanner that runs as one app on Windows, macOS (Apple Silicon) and Linux, with no server, no cloud account and no telemetry; scan results stay in a local database. It discovers hosts, sweeps ports with banner grabbing, matches product versions against known CVEs and runs active network and web checks. With a login it also reports missing updates: of Linux distributions and macOS over SSH, and of Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. Every finding carries its <a href="../guides/what-is-epss-and-kev/">EPSS exploit probability and CISA KEV flag</a>, and reports export as PDF, HTML, Markdown, SARIF, XML or CSV. We found no IP-count limit in its code.</p>
 <p><strong>Best for:</strong> consultants, sysadmins and small teams who scan from a laptop. <strong>Watch out for:</strong> it is one app per user, with no central console and no agents for roaming laptops. It is free to use but not open source; its core components are MIT-licensed.</p>
 <h2 id="free">Free and open-source Qualys alternatives</h2>
 <p>For a <strong>free alternative to Qualys</strong>, start with Qualys Community Edition if 16 internal and 3 external assets are enough. For more, ShadowSecurityScanner is a free desktop scanner (free to use, not open source), while OpenVAS and Wazuh are the open-source options above. Narrower open-source tools:</p>
@@ -208,8 +242,12 @@
 
     <h2 id="sources">Sources</h2>
     <ul>
-      <li><a href="https://www.qualys.com/community-edition" target="_blank" rel="noopener">Qualys: Community Edition</a> (free tier: 16 internal and 3 external assets, one virtual scanner appliance, one web app URL).</li>
+      <li><a href="https://www.qualys.com/community-edition" target="_blank" rel="noopener">Qualys: Community Edition</a> (free tier).</li>
+      <li><a href="https://cdn2.qualys.com/docs/qualys-community-edition-user-guide.pdf" target="_blank" rel="noopener">Qualys: Community Edition user guide (PDF)</a> (16 internal and 3 external assets, one virtual scanner appliance, one web app URL).</li>
       <li><a href="https://www.qualys.com/apps/vulnerability-management-detection-response/" target="_blank" rel="noopener">Qualys: VMDR</a> (TruRisk, included sensors, Patch Management, 30-day trial).</li>
+      <li><a href="https://www.qualys.com/apps/patch-management/" target="_blank" rel="noopener">Qualys: Patch Management</a> (Windows, Linux and Mac patching with the VMDR agent).</li>
+      <li><a href="https://www.tenable.com/products/patch-management" target="_blank" rel="noopener">Tenable: Patch Management</a>.</li>
+      <li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" target="_blank" rel="noopener">Microsoft Learn: remediate vulnerabilities</a> (requests to Intune) and <a href="https://learn.microsoft.com/en-us/defender-endpoint/network-devices" target="_blank" rel="noopener">network devices</a> (authenticated network scans).</li>
       <li><a href="https://www.qualys.com/free-trial-new/vulnerability-management-detection-response" target="_blank" rel="noopener">Qualys: VMDR free trial</a> (30-day trial).</li>
       <li><a href="https://www.qualys.com/subscriptions" target="_blank" rel="noopener">Qualys: Subscriptions</a> (pricing model, quote request, what every subscription includes).</li>
       <li><a href="https://www.qualys.com/company/newsroom/news-releases/usa/qualys-brings-its-market-leading-vulnerability-management-solution-to-the-next-level-introducing-vmdr/" target="_blank" rel="noopener">Qualys: VMDR launch press release, November 19, 2019</a> ($199 per asset, minimum 32).</li>
@@ -237,7 +275,7 @@
       <li><a href="https://docs.greenbone.net/GSM-Manual/gos-25.0/en/scanning.html" target="_blank" rel="noopener">Greenbone manual: scanning</a> (SSH and SMB credentials).</li>
       <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html" target="_blank" rel="noopener">Wazuh documentation: vulnerability detection</a> (agent inventory, CTI platform).</li>
       <li><a href="https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html" target="_blank" rel="noopener">Wazuh documentation: Wazuh agent</a> (agent platforms).</li>
-      <li><a href="https://github.com/wazuh/wazuh" target="_blank" rel="noopener">Wazuh on GitHub</a> (license).</li>
+      <li><a href="https://github.com/wazuh/wazuh/blob/main/LICENSE" target="_blank" rel="noopener">Wazuh on GitHub</a> (license of 5.0).</li>
       <li><a href="https://github.com/projectdiscovery/nuclei" target="_blank" rel="noopener">Nuclei on GitHub</a> (MIT).</li>
       <li><a href="https://github.com/future-architect/vuls" target="_blank" rel="noopener">Vuls on GitHub</a> (GPL-3.0).</li>
     </ul>
@@ -255,6 +293,10 @@
       <details>
         <summary>What are the best alternatives to Qualys VMDR?</summary>
         <p>The closest paid alternatives are Tenable One Vulnerability Management, Rapid7 InsightVM and Microsoft Defender Vulnerability Management. Free options include OpenVAS and Wazuh, which are open source, and ShadowSecurityScanner, a free desktop scanner.</p>
+      </details>
+      <details>
+        <summary>How does Qualys compare with other cloud vulnerability platforms for distributed estates?</summary>
+        <p>Qualys, Tenable and Rapid7 all use an agent on laptops and a scanner at each site. Qualys and Tenable keep the results in their cloud, while Rapid7 InsightVM needs a Security Console on your own server. Qualys sells by quote; Tenable, Rapid7 and Microsoft publish starting prices. Microsoft Defender Vulnerability Management is priced per user and fits estates that already run Defender.</p>
       </details>
       <details>
         <summary>Is there an open-source alternative to Qualys?</summary>
@@ -287,7 +329,7 @@
       <li><a href="../guides/best-free-penetration-testing-tools/">Best free penetration testing tools: 30 picks</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked on December 7, 2026 against the sources above and are for orientation only; prices, limits and product names change, so confirm them with each vendor. Qualys and Qualys VMDR are trademarks of Qualys, Inc. Tenable and Tenable Nessus are registered trademarks of Tenable, Inc. Rapid7 and Nexpose are registered trademarks of Rapid7 LLC. Microsoft Defender is a trademark of the Microsoft group of companies. OpenVAS is a project of Greenbone AG. Other product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked against the sources above on December 7, 2026, and licenses, prices of Tenable, Rapid7 and Microsoft, and patching features again on December 31, 2026. They are for orientation only; prices, limits and product names change, so confirm them with each vendor. Qualys and Qualys VMDR are trademarks of Qualys, Inc. Tenable and Tenable Nessus are registered trademarks of Tenable, Inc. Rapid7 and Nexpose are registered trademarks of Rapid7 LLC. Microsoft Defender is a trademark of the Microsoft group of companies. OpenVAS is a project of Greenbone AG. Other product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">

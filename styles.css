@@ -338,6 +338,8 @@ a.contact-link:hover { border-color: hsl(199 89% 52% / .5); }
 .article h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 10px 0 14px; }
 .article .meta { color: var(--muted); font-size: 13px; }
 .article h2 { font-size: clamp(22px, 3vw, 28px); margin: 38px 0 14px; }
+/* Keep a heading below the sticky header when a link jumps to it. */
+.article h2[id], .article h3[id] { scroll-margin-top: 84px; }
 .article h3 { font-size: 19px; margin: 26px 0 10px; }
 .article p, .article li { color: var(--muted); font-size: 16.5px; line-height: 1.75; }
 .article p { margin: 0 0 16px; }

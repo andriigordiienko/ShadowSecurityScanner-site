@@ -99,7 +99,7 @@
           "name": "What is the best free alternative to Nessus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on how you scan. For a free desktop app with a credentialed patch audit and EPSS and CISA KEV ranking, ShadowSecurityScanner. For an open-source scanning server, OpenVAS (Greenbone Community Edition). For free cloud scanning of a few assets, Qualys Community Edition, which covers 16 internal and 3 external assets."
+            "text": "It depends on how you scan. For a free desktop app that signs in to find missing updates and ranks by EPSS and CISA KEV, ShadowSecurityScanner. For an open-source scanning server, OpenVAS (Greenbone Community Edition). For free cloud scanning of a few assets, Qualys Community Edition, which covers 16 internal and 3 external assets."
           }
         },
         {
@@ -107,7 +107,7 @@
           "name": "Is Nessus Essentials still free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, with limits. As of December 5, 2026, Tenable's page says Nessus Essentials scans up to 5 IP addresses, is for non-commercial use only and uses a 30-day license: to keep scanning you download the free version again, and earlier scan data is not kept. It has no reports or exports, and plugin updates arrive 30 days later than in the paid editions."
+            "text": "Yes, with limits. As of December 31, 2026, Tenable's page says Nessus Essentials scans up to 5 IP addresses, is for non-commercial use only and uses a 30-day license: to keep scanning you download the free version again, and earlier scan data is not kept. It has no reports or exports, and plugin updates arrive 30 days later than in the paid editions."
           }
         },
         {
@@ -123,7 +123,7 @@
           "name": "Does ShadowSecurityScanner support credentialed scans like Nessus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Given SSH credentials, it runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows servers that run Microsoft's OpenSSH, it reads the build and revision and lists the missing Microsoft security updates."
+            "text": "Yes. It signs in to Linux and macOS over SSH, with a key or a password, and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. It runs only commands that read, installs nothing, and reports the missing security updates of each host with their CVEs. It does not audit configurations against CIS benchmarks."
           }
         },
         {
@@ -175,7 +175,7 @@
     <div class="article-head">
       <span class="eyebrow">Nessus alternatives</span>
       <h1>Free and open-source Nessus alternatives: 9 scanners compared</h1>
-      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · License, price, limits and platforms, checked against each vendor's site on December 5, 2026</p>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · License, price, limits and platforms, checked against each vendor's site on December 31, 2026</p>
     </div>
 
     <p>Nessus is the scanner most teams measure others against, but the
@@ -186,18 +186,18 @@
     <strong>Nessus Professional</strong> costs $4,790 for a one-year license on Tenable's store. Below are nine
     alternatives, free and paid, with what each one really allows.</p>
     <div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner is made by the publisher of this site.
-    The other tools are described from their vendors' own pages and documentation, checked on December 5, 2026; the
+    The other tools are described from their vendors' own pages and documentation, checked on December 31, 2026 (Intruder's prices on December 5); the
     <a href="#sources">sources</a> are listed at the end.</p></div>
 
     <h2>Quick picks</h2>
     <ul>
-      <li><strong>Free desktop app with credentialed patch audit and exploit-aware ranking:</strong>
+      <li><strong>Free desktop app that logs in to find missing updates and ranks by exploitation:</strong>
       <a href="#sss">ShadowSecurityScanner</a>.</li>
       <li><strong>Open-source scanning server:</strong> <a href="#openvas">OpenVAS</a>, the Greenbone Community Edition.</li>
       <li><strong>Free cloud scanning for a handful of assets:</strong> <a href="#qualys">Qualys Community Edition</a>.</li>
       <li><strong>Template-based checks in CI pipelines:</strong> <a href="#nuclei">Nuclei</a>.</li>
       <li><strong>Agentless patch audit of Linux servers:</strong> <a href="#vuls">Vuls</a>.</li>
-      <li><strong>Agent-based inventory across many operating systems:</strong> <a href="#wazuh">Wazuh</a>.</li>
+      <li><strong>Agent-based inventory of Linux, Windows and macOS:</strong> <a href="#wazuh">Wazuh</a>.</li>
       <li><strong>Paid and managed:</strong> <a href="#intruder">Intruder</a>; for large estates, <a href="#insightvm">Rapid7 InsightVM</a>.</li>
     </ul>
 
@@ -209,13 +209,13 @@
         </thead>
         <tbody>
           <tr><th scope="row"><a href="#nessus">Nessus Essentials</a> (baseline)</th><td>Proprietary</td><td>Free: 5 IPs, non-commercial, 30-day license, no reports or exports</td><td>Yes</td><td>Windows, macOS, Linux</td></tr>
-          <tr><th scope="row"><a href="#sss">ShadowSecurityScanner</a></th><td>Free app; core components MIT</td><td>Free</td><td>SSH patch audit (Linux; Windows over OpenSSH)</td><td>Windows, macOS, Linux</td></tr>
+          <tr><th scope="row"><a href="#sss">ShadowSecurityScanner</a></th><td>Free app; core components MIT</td><td>Free</td><td>Missing updates of Linux and macOS over SSH, and of Windows over WinRM, file sharing or SSH</td><td>Windows, macOS, Linux</td></tr>
           <tr><th scope="row"><a href="#openvas">OpenVAS (Greenbone Community Edition)</a></th><td>GPL-2.0 scanner; AGPL-3.0 manager and web UI</td><td>Free, with the Community Feed</td><td>SSH and SMB</td><td>Linux; Windows and macOS only as a virtual appliance</td></tr>
           <tr><th scope="row"><a href="#qualys">Qualys Community Edition</a></th><td>Proprietary</td><td>Free: 16 internal and 3 external assets, 1 web app</td><td>Supported in Qualys VMDR</td><td>Qualys cloud, plus a virtual scanner appliance</td></tr>
           <tr><th scope="row"><a href="#nuclei">Nuclei</a></th><td>MIT</td><td>Free</td><td>Not for host patch audits</td><td>Windows, macOS, Linux</td></tr>
           <tr><th scope="row"><a href="#nmap">Nmap with the vulners script</a></th><td>Nmap Public Source License</td><td>Free</td><td>No: matches versions it detects</td><td>Windows, macOS, Linux</td></tr>
           <tr><th scope="row"><a href="#vuls">Vuls</a></th><td>GPL-3.0</td><td>Free</td><td>Yes, agentless over SSH</td><td>Linux scan host</td></tr>
-          <tr><th scope="row"><a href="#wazuh">Wazuh</a></th><td>GPLv2 (4.x)</td><td>Free, self-hosted</td><td>Agent inventory, no network scan</td><td>Agents for Linux, Windows, macOS, Solaris, AIX, HP-UX</td></tr>
+          <tr><th scope="row"><a href="#wazuh">Wazuh</a></th><td>AGPL-3.0 engine, mostly GPLv2 otherwise (5.0)</td><td>Free, self-hosted</td><td>Agent inventory, no network scan</td><td>Server on Linux; agents for Linux, Windows, macOS</td></tr>
           <tr><th scope="row"><a href="#intruder">Intruder</a></th><td>Proprietary</td><td>Free plan; paid from $239/month billed annually</td><td>Internal targets via agents (Pro, Enterprise)</td><td>Intruder's cloud; agents on Windows, macOS, Linux</td></tr>
           <tr><th scope="row"><a href="#insightvm">Rapid7 InsightVM</a></th><td>Proprietary</td><td>No public free trial found</td><td>Yes</td><td>On-premises Security Console plus Rapid7's platform</td></tr>
         </tbody>
@@ -232,9 +232,8 @@
     <h3 id="sss">ShadowSecurityScanner — a free desktop scanner</h3>
     <p>A network vulnerability scanner that runs as one app on Windows, macOS (Apple Silicon) and Linux, with no server,
     no cloud account and no telemetry. It finds open ports, identifies services by their banners, matches product
-    versions against known vulnerabilities and runs active network and web checks. With SSH credentials it adds a
-    <strong>patch audit</strong>: the security advisories a host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and
-    Rocky Linux, and missing Microsoft security updates on Windows servers that run OpenSSH. Every finding carries its
+    versions against known vulnerabilities and runs active network and web checks. With a login it also reports <strong>missing updates</strong>: of Linux distributions and macOS over SSH, and of Windows 10, 11
+    and Windows Server over WinRM, file sharing or SSH. Every finding carries its
     <a href="../guides/what-is-epss-and-kev/">EPSS exploit probability and CISA KEV status</a>, scan diffing shows what
     is new, regressed or resolved, and reports export as PDF, HTML, Markdown, SARIF, XML or CSV, with an indicative
     mapping to PCI DSS 4.0, CIS Controls v8 and NIST SP 800-53.
@@ -247,8 +246,8 @@
     Community Edition is open source: the scanner is GPL-2.0, the manager (gvmd) and the web interface (GSA) are
     AGPL-3.0. It supports authenticated scans with SSH and SMB credentials and can produce delta reports between two
     scans. It runs as several Linux services, built from source or run as containers, and Greenbone notes that both
-    setups are not intended for production. The free Community Feed lacks Greenbone's in-house tests, CIS benchmark
-    checks and EPSS-based prioritization, which are part of the paid Enterprise Feed; Greenbone's OPENVAS BASIC costs
+    setups are not intended for production. The free Community Feed lacks checks for enterprise software
+    and network gear, CIS benchmarks and EPSS-based prioritization, which are part of the paid Enterprise Feed; Greenbone's OPENVAS BASIC costs
     &euro;2,524 a year for fewer than 150 assets.
     <br /><strong>Best for:</strong> an always-on scanning server you host and maintain yourself.
     <br /><strong>Watch out for:</strong> setup and upkeep. More in <a href="../compare/">Nessus vs OpenVAS</a> and
@@ -259,7 +258,8 @@
     run from Qualys' cloud scanners. The paid VMDR product supports authenticated scanning and adds CIS benchmark
     evaluations and PCI ASV assessments.
     <br /><strong>Best for:</strong> trying a cloud-managed scanner on a small environment.
-    <br /><strong>Watch out for:</strong> scan data lives in Qualys' cloud, and the asset caps are small.</p>
+    <br /><strong>Watch out for:</strong> scan data lives in Qualys' cloud, and the asset caps are small. More options are in
+    <a href="../qualys-alternative/">Qualys alternatives</a>.</p>
     <h3 id="nuclei">Nuclei — fast template-based checks</h3>
     <p>ProjectDiscovery's MIT-licensed scanner runs YAML templates against hosts and URLs: known CVEs,
     misconfigurations, exposed panels and default logins. Templates cover HTTP, DNS, TCP, SSL, WebSocket, headless
@@ -283,8 +283,8 @@
     <h3 id="wazuh">Wazuh — agent-based vulnerability detection</h3>
     <p>Wazuh agents collect each system's operating system and package inventory, and the Wazuh server matches it
     against vulnerability data from sources including Microsoft security updates, NVD, OSV and CISA. Agents exist for
-    Linux, Windows, macOS, Solaris, AIX and HP-UX. Version 4.x is GPLv2; the main branch moves the engine to
-    AGPL-3.0-or-later.
+    Linux, Windows and macOS; version 5.0 (December 2026) dropped Solaris, AIX and HP-UX. Its engine is AGPL-3.0-or-later and
+    most of the rest GPLv2.
     <br /><strong>Best for:</strong> teams that already want a self-hosted SIEM and XDR platform.
     <br /><strong>Watch out for:</strong> it needs an agent on every system and a server to run; it is not a network
     scanner.</p>
@@ -302,20 +302,20 @@
     Essentials. We found no public free trial: Rapid7's trial and download pages redirect to the product page, which
     offers a demo. Nexpose, Rapid7's on-premises scanner, is still sold; its free Community Edition no longer has a page.
     <br /><strong>Best for:</strong> large organizations that want vulnerability management with a vendor behind it.
-    <br /><strong>Watch out for:</strong> pricing is by quote.</p>
+    <br /><strong>Watch out for:</strong> the size it is made for: Rapid7's pricing page lists InsightVM from $1.62 per asset per
+    month for 500 assets. See <a href="../rapid7-alternative/">Rapid7 alternatives</a>.</p>
 
     <h2 id="open-source">Is Nessus open source?</h2>
     <p>No. Nessus was released under the GPL up to version 2.x. Tenable stopped publishing it under an open-source
     license with Nessus 3, released in January 2006 (Greenbone dates the decision to 2005). OpenVAS started as a fork of
     the last open-source Nessus code. Every current Nessus edition, including the free Essentials, is proprietary.
     The open-source Nessus alternatives on this page are <a href="#openvas">OpenVAS</a> (GPL-2.0 and AGPL-3.0),
-    <a href="#nuclei">Nuclei</a> (MIT), <a href="#vuls">Vuls</a> (GPL-3.0) and <a href="#wazuh">Wazuh</a> (GPLv2 in
-    version 4.x). For a longer list, see <a href="../open-source-vulnerability-scanner/">open-source vulnerability scanners</a>.</p>
+    <a href="#nuclei">Nuclei</a> (MIT), <a href="#vuls">Vuls</a> (GPL-3.0) and <a href="#wazuh">Wazuh</a> (AGPL-3.0 engine,
+    mostly GPLv2 otherwise). For a longer list, see <a href="../open-source-vulnerability-scanner/">open-source vulnerability scanners</a>.</p>
 
     <h2>When ShadowSecurityScanner is, and is not, the right Nessus alternative</h2>
     <p><strong>It fits</strong> when one person or a small team scans networks they are authorized to test, wants
-    results ranked by real-world exploitation rather than CVSS alone, needs a patch audit of Linux or Windows servers
-    over SSH, works on Windows or a Mac as well as Linux, or must keep scan data on their own machine. SARIF export
+    results ranked by real-world exploitation rather than CVSS alone, needs the missing updates of Linux, Windows or macOS hosts without installing an agent, works on Windows or a Mac as well as Linux, or must keep scan data on their own machine. SARIF export
     puts findings into GitHub code scanning and other CI tools.</p>
     <p><strong>Look elsewhere</strong> when you need CIS benchmark configuration audits (Nessus Professional, or the
     Greenbone Enterprise Feed), a central server that many users share, agents on endpoints (Wazuh, Qualys or Tenable's
@@ -345,11 +345,11 @@
     <div class="faq">
       <details>
         <summary>What is the best free alternative to Nessus?</summary>
-        <p>It depends on how you scan. For a free desktop app with a credentialed patch audit and EPSS and CISA KEV ranking, ShadowSecurityScanner. For an open-source scanning server, OpenVAS (Greenbone Community Edition). For free cloud scanning of a few assets, Qualys Community Edition, which covers 16 internal and 3 external assets.</p>
+        <p>It depends on how you scan. For a free desktop app that signs in to find missing updates and ranks by EPSS and CISA KEV, ShadowSecurityScanner. For an open-source scanning server, OpenVAS (Greenbone Community Edition). For free cloud scanning of a few assets, Qualys Community Edition, which covers 16 internal and 3 external assets.</p>
       </details>
       <details>
         <summary>Is Nessus Essentials still free?</summary>
-        <p>Yes, with limits. As of December 5, 2026, Tenable&#x27;s page says Nessus Essentials scans up to 5 IP addresses, is for non-commercial use only and uses a 30-day license: to keep scanning you download the free version again, and earlier scan data is not kept. It has no reports or exports, and plugin updates arrive 30 days later than in the paid editions.</p>
+        <p>Yes, with limits. As of December 31, 2026, Tenable&#x27;s page says Nessus Essentials scans up to 5 IP addresses, is for non-commercial use only and uses a 30-day license: to keep scanning you download the free version again, and earlier scan data is not kept. It has no reports or exports, and plugin updates arrive 30 days later than in the paid editions.</p>
       </details>
       <details>
         <summary>Is Nessus open source?</summary>
@@ -357,7 +357,7 @@
       </details>
       <details>
         <summary>Does ShadowSecurityScanner support credentialed scans like Nessus?</summary>
-        <p>Yes. Given SSH credentials, it runs one read-only command and reports the security advisories the host has not installed on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux. On Windows servers that run Microsoft&#x27;s OpenSSH, it reads the build and revision and lists the missing Microsoft security updates.</p>
+        <p>Yes. It signs in to Linux and macOS over SSH, with a key or a password, and to Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. It runs only commands that read, installs nothing, and reports the missing security updates of each host with their CVEs. It does not audit configurations against CIS benchmarks.</p>
       </details>
       <details>
         <summary>Can I use a Nessus alternative commercially?</summary>
@@ -384,7 +384,7 @@
       <li><a href="../guides/best-free-penetration-testing-tools/">Best free penetration testing tools: 30 picks</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked on December 5, 2026 against the sources above and are for orientation only; prices and limits change, so confirm them with each vendor. Nessus is a trademark of Tenable, Inc. Product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked on December 31, 2026 against the sources above, except Intruder's prices (December 5, 2026), and are for orientation only; prices and limits change, so confirm them with each vendor. Nessus is a trademark of Tenable, Inc. Product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">

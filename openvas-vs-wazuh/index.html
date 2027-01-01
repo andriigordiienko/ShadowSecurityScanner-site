@@ -6,14 +6,14 @@
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
   <title>OpenVAS vs Wazuh: Network Scanning vs Agent-Based Detection</title>
-  <meta name="description" content="OpenVAS vs Wazuh: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both." />
+  <meta name="description" content="OpenVAS vs Wazuh 5.0: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/openvas-vs-wazuh/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="OpenVAS vs Wazuh: Network Scanning vs Agent-Based Detection" />
-  <meta property="og:description" content="OpenVAS vs Wazuh: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both." />
+  <meta property="og:description" content="OpenVAS vs Wazuh 5.0: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/openvas-vs-wazuh/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,7 @@
     {
       "@type": "TechArticle",
       "headline": "OpenVAS vs Wazuh: network scanning vs agent-based vulnerability detection",
-      "description": "OpenVAS vs Wazuh: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both.",
+      "description": "OpenVAS vs Wazuh 5.0: OpenVAS scans hosts over the network; Wazuh agents report installed software for CVE matching. What each finds, and how to use both.",
       "author": {
         "@type": "Person",
         "name": "Andrii Gordiienko",
@@ -64,7 +64,15 @@
           "name": "How does Wazuh vulnerability detection work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each agent's Syscollector module sends the endpoint's OS and package inventory to the Wazuh server, which flags packages whose versions fall within a CVE's affected range, using data from the Wazuh CTI platform. Since Wazuh 4.8.0 the module uses this central feed and stores results in the Wazuh indexer."
+            "text": "Each agent's Syscollector module sends the endpoint's OS and package inventory to the Wazuh manager, which compares it with CVE data from the Wazuh CTI platform. The dashboard shows the full inventory of vulnerable packages and, separately, findings for what was newly detected or resolved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changed in Wazuh 5.0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wazuh 5.0, released on December 15, 2026, reports vulnerabilities as findings instead of alerts, supports CVSS 4.0, moves the manager's configuration to /etc/wazuh-manager, and drops agentless monitoring, syslog input on the manager and agents for Solaris, AIX and HP-UX. Its analysis engine is AGPL-3.0."
           }
         },
         {
@@ -72,7 +80,7 @@
           "name": "Can Wazuh and OpenVAS be used together?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, and they complement each other: Wazuh covers endpoints with agents, OpenVAS covers what is reachable on the network. We found no ready-made connector in either vendor's documentation, so sending OpenVAS results to Wazuh is integration work, for example exporting reports and forwarding them over syslog."
+            "text": "Yes, and they complement each other: Wazuh covers endpoints with agents, OpenVAS covers what is reachable on the network. We found no ready-made connector in either vendor's documentation, so sending OpenVAS results to Wazuh is integration work, for example a script that writes each report as log lines a Wazuh agent reads."
           }
         },
         {
@@ -88,7 +96,7 @@
           "name": "Are OpenVAS and Wazuh free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both are free and open source. The OpenVAS scanner is GPL-2.0 and Greenbone's manager and web interface are AGPL-3.0; Wazuh 4.14 is GPLv2, with its indexer and dashboard under Apache 2.0. Greenbone sells the Enterprise Feed and appliances; Wazuh sells Wazuh Cloud and support."
+            "text": "Both are free and open source. The OpenVAS scanner is GPL-2.0 and Greenbone's manager and web interface are AGPL-3.0. In Wazuh 5.0 the analysis engine is AGPL-3.0, most of the rest GPLv2, and the indexer and dashboard Apache 2.0. Greenbone sells the Enterprise Feed and appliances; Wazuh sells Wazuh Cloud and support."
           }
         }
       ]
@@ -132,14 +140,14 @@
     <div class="article-head">
       <span class="eyebrow">Comparison</span>
       <h1>OpenVAS vs Wazuh: network scanning vs agent-based vulnerability detection</h1>
-      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Greenbone&#x27;s and Wazuh&#x27;s documentation and repositories on December 7, 2026</p>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Greenbone&#x27;s and Wazuh&#x27;s documentation and repositories · Wazuh facts updated for version 5.0 on December 31, 2026</p>
     </div>
 <p><strong>They answer different questions.</strong> OpenVAS, the scanner in Greenbone's Community Edition, is
 a network vulnerability scanner: it probes the hosts you point it at and runs vulnerability tests from Greenbone's feed,
 and with SSH or SMB credentials it also checks installed patches. Wazuh is a security platform (SIEM and XDR) whose
 Vulnerability Detection module does not scan the network: Wazuh agents report each endpoint's installed software, and
-the Wazuh server matches that inventory against Wazuh's CVE feed. "Wazuh vs OpenVAS" is less a choice between rivals
-than a question of which view you are missing. Facts below were checked on December 7, 2026.</p>
+the Wazuh manager matches that inventory against Wazuh's CVE feed. "Wazuh vs OpenVAS" is less a choice between rivals
+than a question of which view you are missing. Greenbone facts were checked on December 7, 2026, and Wazuh facts on December 31, 2026 for version 5.0.</p>
 <div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner, described <a href="#desktop-scanner">near the
 end</a>, is made by the publisher of this site. The Greenbone and Wazuh facts come from their documentation and
 repositories, listed under <a href="#sources">Sources</a>.</p></div>
@@ -151,13 +159,13 @@ repositories, listed under <a href="#sources">Sources</a>.</p></div>
     <tbody>
       <tr><th scope="row">What it is</th><td>Network vulnerability scanner with a manager (gvmd) and web interface (GSA)</td><td>SIEM and XDR platform; vulnerability detection is one module</td></tr>
       <tr><th scope="row">Approach</th><td>Scans hosts over the network; optional logins over SSH, SMB and other protocols</td><td>Agent-based: agents collect the software inventory; no network scanning</td></tr>
-      <tr><th scope="row">How it finds vulnerabilities</th><td>Runs vulnerability tests (VTs) against each target; with credentials, compares installed packages with known vulnerable versions</td><td>The server matches each agent's OS and package inventory against CVE data from the Wazuh CTI platform; Windows hotfixes are taken into account</td></tr>
-      <tr><th scope="row">What it sees</th><td>Anything reachable on the network: servers, PCs, appliances, routers, VoIP devices, printers</td><td>Endpoints with a Wazuh agent; detection is officially supported for Windows, macOS and major Linux distributions</td></tr>
+      <tr><th scope="row">How it finds vulnerabilities</th><td>Runs vulnerability tests (VTs) against each target; with credentials, compares installed packages with known vulnerable versions</td><td>The manager matches each agent's OS and package inventory against CVE data from the Wazuh CTI platform; installed Windows updates are taken into account</td></tr>
+      <tr><th scope="row">What it sees</th><td>Anything reachable on the network: servers, PCs, appliances, routers, VoIP devices, printers</td><td>Endpoints with a Wazuh agent: Linux, Windows and macOS</td></tr>
       <tr><th scope="row">Blind spots</th><td>Hosts it cannot reach; installed software that exposes nothing, unless you scan with credentials</td><td>Devices that cannot run an agent; how a host looks from the network</td></tr>
-      <tr><th scope="row">Deployment</th><td>Scanner, gvmd with PostgreSQL, GSA and feed sync on Linux, from source, containers or Kali packages; or the OPENVAS FREE VM</td><td>Wazuh server, indexer and dashboard (one host with 4 vCPUs and 8 GiB RAM for up to 25 agents), plus an agent per endpoint</td></tr>
-      <tr><th scope="row">License</th><td>GPL-2.0 scanner; AGPL-3.0 manager and web interface</td><td>GPLv2 (Wazuh 4.14); indexer and dashboard Apache 2.0</td></tr>
+      <tr><th scope="row">Deployment</th><td>Scanner, gvmd with PostgreSQL, GSA and feed sync on Linux, from source, containers or Kali packages; or the OPENVAS FREE VM</td><td>Wazuh manager, indexer and dashboard on Linux (one host with 4 vCPUs, 8 GB RAM and 120 GB of storage for up to 25 agents), plus an agent per endpoint</td></tr>
+      <tr><th scope="row">License</th><td>GPL-2.0 scanner; AGPL-3.0 manager and web interface</td><td>Wazuh 5.0: analysis engine AGPL-3.0, most of the rest GPLv2; indexer and dashboard Apache 2.0</td></tr>
       <tr><th scope="row">Vulnerability data</th><td>Free Community Feed, updated daily; paid Enterprise Feed</td><td>Wazuh CTI, built from OS vendor feeds, Microsoft Security Updates, NVD, OSV and CISA; offline copy possible</td></tr>
-      <tr><th scope="row">Prioritization</th><td>CVSS severity and Quality of Detection; EPSS only with the Enterprise Feed</td><td>CVSS score and severity per CVE</td></tr>
+      <tr><th scope="row">Prioritization</th><td>CVSS severity and Quality of Detection; EPSS only with the Enterprise Feed</td><td>CVSS score and severity per CVE, including CVSS 4.0 since version 5.0</td></tr>
       <tr><th scope="row">Configuration checks</th><td>CIS benchmarks only with the Enterprise Feed; BSI IT-Grundschutz in both feeds</td><td>Security Configuration Assessment with policies mostly based on CIS benchmarks</td></tr>
       <tr><th scope="row">Paid options</th><td>Enterprise Feed; OPENVAS BASIC &euro;2,524 a year for fewer than 150 assets; OPENVAS SCAN</td><td>Wazuh Cloud, professional support, consulting</td></tr>
     </tbody>
@@ -165,23 +173,33 @@ repositories, listed under <a href="#sources">Sources</a>.</p></div>
 </div>
 
 <h2 id="wazuh-vulnerability-detection">How Wazuh vulnerability detection works</h2>
-<p>The Vulnerability Detection module runs on the Wazuh server and is enabled by default. Its input is the inventory that
-each agent's Syscollector module collects: the operating system, installed packages and applications, and, on Windows,
-installed hotfixes. The server correlates that inventory with CVE data from the Wazuh Cyber Threat Intelligence (CTI)
-platform, which consolidates advisories from AlmaLinux, Amazon Linux, Arch Linux, Canonical, Debian, Fedora, Oracle
-Linux, Red Hat, Rocky Linux and SUSE, plus Microsoft Security Updates, NVD, OSV and CISA. A package is flagged when its
-version falls within a CVE's affected range. Results are stored in the Wazuh indexer and shown in the dashboard under
-Threat intelligence &gt; Vulnerability Detection, as an inventory and as alerts with each CVE's CVSS score and
-severity.</p>
-<p>This design dates from Wazuh 4.8.0 (June 12, 2024). That release stopped the module from downloading vendor feeds and
-NVD itself, switched it to the centralized CTI feed, made a connection to the Wazuh indexer mandatory and renamed
-Vulnerability Detector to Vulnerability Detection. The current release on December 7, 2026 was 4.14.11 (November 25,
-2026); Wazuh 5.0 was in release candidates, and its LICENSE file puts the new analysis engine under AGPL-3.0 while the
-rest stays GPLv2, with some shared libraries dual-licensed. Servers without Internet access can use an offline copy of
-the vulnerability repository.</p>
+<p>The Vulnerability Detection module runs on the Wazuh manager and is enabled by default. Its input is the inventory that
+each agent's Syscollector module collects: the operating system, installed packages and, on Windows, installed hotfixes.
+The manager compares that inventory with CVE data from the Wazuh Cyber Threat Intelligence (CTI) platform, which
+consolidates advisories from AlmaLinux, Amazon Linux, Arch Linux, Canonical, Debian, Fedora, Oracle Linux, Red Hat, Rocky
+Linux and SUSE, plus Microsoft Security Updates, NVD, OSV and CISA. The indexer synchronizes the CTI data and hands it to
+the manager; without Internet access it works from a snapshot in the indexer package. Results are in the dashboard under
+Threat intelligence &gt; Vulnerability Detection.</p>
 <p>Two consequences matter in a comparison. Coverage stops at the agent: a printer, switch or camera that cannot run one
-has no inventory to match. And Wazuh's documentation notes that some changes raise no alert, for example the first
-inventory sync of an agent, so the vulnerability inventory, not the alert stream, is the complete picture.</p>
+has no inventory to match. And there are two views of the results. The <strong>Inventory</strong> tab is the complete
+picture of what is vulnerable now; the <strong>Findings</strong> tab lists only what Wazuh newly detects or resolves, and
+the first scan of an agent creates no findings at all.</p>
+
+<h2 id="wazuh-5">What Wazuh 5.0 changed for vulnerability detection</h2>
+<p>Wazuh 5.0.0 was released on December 15, 2026, together with 4.14.12 for those who stay on the 4.x series. If you
+followed a guide written for 4.x, note these differences:</p>
+<ul>
+  <li><strong>Findings instead of alerts.</strong> Newly detected and resolved vulnerabilities are findings in the
+  indexer, and CVSS 4.0 scores are supported.</li>
+  <li><strong>New paths.</strong> The module is configured in
+  <code>/etc/wazuh-manager/wazuh-manager.conf</code>; by default it refreshes the feed every 60 minutes.</li>
+  <li><strong>Fewer agent platforms.</strong> Agents run on Linux, Windows and macOS. Support for Solaris, AIX and HP-UX
+  has ended.</li>
+  <li><strong>No agentless monitoring and no syslog input on the manager.</strong> Firewalls, switches and routers send
+  their syslog messages to a Linux host that runs an agent.</li>
+  <li><strong>License.</strong> The new analysis engine is AGPL-3.0; most of the rest stays GPLv2.</li>
+</ul>
+<p>None of this turns Wazuh into a network scanner: devices without an agent still have no vulnerability inventory.</p>
 
 <h2 id="openvas-scanning">How OpenVAS scans</h2>
 <p>The OpenVAS scanner runs vulnerability tests against target systems, using Greenbone's free Community Feed or the paid
@@ -198,19 +216,20 @@ prioritization. Greenbone also offers agent-based scanning, as a technology prev
 suggest:</p>
 <ul>
   <li><strong>Wazuh</strong> covers servers and laptops with an agent, including laptops away from the office as long as
-  their agent reaches the Wazuh server, and software that opens no port, such as browsers.</li>
+  their agent reaches the Wazuh manager, and software that opens no port, such as browsers.</li>
   <li><strong>OpenVAS</strong> covers devices that cannot run an agent and shows what each host exposes to the
   network.</li>
   <li><strong>Configuration:</strong> Wazuh's Security Configuration Assessment ships CIS-based policies at no cost; in
   OpenVAS, CIS checks need the Enterprise Feed.</li>
 </ul>
-<p>We found no ready-made connector between the two in either vendor's documentation. Wazuh accepts logs over syslog and
-through API integrations, and Greenbone exports results in report formats such as XML and CSV or through its GMP API, so
-linking them is integration work you build and maintain.</p>
+<p>We found no ready-made connector between the two in either vendor's documentation. A Wazuh agent can read log
+files, and Greenbone exports results in report formats such as XML and CSV or through its GMP API, so linking them is
+integration work you build and maintain, for example a script that turns each OpenVAS report into log lines an agent
+reads.</p>
 
 <h2 id="is-openvas-good">Is OpenVAS good?</h2>
 <p>For network scanning, yes, with conditions. It is actively developed open-source software (Greenbone's scanner and
-manager repositories were updated on December 7, 2026), the Community Feed is free and updated daily, it supports
+manager repositories were updated in the last days of December 2026), the Community Feed is free and updated daily, it supports
 authenticated scans, and it builds delta reports between two scans of the same task. The conditions: it is a
 multi-service Linux stack to install and keep running, Greenbone does not intend its community guides for production,
 support comes only with a paid product, and the free feed leaves out enterprise software, CIS checks and EPSS. For more
@@ -220,8 +239,8 @@ on that trade-off, see the <a href="../openvas-alternative/">OpenVAS alternative
 <h2 id="desktop-scanner">Where a desktop scanner fits</h2>
 <p>Wazuh needs a server and an agent on every endpoint; OpenVAS needs a Linux stack. If you want a network scan without
 either, <a href="../">ShadowSecurityScanner</a> is a free desktop app for Windows, macOS (Apple Silicon) and Linux.
-Like OpenVAS, it scans from the network, and with SSH credentials it reports missing security updates on Debian, Ubuntu,
-RHEL, AlmaLinux and Rocky Linux and on Windows 10, 11 and Windows Server hosts that run Microsoft's OpenSSH Server. Every finding carries its
+Like OpenVAS, it scans from the network, and with a login it reports missing updates of
+Linux distributions and macOS over SSH, and of Windows 10, 11 and Windows Server over WinRM, file sharing or SSH. Every finding carries its
 <a href="../guides/what-is-epss-and-kev/">EPSS probability and CISA KEV flag</a>, and scan diffing shows what is
 new, regressed or resolved since the last run.</p>
 <p>It does not replace Wazuh's agents: it has no agents for roaming laptops and no central console for several scanners,
@@ -238,17 +257,13 @@ agent, and you can run a Linux stack.</p>
 
     <h2 id="sources">Sources</h2>
     <ul>
-      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html" target="_blank" rel="noopener">Wazuh: Vulnerability detection</a> (agent inventory, CTI and offline repositories).</li>
-      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html" target="_blank" rel="noopener">Wazuh: How vulnerability detection works</a> (Syscollector, CTI sources, hotfixes, alert generation, compatibility matrix).</li>
-      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/configuring-scans.html" target="_blank" rel="noopener">Wazuh: Vulnerability detection configuration</a> (enabled by default, indexer connector).</li>
-      <li><a href="https://documentation.wazuh.com/current/release-notes/release-4-8-0.html" target="_blank" rel="noopener">Wazuh: 4.8.0 release notes</a> (refactor to the CTI feed, June 12, 2024).</li>
-      <li><a href="https://documentation.wazuh.com/current/release-notes/index.html" target="_blank" rel="noopener">Wazuh: release notes</a> (4.14.11, November 25, 2026).</li>
-      <li><a href="https://documentation.wazuh.com/current/getting-started/components/index.html" target="_blank" rel="noopener">Wazuh: components</a> (server, indexer, dashboard, agent platforms).</li>
-      <li><a href="https://documentation.wazuh.com/current/quickstart.html" target="_blank" rel="noopener">Wazuh: quickstart</a> (hardware, supported systems, licenses).</li>
+      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/how-it-works.html" target="_blank" rel="noopener">Wazuh: How vulnerability detection works</a> (Syscollector, CTI sources, inventory and findings).</li>
+      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/configuring-scans.html" target="_blank" rel="noopener">Wazuh: Vulnerability detection configuration</a> (enabled by default, paths, offline feed).</li>
+      <li><a href="https://documentation.wazuh.com/current/release-notes/release-5-0-0.html" target="_blank" rel="noopener">Wazuh: 5.0.0 release notes</a> (CVSS 4.0, removed components).</li>
+      <li><a href="https://documentation.wazuh.com/current/getting-started/components/index.html" target="_blank" rel="noopener">Wazuh: components</a> (manager, indexer, dashboard, agent; no agentless monitoring or syslog input).</li>
+      <li><a href="https://documentation.wazuh.com/current/quickstart.html" target="_blank" rel="noopener">Wazuh: quickstart</a> (hardware, supported systems).</li>
       <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html" target="_blank" rel="noopener">Wazuh: Security Configuration Assessment</a> (CIS-based policies).</li>
-      <li><a href="https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html" target="_blank" rel="noopener">Wazuh: log data collection</a> (syslog and API integrations).</li>
-      <li><a href="https://github.com/wazuh/wazuh/blob/v4.14.11/LICENSE" target="_blank" rel="noopener">Wazuh: LICENSE at v4.14.11</a> (GPLv2; the indexer and dashboard repositories are Apache-2.0).</li>
-      <li><a href="https://github.com/wazuh/wazuh/blob/v5.0.0-rc3/LICENSE" target="_blank" rel="noopener">Wazuh: LICENSE at v5.0.0-rc3</a> (engine under AGPL-3.0; release candidate of December 4, 2026).</li>
+      <li><a href="https://github.com/wazuh/wazuh/releases/tag/v5.0.0" target="_blank" rel="noopener">Wazuh: release v5.0.0</a> (December 15, 2026) and its <a href="https://github.com/wazuh/wazuh/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE file</a> (engine AGPL-3.0; the indexer and dashboard repositories are Apache-2.0).</li>
       <li><a href="https://greenbone.github.io/docs/latest/architecture.html" target="_blank" rel="noopener">Greenbone: architecture</a> (scanner, gvmd, GSA, Notus, feeds).</li>
       <li><a href="https://greenbone.github.io/docs/latest/glossary.html" target="_blank" rel="noopener">Greenbone: glossary</a> (Community Feed updated daily).</li>
       <li><a href="https://greenbone.github.io/docs/latest/22.4/container/index.html" target="_blank" rel="noopener">Greenbone: Community Containers guide</a> (Linux distributions, not for production).</li>
@@ -273,11 +288,15 @@ agent, and you can run a Linux stack.</p>
       </details>
       <details>
         <summary>How does Wazuh vulnerability detection work?</summary>
-        <p>Each agent&#x27;s Syscollector module sends the endpoint&#x27;s OS and package inventory to the Wazuh server, which flags packages whose versions fall within a CVE&#x27;s affected range, using data from the Wazuh CTI platform. Since Wazuh 4.8.0 the module uses this central feed and stores results in the Wazuh indexer.</p>
+        <p>Each agent&#x27;s Syscollector module sends the endpoint&#x27;s OS and package inventory to the Wazuh manager, which compares it with CVE data from the Wazuh CTI platform. The dashboard shows the full inventory of vulnerable packages and, separately, findings for what was newly detected or resolved.</p>
+      </details>
+      <details>
+        <summary>What changed in Wazuh 5.0?</summary>
+        <p>Wazuh 5.0, released on December 15, 2026, reports vulnerabilities as findings instead of alerts, supports CVSS 4.0, moves the manager&#x27;s configuration to /etc/wazuh-manager, and drops agentless monitoring, syslog input on the manager and agents for Solaris, AIX and HP-UX. Its analysis engine is AGPL-3.0.</p>
       </details>
       <details>
         <summary>Can Wazuh and OpenVAS be used together?</summary>
-        <p>Yes, and they complement each other: Wazuh covers endpoints with agents, OpenVAS covers what is reachable on the network. We found no ready-made connector in either vendor&#x27;s documentation, so sending OpenVAS results to Wazuh is integration work, for example exporting reports and forwarding them over syslog.</p>
+        <p>Yes, and they complement each other: Wazuh covers endpoints with agents, OpenVAS covers what is reachable on the network. We found no ready-made connector in either vendor&#x27;s documentation, so sending OpenVAS results to Wazuh is integration work, for example a script that writes each report as log lines a Wazuh agent reads.</p>
       </details>
       <details>
         <summary>Is OpenVAS good?</summary>
@@ -285,7 +304,7 @@ agent, and you can run a Linux stack.</p>
       </details>
       <details>
         <summary>Are OpenVAS and Wazuh free?</summary>
-        <p>Both are free and open source. The OpenVAS scanner is GPL-2.0 and Greenbone&#x27;s manager and web interface are AGPL-3.0; Wazuh 4.14 is GPLv2, with its indexer and dashboard under Apache 2.0. Greenbone sells the Enterprise Feed and appliances; Wazuh sells Wazuh Cloud and support.</p>
+        <p>Both are free and open source. The OpenVAS scanner is GPL-2.0 and Greenbone&#x27;s manager and web interface are AGPL-3.0. In Wazuh 5.0 the analysis engine is AGPL-3.0, most of the rest GPLv2, and the indexer and dashboard Apache 2.0. Greenbone sells the Enterprise Feed and appliances; Wazuh sells Wazuh Cloud and support.</p>
       </details>
     </div>
 
@@ -305,7 +324,7 @@ agent, and you can run a Linux stack.</p>
       <li><a href="../guides/epss-vs-cvss-vs-kev/">EPSS vs CVSS vs KEV</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Comparison of publicly documented features, checked on December 7, 2026 and for orientation only; verify current capabilities with each project. Wazuh is a trademark of Wazuh, Inc. Greenbone and OPENVAS are trademarks of Greenbone AG. Other product names belong to their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Comparison of publicly documented features, checked on December 7, 2026 for Greenbone and on December 31, 2026 for Wazuh 5.0, for orientation only; verify current capabilities with each project. Wazuh is a trademark of Wazuh, Inc. Greenbone and OPENVAS are trademarks of Greenbone AG. Other product names belong to their respective owners.</p>
   </article>
 
   <footer class="site-footer">

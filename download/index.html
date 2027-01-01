@@ -90,6 +90,31 @@
       </table>
     </div>
 
+    <h2 id="console">Console version: <code>sss</code></h2>
+    <p>The <code>sss-*</code> files in a release are the same scanner without the window, for a terminal, a script or a CI
+    job: the same templates, checks, CVE data and reports. Downloads:
+    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/sss-windows-amd64.exe">Windows x64</a>,
+    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/sss-windows-arm64.exe">Windows ARM64</a>,
+    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/sss-macos-arm64">macOS (Apple Silicon)</a>,
+    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/sss-linux-amd64">Linux x64</a> and
+    <a href="https://github.com/safetylab/ShadowSecurityScanner/releases/download/v1.9.29/sss-linux-arm64">Linux ARM64</a>, about 55&nbsp;MB each. The Linux build needs no desktop.</p>
+    <pre><code>sss update
+sss scan -t quick 192.168.1.0/24
+sss scan --ssh admin --ssh-key ~/.ssh/id_ed25519 -o report.pdf 192.168.1.20
+sss scan --fail-on high -o scan.sarif staging.example.com</code></pre>
+    <ul>
+      <li><strong>Output:</strong> a table, JSON, or any report format: PDF, HTML, Markdown, SARIF, XML and CSV.</li>
+      <li><strong>Exit codes for CI:</strong> 0 when the scan is done, 1 when a finding is at or above
+      <code>--fail-on</code>, 2 on an error.</li>
+      <li><strong>Logins:</strong> <code>--ssh</code>, <code>--ssh-key</code> and <code>--windows</code>. Passwords are asked
+      for, or read from environment variables, never from the command line.</li>
+      <li><strong>Web interface:</strong> <code>sss serve</code> opens the app's interface in a browser on the same machine,
+      for a Linux server without a desktop.</li>
+      <li><strong>Its own database:</strong> it runs beside the desktop app; <code>--db gui</code> opens the app's instead.</li>
+      <li><strong>First run:</strong> on Linux and macOS, make the file executable with <code>chmod +x</code>. The examples
+      assume you renamed it to <code>sss</code>.</li>
+    </ul>
+
     <h2>Install</h2>
     <ul>
       <li><strong>Windows:</strong> run the <code>.exe</code>. It is a single file and needs no installer.</li>

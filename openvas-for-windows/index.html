@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="google-site-verification" content="pavvQ_k1NvDGLWqNoWLqDAdIR3prVobNSzERwxsixx0" />
   <meta name="msvalidate.01" content="443E917CAA9649CC2AD1E681049AB99F" />
-  <title>OpenVAS for Windows: 4 Ways to Run It and a Native Option</title>
-  <meta name="description" content="There is no native OpenVAS for Windows. How to run it on Windows 10 or 11 with Greenbone&#x27;s free VM, Docker, WSL 2 or a Kali VM, plus native options." />
+  <title>OpenVAS for Windows 10 and 11: Download and Requirements</title>
+  <meta name="description" content="There is no native OpenVAS for Windows. What to download for Windows 10 or 11 (Greenbone&#x27;s free VM, Docker, WSL 2 or Kali), the system requirements and limits." />
   <meta name="author" content="Andrii Gordiienko" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0a0e16" />
   <link rel="canonical" href="https://shadowsecurityscanner.com/openvas-for-windows/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="OpenVAS for Windows: 4 Ways to Run It and a Native Option" />
-  <meta property="og:description" content="There is no native OpenVAS for Windows. How to run it on Windows 10 or 11 with Greenbone&#x27;s free VM, Docker, WSL 2 or a Kali VM, plus native options." />
+  <meta property="og:title" content="OpenVAS for Windows 10 and 11: Download and Requirements" />
+  <meta property="og:description" content="There is no native OpenVAS for Windows. What to download for Windows 10 or 11 (Greenbone&#x27;s free VM, Docker, WSL 2 or Kali), the system requirements and limits." />
   <meta property="og:url" content="https://shadowsecurityscanner.com/openvas-for-windows/" />
   <meta property="og:image" content="https://shadowsecurityscanner.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -25,8 +25,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "OpenVAS for Windows: how to run it, and a native alternative",
-      "description": "There is no native OpenVAS for Windows. How to run it on Windows 10 or 11 with Greenbone's free VM, Docker, WSL 2 or a Kali VM, plus native options.",
+      "headline": "OpenVAS for Windows 10 and 11: download, requirements and 4 ways to run it",
+      "description": "There is no native OpenVAS for Windows. What to download for Windows 10 or 11 (Greenbone's free VM, Docker, WSL 2 or Kali), the system requirements and limits.",
       "author": {
         "@type": "Person",
         "name": "Andrii Gordiienko",
@@ -56,7 +56,15 @@
           "name": "Is there a free OpenVAS download for Windows 10 or 11?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, as a virtual machine. OPENVAS FREE is an OVA file you request with a form that asks for an email address, then import into VMware Workstation Pro 17.0 or later or VirtualBox 7.0 or later. The VM needs 2 virtual CPUs, 5 GB of RAM and a 500 GB virtual disk."
+            "text": "Yes, as a virtual machine, not as a Windows installer. OPENVAS FREE is an OVA file you request on greenbone.net with a form that asks for an email address, then import into VMware Workstation Pro 17.0 or later or VirtualBox 7.0 or later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the system requirements for OpenVAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Greenbone asks for 2 CPU cores, 4 GB of RAM and 20 GB of free disk space at least, and recommends 4 cores, 8 GB and 60 GB. The OPENVAS FREE virtual machine needs 2 virtual CPUs, 5 GB of RAM and a 500 GB virtual disk, on top of what Windows itself uses."
           }
         },
         {
@@ -131,20 +139,35 @@
   <article class="article">
     <div class="article-head">
       <span class="eyebrow">OpenVAS</span>
-      <h1>OpenVAS for Windows: how to run it, and a native alternative</h1>
-      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Greenbone&#x27;s, Docker&#x27;s, Microsoft&#x27;s and Oracle&#x27;s documentation on December 7, 2026</p>
+      <h1>OpenVAS for Windows 10 and 11: download, requirements and 4 ways to run it</h1>
+      <p class="meta">By <a href="../about/" rel="author">Andrii Gordiienko</a> · Checked against Greenbone&#x27;s, Docker&#x27;s, Microsoft&#x27;s and Oracle&#x27;s documentation in December 2026 · Downloads and requirements checked on December 31, 2026</p>
     </div>
 <p><strong>Not natively.</strong> There is no OpenVAS installer for Windows. Greenbone documents three ways to
 install the Greenbone Community Edition, the free stack that contains the OpenVAS scanner, and all three run on Linux:
 a source build, containers on Debian, Ubuntu, Fedora or CentOS Stream, and Kali Linux packages. On a Windows 10 or 11
 PC, Greenbone's free route is <strong>OPENVAS FREE</strong>, a virtual appliance for VMware Workstation Pro or
 VirtualBox. You can also try Greenbone's containers under Docker Desktop or WSL 2, which Greenbone does not document, or
-install OpenVAS in a Linux virtual machine. Below: what each route takes and where it breaks (checked December 7, 2026),
-then native Windows scanners.</p>
+install OpenVAS in a Linux virtual machine. Below: what to download, what each route needs and where it breaks, then
+native Windows scanners.</p>
 <div class="callout"><p><strong>Disclosure:</strong> ShadowSecurityScanner, one of the native options below, is made by
 the publisher of this site. The vendor facts come from each vendor's own documentation, listed under
 <a href="#sources">Sources</a>.</p></div>
 <div class="callout"><p><strong>⚠️ Authorization:</strong> scan only networks and devices you own or are explicitly authorized to assess.</p></div>
+
+<h2 id="download">OpenVAS download for Windows 10 and 11</h2>
+<p>Greenbone publishes no <code>.exe</code> or <code>.msi</code>, so an "OpenVAS setup for Windows" from any other site
+is not Greenbone's. What you can download is a virtual machine, or a system to run OpenVAS in:</p>
+<ul>
+  <li><strong>OPENVAS FREE (recommended):</strong> an OVA file from
+  <a href="https://www.greenbone.net/en/openvas-free/" target="_blank" rel="noopener">Greenbone's page</a>. You fill in a
+  form with an email address and import the file into VMware Workstation Pro or VirtualBox. <a href="#openvas-free">How to
+  set it up</a>.</li>
+  <li><strong>Kali Linux:</strong> a ready-made image for Hyper-V, VirtualBox or VMware from
+  <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">kali.org</a>, then
+  <code>sudo apt install gvm</code>. <a href="#linux-vm">Details</a>.</li>
+  <li><strong>Greenbone's containers:</strong> one compose file, for Docker Desktop at your own risk.
+  <a href="#docker">Details</a>.</li>
+</ul>
 
 <h2 id="at-a-glance">Ways to run OpenVAS on Windows at a glance</h2>
 <div class="table-wrap" style="margin:16px 0 24px">
@@ -152,15 +175,30 @@ the publisher of this site. The vendor facts come from each vendor's own documen
     <thead><tr><th scope="col">Route</th><th scope="col">Documented by Greenbone?</th><th scope="col">What you need</th><th scope="col">Main catch</th></tr></thead>
     <tbody>
       <tr><th scope="row">OPENVAS FREE VM</th><td>Yes</td><td>VMware Workstation Pro 17.0+ or VirtualBox 7.0+; 2 vCPUs, 5 GB RAM, 500 GB virtual disk</td><td>Evaluation build: Community Feed, no software upgrades or schedules</td></tr>
-      <tr><th scope="row">Containers in Docker Desktop</th><td>Only on Linux hosts</td><td>Docker Desktop; 4 GB RAM minimum for the stack</td><td>Scanner is not on your LAN segment</td></tr>
+      <tr><th scope="row">Containers in Docker Desktop</th><td>Only on Linux hosts</td><td>Docker Desktop; 2 cores, 4 GB RAM and 20 GB of disk at least for the stack</td><td>Scanner is not on your LAN segment</td></tr>
       <tr><th scope="row">WSL 2</th><td>No</td><td>A distribution such as Kali, with systemd</td><td>Unsupported; NAT by default</td></tr>
       <tr><th scope="row">Linux VM</th><td>Yes, the install inside it</td><td>Hyper-V, VirtualBox or VMware</td><td>A Linux system to maintain</td></tr>
     </tbody>
   </table>
 </div>
 
+<h2 id="requirements">OpenVAS system and hardware requirements</h2>
+<p>These are Greenbone's own figures. Windows and the hypervisor need their share on top: on a PC with
+8 GB of RAM, a 5 GB VM leaves little for Windows itself.</p>
+<div class="table-wrap" style="margin:16px 0 24px">
+  <table class="cmp">
+    <thead><tr><th scope="col">What you run</th><th scope="col">CPU</th><th scope="col">RAM</th><th scope="col">Disk</th><th scope="col">Software</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">OPENVAS FREE VM</th><td>2 virtual CPUs</td><td>5 GB</td><td>500 GB virtual disk</td><td>VMware Workstation Pro 17.0+ or VirtualBox 7.0+</td></tr>
+      <tr><th scope="row">Community Edition, minimum</th><td>2 cores</td><td>4 GB</td><td>20 GB free</td><td rowspan="2">Debian stable, Ubuntu 24.04 LTS, Fedora or CentOS Stream 9, from source or in containers</td></tr>
+      <tr><th scope="row">Community Edition, recommended</th><td>4 cores</td><td>8 GB</td><td>60 GB free</td></tr>
+      <tr><th scope="row">Docker Desktop itself</th><td>64-bit, with hardware virtualization</td><td>8 GB</td><td>&ndash;</td><td>Windows 10 22H2 or Windows 11 23H2 or later</td></tr>
+    </tbody>
+  </table>
+</div>
+
 <h2 id="openvas-free">1. OPENVAS FREE: Greenbone's free virtual appliance</h2>
-<p>OPENVAS FREE is the real answer to "OpenVAS for Windows free download": a virtual machine image (an OVA file) of
+<p>OPENVAS FREE is the closest thing to an OpenVAS download for Windows: a virtual machine image (an OVA file) of
 Greenbone OS with the scanner and its web interface. Greenbone calls it "ideal for private use and non-professional IT
 infrastructures" and recommends its paid OPENVAS BASIC and OPENVAS SCAN for businesses.</p>
 <ul>
@@ -220,7 +258,7 @@ guide inside it.</p>
 
 <h2 id="linux-vm">4. A Linux virtual machine: Kali, Debian or Ubuntu</h2>
 <p>This route uses only documented pieces. Kali publishes ready-made VM images for Hyper-V, VirtualBox, VMware and QEMU
-(release 2026.3). Inside Kali, Greenbone's Kali guide installs OpenVAS with <code>sudo apt install gvm</code>, configures
+(release 2026.4). Inside Kali, Greenbone's Kali guide installs OpenVAS with <code>sudo apt install gvm</code>, configures
 it with <code>sudo gvm-setup</code>, checks it with <code>sudo gvm-check-setup</code> and serves the web interface at
 <code>https://127.0.0.1:9392</code>. Those packages are maintained by Offensive Security, and Greenbone states that it
 is not involved in that packaging. On Debian stable or Ubuntu 24.04 LTS, Greenbone's source-build and container guides
@@ -261,17 +299,17 @@ Windows systems.</p>
 is a free desktop app for Windows 10 and 11 in x64 and ARM64 builds: one <code>.exe</code> with no installer, server,
 Docker or VM. It needs Microsoft Edge WebView2.</p>
 <ul>
-  <li>A TCP connect scan with banner grabbing that needs no admin rights (about 1,400 well-known ports by default,
-  1&ndash;65535 in a Full Scan), service fingerprinting, an operating-system guess from service banners, and 100+ protocol plugins.</li>
+  <li>A TCP connect scan with banner grabbing that needs no admin rights (about 2,200 well-known ports by default,
+  1&ndash;65535 in a Full Scan), service fingerprinting and 100+ protocol plugins.</li>
   <li>Windows checks without credentials: the version from the SMB2 NTLM challenge, flagged when a Windows Server release is past end of support,
   anonymous SMB sessions, and SMB signing that is not required.</li>
-  <li>Missing updates over SSH on Debian, Ubuntu, RHEL, AlmaLinux and Rocky Linux, and on Windows 10, 11 and Windows Server
-  hosts that run Microsoft's OpenSSH Server.</li>
+  <li>Missing updates, with a login: on Windows 10, 11 and Windows Server over WinRM, file sharing or SSH, and on Linux and
+  macOS over SSH.</li>
   <li>Findings ranked by <a href="../guides/what-is-epss-and-kev/">EPSS and CISA KEV</a>, scan diffing, and PDF,
   HTML, Markdown, SARIF, XML and CSV reports.</li>
 </ul>
 <p>Its limits: the Windows build is not code-signed, so SmartScreen may warn; it is free to use but not open source; it
-has no SMB, WMI or WinRM credentialed login, no central console and no agents; and it sees only what the network lets it
+has no central console and no agents; and it sees only what the network lets it
 reach. More on the <a href="../windows-vulnerability-scanner/">Windows vulnerability scanner</a> page and in the
 <a href="../openvas-alternative/">OpenVAS alternative</a> comparison.</p>
 
@@ -303,7 +341,7 @@ reach. More on the <a href="../windows-vulnerability-scanner/">Windows vulnerabi
       <li><a href="https://greenbone.github.io/docs/latest/22.4/container/workflows.html" target="_blank" rel="noopener">Greenbone: container workflows</a> (feed loading time).</li>
       <li><a href="https://greenbone.github.io/docs/latest/_static/compose.yaml" target="_blank" rel="noopener">Greenbone: compose file</a> (21 services; the image manifests in Greenbone&#x27;s registry list amd64 and arm64 builds, read through the registry API).</li>
       <li><a href="https://greenbone.github.io/docs/latest/22.4/kali/index.html" target="_blank" rel="noopener">Greenbone: Kali Linux install guide</a> (apt install gvm, gvm-setup, port 9392, packaging responsibility).</li>
-      <li><a href="https://greenbone.github.io/docs/latest/22.4/source-build/index.html" target="_blank" rel="noopener">Greenbone: building from source</a> (supported distributions, openvas-smb for Windows targets).</li>
+      <li><a href="https://greenbone.github.io/docs/latest/22.4/source-build/index.html" target="_blank" rel="noopener">Greenbone: building from source</a> (supported distributions, hardware requirements, openvas-smb for Windows targets).</li>
       <li><a href="https://greenbone.github.io/docs/latest/faq.html" target="_blank" rel="noopener">Greenbone: community FAQ</a> (no packages besides Greenbone OS, third-party images, support).</li>
       <li><a href="https://docs.greenbone.net/GSM-Manual/gos-25.0/en/setting-up-the-appliance.html" target="_blank" rel="noopener">Greenbone OS 25.0 manual: setting up</a> (Hyper-V support for paid appliances).</li>
       <li><a href="https://docs.greenbone.net/GSM-Manual/gos-25.0/en/scanning.html" target="_blank" rel="noopener">Greenbone OS 25.0 manual: scanning</a> (alive tests, SMB credentials, requirements on Windows targets).</li>
@@ -314,7 +352,7 @@ reach. More on the <a href="../windows-vulnerability-scanner/">Windows vulnerabi
       <li><a href="https://learn.microsoft.com/en-us/windows/wsl/networking" target="_blank" rel="noopener">Microsoft: WSL networking</a> (NAT default, mirrored mode).</li>
       <li><a href="https://learn.microsoft.com/en-us/windows/wsl/systemd" target="_blank" rel="noopener">Microsoft: systemd in WSL</a> (default for current Ubuntu, how to enable it).</li>
       <li><a href="https://learn.microsoft.com/en-us/windows/wsl/compare-versions" target="_blank" rel="noopener">Microsoft: comparing WSL 1 and WSL 2</a> (Linux kernel in a lightweight utility VM).</li>
-      <li><a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">Kali Linux: get Kali</a> (2026.3 VM images and arm64 installer).</li>
+      <li><a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener">Kali Linux: get Kali</a> (2026.4 VM images and arm64 installer).</li>
       <li><a href="https://www.kali.org/docs/wsl/wsl-preparations/" target="_blank" rel="noopener">Kali Linux: WSL</a> (wsl --install kali-linux).</li>
       <li><a href="https://www.virtualbox.org/manual/topics/installation.html" target="_blank" rel="noopener">Oracle VirtualBox manual: installing VirtualBox</a> (host systems; Arm hosts run only Arm guests).</li>
       <li><a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion" target="_blank" rel="noopener">VMware Workstation and Fusion</a> (Workstation Pro hosts: Windows and Linux).</li>
@@ -333,7 +371,11 @@ reach. More on the <a href="../windows-vulnerability-scanner/">Windows vulnerabi
       </details>
       <details>
         <summary>Is there a free OpenVAS download for Windows 10 or 11?</summary>
-        <p>Yes, as a virtual machine. OPENVAS FREE is an OVA file you request with a form that asks for an email address, then import into VMware Workstation Pro 17.0 or later or VirtualBox 7.0 or later. The VM needs 2 virtual CPUs, 5 GB of RAM and a 500 GB virtual disk.</p>
+        <p>Yes, as a virtual machine, not as a Windows installer. OPENVAS FREE is an OVA file you request on greenbone.net with a form that asks for an email address, then import into VMware Workstation Pro 17.0 or later or VirtualBox 7.0 or later.</p>
+      </details>
+      <details>
+        <summary>What are the system requirements for OpenVAS?</summary>
+        <p>Greenbone asks for 2 CPU cores, 4 GB of RAM and 20 GB of free disk space at least, and recommends 4 cores, 8 GB and 60 GB. The OPENVAS FREE virtual machine needs 2 virtual CPUs, 5 GB of RAM and a 500 GB virtual disk, on top of what Windows itself uses.</p>
       </details>
       <details>
         <summary>Can I run OpenVAS in Docker on Windows?</summary>
@@ -369,7 +411,7 @@ reach. More on the <a href="../windows-vulnerability-scanner/">Windows vulnerabi
       <li><a href="../guides/credentialed-vs-non-credentialed-scan/">Credentialed vs non-credentialed scans</a></li>
     </ul>
 
-    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked on December 7, 2026 and are for orientation only; verify current details with each vendor. Greenbone and OPENVAS are trademarks of Greenbone AG. Nessus is a trademark of Tenable, Inc. Windows, Windows Server, Hyper-V, Docker, VirtualBox, VMware Workstation, Kali Linux, macOS and Nmap are trademarks of their respective owners.</p>
+    <p class="coverage-note" style="margin-top:28px">Vendor facts were checked on December 7, 2026, and downloads, versions and requirements again on December 31, 2026. They are for orientation only; verify current details with each vendor. Greenbone and OPENVAS are trademarks of Greenbone AG. Nessus is a trademark of Tenable, Inc. Windows, Windows Server, Hyper-V, Docker, VirtualBox, VMware Workstation, Kali Linux, macOS and Nmap are trademarks of their respective owners.</p>
   </article>
 
   <footer class="site-footer">
