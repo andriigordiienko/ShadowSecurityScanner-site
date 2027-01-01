@@ -86,6 +86,10 @@ Software Advice), G2, SourceForge, and Softpedia (its "Shadow Security Scanner" 
 
 ## 2. Show HN
 
+**Rule:** Hacker News does not accept generated or AI-edited text, neither in posts nor in comments
+(https://news.ycombinator.com/newsguidelines.html). Write the post and every reply yourself and take
+only the facts from the draft below.
+
 **Title:** Show HN: ShadowSecurityScanner – free vuln scanner that ranks by EPSS/KEV
 
 **URL:** https://shadowsecurityscanner.com/
@@ -141,10 +145,15 @@ Read each subreddit's self-promotion rules first; lead with value, not a pitch.
 Already live: `/compare/`, `/nessus-alternative/`, `/openvas-alternative/`, 3 guides.
 Next, in priority order:
 
-- [ ] **"ShadowSecurityScanner tutorial"** — walkthrough with real screenshots/GIFs.
-- [ ] **Replace CSS mock-ups with real screenshots** (Google Images traffic + trust + AI).
-- [ ] **YouTube demo** (2–3 min). Title + description with target keywords; embed on-site
-      with `VideoObject` schema. YouTube is the #2 search engine and heavily cited by AI.
+- [x] **Walkthrough of a real scan** (`/demo/`, January 1, 2027): a 56-second video of a scan of an 11-host lab
+      network, with chapters, findings per host and timings for four scan templates.
+- [x] **Real screenshots instead of CSS mock-ups** (`assets/screens/`, January 1, 2027): version 1.9.29 on the home
+      page and 11 more pages.
+- [ ] **YouTube demo**: the video is on the site with `VideoObject` schema
+      (`assets/demo/network-vulnerability-scan-demo.mp4`). Still to do: upload it to YouTube with the target keywords in
+      the title and description. YouTube is the #2 search engine and heavily cited by AI.
+- [x] **Yearly refresh** (January 1, 2027): the facts on the nine pages with 2026 in the title were checked again. Eight
+      titles now say 2027; the report example dropped the year. Repeat every December.
 - [x] **"Is Nessus free?"** (`/nessus-free/`, Essentials is 5 IPs, not 16) and **Nessus alternatives** (`/nessus-alternative/`).
 - [x] **"EPSS vs CVSS vs KEV"** standalone guide (`/guides/epss-vs-cvss-vs-kev/`), plus an "EPSS score meaning" section in the EPSS/KEV guide (December 7, 2026).
 - [x] **"Best free vulnerability scanners 2026"** roundup (`/free-vulnerability-scanner/`), plus
